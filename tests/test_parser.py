@@ -5,11 +5,23 @@ import unittest
 
 from vocab_test_generator.domain.review import ReviewRow
 from vocab_test_generator.domain.worksheet import WritingSheetDocument, WritingSheetSet
-from vocab_test_generator.ingest.raw_text_parser import parse_raw_text_to_review_rows as parse_from_ingest
+from vocab_test_generator.ingest.raw_text_parser import (
+    BODY_RE as INGEST_BODY_RE,
+    HEADER_RE as INGEST_HEADER_RE,
+    ITEM_RE as INGEST_ITEM_RE,
+    SECTION_RANGE_RE as INGEST_SECTION_RANGE_RE,
+    parse_raw_text_to_review_rows as parse_from_ingest,
+)
 from vocab_test_generator.models import ReviewRow as LegacyReviewRow
 from vocab_test_generator.models import WritingSheetDocument as LegacyWritingSheetDocument
 from vocab_test_generator.models import WritingSheetSet as LegacyWritingSheetSet
-from vocab_test_generator.parser import parse_raw_text_to_review_rows
+from vocab_test_generator.parser import (
+    BODY_RE,
+    HEADER_RE,
+    ITEM_RE,
+    SECTION_RANGE_RE,
+    parse_raw_text_to_review_rows,
+)
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -23,6 +35,12 @@ class ParserTestCase(unittest.TestCase):
         self.assertTrue(rows)
         self.assertIs(LegacyReviewRow, ReviewRow)
         self.assertTrue(all(isinstance(row, ReviewRow) for row in rows))
+
+    def test_legacy_parser_module_re_exports_pattern_constants(self) -> None:
+        self.assertIs(HEADER_RE, INGEST_HEADER_RE)
+        self.assertIs(SECTION_RANGE_RE, INGEST_SECTION_RANGE_RE)
+        self.assertIs(ITEM_RE, INGEST_ITEM_RE)
+        self.assertIs(BODY_RE, INGEST_BODY_RE)
 
     def test_raw_sample_produces_expected_review_flags(self) -> None:
         rows = parse_raw_text_to_review_rows(RAW_SAMPLE.read_text(encoding="utf-8"))

@@ -73,6 +73,18 @@ class VocabLoadTestCase(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, column_name):
                         load_normalized_vocab_csv(path)
 
+    def test_load_normalized_vocab_csv_requires_integer_item_no(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            path = Path(tmp_dir) / "invalid_item_no.csv"
+            self._write_csv(
+                path,
+                VOCAB_HEADER,
+                [["one", "win", "이기다", "", "", "", "", "lesson3.csv"]],
+            )
+
+            with self.assertRaisesRegex(ValueError, "Invalid item_no"):
+                load_normalized_vocab_csv(path)
+
     def test_shared_generation_load_path_fails_before_generation_on_schema_error(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             failure_cases = [
