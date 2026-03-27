@@ -1,0 +1,51 @@
+번호,영어 단어,한글 뜻,동의어 (2개),반의어 (1개),본문 속 문장 (영어),본문 문장 (한글)
+51,undergo,(변화를) 겪다,"experience, go through",avoid,The professional sports industry underwent a huge change due to data analysis.,전문 스포츠 업계는 데이터 분석으로 인해 거대한 변화를 겪었다.
+52,ownership,소유권,"possession, title",debt,The Oakland Athletics changed the ownership of success through data.,Oakland Athletics는 데이터를 통해 성공의 소유권을 바꿨다.
+53,analysis,분석,"examination, investigation",synthesis,The use of data analysis was critical in the team’s winning of a silver medal at the 2018 Pyeongchang Winter Olympics.,데이터 분석의 사용은 그 팀이 2018 평창 동계 올림픽에서 은메달을 따는 데 결정적이었다.
+54,prevailing,널리 퍼진,"dominant, widespread",uncommon,The prevailing belief was that coaches should rely on their intuition.,널리 퍼진 믿음은 코치들이 그들의 직관에 의존해야 한다는 것이었다.
+55,aim,목표로 삼다,"goal, intend",neglect,The team aimed to enhance its sweeping technique by using sensors.,그 팀은 센서를 사용하여 스위핑 기술을 향상하는 것을 목표로 삼았다.
+56,height,높이,"peak, altitude",depth,The tracker records the height and speed of every movement.,트래커는 모든 움직임의 높이와 속도를 기록한다.
+57,demand,요구하다,"request, claim",offer,The high demand for accurate data led to the creation of new devices.,정확한 데이터에 대한 높은 요구는 새로운 장치들의 제작으로 이어졌다.
+58,include,포함하다,"contain, involve",exclude,The sensors include various types of technology to capture motion.,센서들은 동작을 포착하기 위해 다양한 종류의 기술을 포함한다.
+59,physicist,물리학자,"scientist, researcher",N/A,Physicists helped analyze the motion of the curling stone.,물리학자들은 컬링 스톤의 움직임을 분석하는 데 도움을 주었다.
+60,nuclear,핵의,"atomic, central",peripheral,Data has become the nuclear (central) part of modern sports strategy.,데이터는 현대 스포츠 전략의 핵심적인(핵의) 부분이 되었다.
+61,have in common,공통점이 있다,"share, overlap",differ,All successful teams have one thing in common: the use of analytics.,모든 성공적인 팀들은 한 가지 공통점을 가지고 있다: 바로 분석학의 사용이다.
+62,expertise,전문지식,"know-how, proficiency",ignorance,The data team provided the expertise needed for tactical decisions.,데이터 팀은 전술적 결정을 위해 필요한 전문지식을 제공했다.
+63,apply,적용하다/가하다,"utilize, implement",ignore,Applying too much pressure slows down the sweeping speed...,너무 많은 압력을 가하는 것은 스위핑 속도를 늦춘다...
+64,recruitment,(구성원) 모집,"hiring, enrollment",dismissal,The team analyzed large amounts of data to recruit players who fit the team’s style of play.,그 팀은 팀의 경기 스타일에 적합한 선수들을 모집하기 위해 많은 양의 데이터를 분석했다.
+65,injury,부상,"harm, wound",recovery,"In training, they collected data... to prevent injuries.","훈련에서, 그들은 부상을 예방하기 위해 데이터를 수집했다."
+66,prevention,예방,"protection, avoidance",promotion,"In training, they collected data... to prevent (prevention) injuries.","훈련에서, 그들은 부상을 예방하기 위해(예방) 데이터를 수집했다."
+67,strategy,전략,"plan, tactic",chance,The team developed a new strategy based on sports analytics.,그 팀은 스포츠 분석학에 기반한 새로운 전략을 개발했다.
+68,fit,적합하다,"suit, be appropriate",mismatch,The team analyzed large amounts of data to recruit players who fit the team’s style of play.,그 팀은 팀의 경기 스타일에 적합한 선수들을 모집하기 위해 많은 양의 데이터를 분석했다.
+69,heart rate,심박동수,"pulse, heartbeat",N/A,"In training, they collected data on players’ movement patterns, heart rates, and vital signs...","훈련에서, 그들은 선수들의 움직임 패턴, 심박동수, 그리고 활력 징후에 관한 데이터를 수집했다..."
+70,vital sign,활력 징후,"clinical signs, life signs",N/A,"In training, they collected data on players’ movement patterns, heart rates, and vital signs...","훈련에서, 그들은 선수들의 움직임 패턴, 심박동수, 그리고 활력 징후에 관한 데이터를 수집했다..."
+71,GPS tracker,GPS 트래커,"locator, tracking device",N/A,"In training, they collected data... by using GPS trackers and sensors to prevent injuries.","훈련에서, 그들은 부상을 예방하기 위해 GPS 트래커와 센서를 사용하여 데이터를 수집했다."
+72,tactical,전술적인,"strategic, calculated",unplanned,"During games, they used live data to make tactical decisions such as substitutions and formations.","경기 중에, 그들은 교체와 대형 같은 전술적인 결정을 내리기 위해 실시간 데이터를 사용했다."
+73,substitution,교체,"replacement, exchange",permanence,"During games, they used live data to make tactical decisions such as substitutions and formations.","경기 중에, 그들은 교체와 대형 같은 전술적인 결정을 내리기 위해 실시간 데이터를 사용했다."
+74,formation,대형,"arrangement, structure",chaos,"During games, they used live data to make tactical decisions such as substitutions and formations.","경기 중에, 그들은 교체와 대형 같은 전술적인 결정을 내리기 위해 실시간 데이터를 사용했다."
+75,praise,칭찬하다,"compliment, admire",criticize,The data team was praised for its efforts when the Liverpool Football Club won...,데이터 팀은 리버풀 축구 클럽이 우승했을 때 그 노력에 대해 찬사를 받았다.
+76,emergence,등장,"appearance, arrival",disappearance,The emergence of sports analytics did not go unnoticed by the Korean sports industry.,스포츠 분석 정보의 등장은 한국 스포츠 업계에서도 눈에 띄지 않은 채 지나가지 않았다.
+77,unnoticed,눈에 띄지 않는,"overlooked, hidden",noticeable,The emergence of sports analytics did not go unnoticed by the Korean sports industry.,스포츠 분석 정보의 등장은 한국 스포츠 업계에서도 눈에 띄지 않은 채 지나가지 않았다.
+78,notable,주목할만한,"remarkable, striking",insignificant,One notable example of success is the Korean women’s curling team.,성공의 한 가지 주목할만한 예는 한국 여자 컬링 팀이다.
+79,example,예시,"instance, illustration",N/A,One notable example of success is the Korean women’s curling team.,성공의 한 가지 주목할만한 예는 한국 여자 컬링 팀이다.
+80,debut,첫 출전,"first appearance, launch",retirement,"Following its debut at the Winter Olympic Games of 2014, the team recognized the need...","2014년 동계 올림픽에서의 첫 출전 이후, 그 팀은 필요성을 인식했다."
+81,recognize,인식하다,"identify, acknowledge",ignore,"Following its debut at the Winter Olympic Games of 2014, the team recognized the need...","2014년 동계 올림픽에서의 첫 출전 이후, 그 팀은 필요성을 인식했다."
+82,enhance,향상하다,"improve, boost",worsen,"Following its debut at the Winter Olympic Games of 2014, the team recognized the need to enhance its sweeping technique.","2014년 동계 올림픽에서의 첫 출전 이후, 그 팀은 스위핑 기술을 향상할 필요성을 인식했다."
+83,sweep,쓸다,"brush, clean",dirty,Sweeping melts the ice and makes the stone move faster.,스위핑은 얼음을 녹여 스톤을 더 빨리 움직이게 만든다.
+84,technique,기술,"skill, method",clumsiness,"Following its debut at the Winter Olympic Games of 2014, the team recognized the need to enhance its sweeping technique.","2014년 동계 올림픽에서의 첫 출전 이후, 그 팀은 스위핑 기술을 향상할 필요성을 인식했다."
+85,melt,녹이다/녹다,"thaw, dissolve",freeze,Sweeping melts the ice and makes the stone move faster.,스위핑은 얼음을 녹여 스톤을 더 빨리 움직이게 만든다.
+86,miss,놓치다,"lose, overlook",catch,"If too much ice melts, however, the stone moves too fast and misses the target.","하지만 얼음이 너무 많이 녹으면, 스톤이 너무 빨리 움직여 목표물을 놓치게 된다."
+87,depend on,~에 달려있다,"rely on, count on",be independent,The amount of ice melting depends on the sweeping speed and pressure.,얼음이 녹는 양은 스위핑 속도와 압력에 달려 있다.
+88,pressure,압력,"stress, force",relief,The amount of ice melting depends on the sweeping speed and pressure.,얼음이 녹는 양은 스위핑 속도와 압력에 달려 있다.
+89,transfer,전달하다,"move, shift",stay,...and focusing only on speed makes it hard to transfer enough force to the broom.,...그리고 속도에만 집중하는 것은 빗자루에 충분한 힘을 전달하는 것을 어렵게 만든다.
+90,broom,빗자루,"brush, sweeper",N/A,...and focusing only on speed makes it hard to transfer enough force to the broom.,...그리고 속도에만 집중하는 것은 빗자루에 충분한 힘을 전달하는 것을 어렵게 만든다.
+91,effective,효과적인,"efficient, productive",useless,"To identify the most effective technique, the Korean team designed a sweeping measurement device.","가장 효과적인 기술을 찾아내기 위해, 한국 팀은 스위핑 측정 장치를 고안했다."
+92,measurement,측정,"calculation, assessment",guess,"To identify the most effective technique, the Korean team designed a sweeping measurement device.","가장 효과적인 기술을 찾아내기 위해, 한국 팀은 스위핑 측정 장치를 고안했다."
+93,device,장치,"gadget, tool",N/A,The device consisted of infrared cameras and sensors attached to the players’ bodies...,그 장치는 선수들의 몸에 부착된 적외선 카메라와 센서들로 구성되었다.
+94,consist of,~로 구성되다,"be composed of, comprise",exclude,The device consisted of infrared cameras and sensors attached to the players’ bodies...,그 장치는 선수들의 몸에 부착된 적외선 카메라와 센서들로 구성되었다.
+95,infrared,적외선의,"thermal, heat-seeking",ultraviolet,The device consisted of infrared cameras and sensors attached to the players’ bodies...,그 장치는 선수들의 몸에 부착된 적외선 카메라와 센서들로 구성되었다.
+96,attach,부착하다,"fasten, affix",detach,The device consisted of infrared cameras and sensors attached to the players’ bodies...,그 장치는 선수들의 몸에 부착된 적외선 카메라와 센서들로 구성되었다.
+97,motion,동작,"movement, action",stillness,"Through the device and motion-capture screens, foot pressure values and other data were obtained...","그 장치와 동작 포착 화면을 통해, 발의 압력 수치와 다른 데이터들이 수집되었다..."
+98,value,값/가치,"worth, merit",worthlessness,"Through the device and motion-capture screens, foot pressure values and other data were obtained...","그 장치와 동작 포착 화면을 통해, 발의 압력 수치와 다른 데이터들이 수집되었다..."
+99,obtain,획득하다,"acquire, gain",lose,"Through the device and motion-capture screens, foot pressure values and other data were obtained for analysis.","그 장치와 동작 포착 화면을 통해, 발의 압력 수치와 다른 데이터들이 분석을 위해 수집되었다."
+100,monitor,모니터하다,"observe, watch",ignore,"After monitoring changes in the temperature of the ice surface, the team concluded that...","얼음 표면 온도의 변화를 모니터링한 후, 팀은 (~라고) 결론을 내렸다."

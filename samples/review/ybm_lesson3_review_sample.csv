@@ -1,0 +1,10 @@
+source_title,section_label,item_no,word,meaning_ko,parse_status,issue_code,raw_line
+YBM박 영어1 3과 단어시험,1. 영어 + 한글 연하게 / 1~50,1,win,이기다,ok,,001. win (이기다)
+YBM박 영어1 3과 단어시험,1. 영어 + 한글 연하게 / 1~50,2,in a row,"잇달아, 연속해서",ok,,002. in a row (잇달아, 연속해서)
+YBM박 영어1 3과 단어시험,1. 영어 + 한글 연하게 / 1~50,29,base,야구 베이�,needs_review,encoding_corruption,029. base (야구 베이�)
+YBM박 영어1 3과 단어시험,1. 영어 + 한글 연하게 / 1~50,30,,,needs_review,missing_sequence_gap,030-043 missing
+YBM박 영어1 3과 단어시험,1. 영어 + 한글 연하게 / 51~100,81,,,needs_review,missing_sequence_gap,081-093 missing
+YBM박 영어1 3과 단어시험,1. 영어 + 한글 연하게 / 51~100,94,consist of,~로 구성되다,needs_review,item_number_inferred,4. consist of (~로 구성되다)
+YBM박 영어1 3과 단어시험,1. 영어 + 한글 연하게 / 51~100,100,monitor,모니터하다,ok,,100. monitor (모니터하다)
+YBM박 영어1 3과 단어시험,1. 영어 + 한글 연하게 / 101~149,133,limitation,한계,ok,,133. limitation (한계)
+YBM박 영어1 3과 단어시험,1. 영어 + 한글 연하게 / 101~149,145,machine,기계,ok,,145. machine (기계)

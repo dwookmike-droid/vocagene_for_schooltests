@@ -1,0 +1,50 @@
+번호,영어 단어,한글 뜻,동의어 (2개),반의어 (1개),본문 속 문장 (영어),본문 문장 (한글)
+101,temperature,온도,"heat, climate",N/A,"After monitoring changes in the temperature of the ice surface, the team concluded that...","얼음 표면 온도의 변화를 모니터링한 후, 팀은 (~라고) 결론을 내렸다."
+102,surface,표면,"exterior, outside",interior,"After monitoring changes in the temperature of the ice surface, the team concluded that...","얼음 표면 온도의 변화를 모니터링한 후, 팀은 (~라고) 결론을 내렸다."
+103,conclude,결론짓다,"finish, decide",start,"After monitoring changes in the temperature of the ice surface, the team concluded that speed was more economical...","얼음 표면 온도의 변화를 모니터링한 후, 팀은 속도가 더 경제적이라는 결론을 내렸다."
+104,economical,경제적인,"thrifty, cost-effective",expensive,...the team concluded that speed was more economical than strength for sweeping.,...팀은 스위핑에 있어서 속도가 힘보다 더 경제적이라는 결론을 내렸다.
+105,strength,힘,"power, might",weakness,...the team concluded that speed was more economical than strength for sweeping.,...팀은 스위핑에 있어서 속도가 힘보다 더 경제적이라는 결론을 내렸다.
+106,critical,결정적인,"crucial, essential",trivial,The use of data analysis was critical in the team’s winning of a silver medal at the 2018 Pyeongchang Winter Olympics.,데이터 분석의 사용은 그 팀이 2018 평창 동계 올림픽에서 은메달을 따는 데 결정적이었다.
+107,successful,성공적인,"prosperous, triumphant",failed,The successful use of sports analytics was not limited to the curling team.,스포츠 분석 정보의 성공적인 사용은 컬링 팀에만 국한되지 않았다.
+108,archery,양궁,"bowmanship, shooting",N/A,The Korean women’s archery team had dominated the sport for decades.,한국 여자 양궁 팀은 수십 년 동안 그 종목을 지배해 왔다.
+109,dominate,지배하다,"control, rule",follow,The Korean women’s archery team had dominated the sport for decades.,한국 여자 양궁 팀은 수십 년 동안 그 종목을 지배해 왔다.
+110,decade,10년,ten years,N/A,The Korean women’s archery team had dominated the sport for decades.,한국 여자 양궁 팀은 수십 년 동안 그 종목을 지배해 왔다.
+111,maintain,유지하다,"keep, sustain",abandon,"However, the team turned to sports analytics to maintain its edge over its rivals...","하지만, 그 팀은 라이벌들에 대한 우위를 유지하기 위해 스포츠 분석 정보에 의지했다..."
+112,edge,우위,"advantage, lead",disadvantage,"However, the team turned to sports analytics to maintain its edge over its rivals...","하지만, 그 팀은 라이벌들에 대한 우위를 유지하기 위해 스포츠 분석 정보에 의지했다..."
+113,rival,라이벌,"competitor, opponent",ally,"However, the team turned to sports analytics to maintain its edge over its rivals...","하지만, 그 팀은 라이벌들에 대한 우위를 유지하기 위해 스포츠 분석 정보에 의지했다..."
+114,preparation,준비,"readiness, training",neglect,...in preparation for the 2020 Tokyo Olympics.,...2020 도쿄 올림픽 준비 과정에서.
+115,advanced,선진의/상급의,"sophisticated, leading",primitive,The team developed a system... by using advanced visual computing technology...,그 팀은 선진 시각 컴퓨팅 기술을 사용하여 시스템을 개발했다...
+116,visual,시각의,"optical, visible",auditory,The team developed a system... by using advanced visual computing technology...,그 팀은 선진 시각 컴퓨팅 기술을 사용하여 시스템을 개발했다...
+117,computing technology,컴퓨팅기술,"IT, digital tech",N/A,...using advanced visual computing technology to convert facial color variations into heart rates.,...얼굴 색의 변화를 심박동수로 변환하기 위해 선진 시각 컴퓨팅 기술을 사용하는 것.
+118,convert A into B,A를 B로 변환하다,"transform, change",maintain,...to convert facial color variations into heart rates.,...얼굴 색의 변화를 심박동수로 변환하기 위해.
+119,facial,얼굴의,"visage, front",N/A,...to convert facial color variations into heart rates.,...얼굴 색의 변화를 심박동수로 변환하기 위해.
+120,variation,변화,"change, alteration",sameness,...to convert facial color variations into heart rates.,...얼굴 색의 변화를 심박동수로 변환하기 위해.
+121,psychological,심리적인,"mental, emotional",physical,This data was used for psychological training to help players maintain stable heart rates...,이 데이터는 선수들이 안정적인 심박동수를 유지하도록 돕는 심리 훈련에 사용되었다.
+122,stable,안정적인,"steady, firm",unstable,This data was used for psychological training to help players maintain stable heart rates...,이 데이터는 선수들이 안정적인 심박동수를 유지하도록 돕는 심리 훈련에 사용되었다.
+123,crucial,중요한,"essential, vital",insignificant,...maintain stable heart rates during crucial moments.,...중요한 순간 동안 안정적인 심박동수를 유지하도록.
+124,moment,순간,"instant, point",eternity,...maintain stable heart rates during crucial moments.,...중요한 순간 동안 안정적인 심박동수를 유지하도록.
+125,adjust,조절하다,"adapt, modify",disarrange,The team also created an AI coach that helped adjust shooting form.,그 팀은 또한 슈팅 자세를 바로잡는 것을 돕는 AI 코치를 만들었다.
+126,request,요청하다,"ask, demand",refuse,The team managers requested that the AI coach edit training videos...,팀 매니저들은 AI 코치가 훈련 영상을 편집할 것을 요청했다.
+127,edit,편집하다,"revise, modify",publish,The team managers requested that the AI coach edit training videos...,팀 매니저들은 AI 코치가 훈련 영상을 편집할 것을 요청했다.
+128,assist,도움을 주다,"help, aid",hinder,...to assist with practical analysis.,...실질적인 분석을 돕기 위해.
+129,practical,실질적인,"useful, realistic",impractical,...to assist with practical analysis.,...실질적인 분석을 돕기 위해.
+130,habit,습관,"custom, routine",innovation,Players and coaches used the edited videos to analyze the players’ usual habits...,선수들과 코치들은 선수들의 평소 습관을 분석하기 위해 편집된 영상들을 사용했다.
+131,weakness,약점,"flaw, defect",strength,Players and coaches used the edited videos to analyze the players’ usual habits or weaknesses.,선수들과 코치들은 선수들의 평소 습관이나 약점을 분석하기 위해 편집된 영상들을 사용했다.
+132,hand,안겨주다,"pass, give",take,The active use of data analysis... handed them their ninth Olympic gold medal in a row...,데이터 분석의 적극적인 사용은 그들에게 잇달아 9번째 올림픽 금메달을 안겨주었다.
+133,limitation,한계,"restriction, constraint",freedom,There are still limitations to what data analysis can capture in games.,경기에서 데이터 분석이 포착할 수 있는 것에는 여전히 한계가 있다.
+134,capture,포착하다,"seize, record",release,There are still limitations to what data analysis can capture in games.,경기에서 데이터 분석이 포착할 수 있는 것에는 여전히 한계가 있다.
+135,factor,요소,"element, component",result,Factors such as team chemistry... will likely remain difficult to measure.,팀워크(팀 케미스트리)와 같은 요소들은 여전히 측정하기 어려울 것이다.
+136,chemistry,조화/팀워크,"rapport, bond",discord,"Factors such as team chemistry, which is related to how well people get along...",사람들이 얼마나 잘 어울리는지와 관련이 있는 팀워크(팀 케미스트리)와 같은 요소들...
+137,be related to,연관있다,be connected to,be unrelated,"...team chemistry, which is related to how well people get along...",...사람들이 얼마나 잘 어울리는지와 관련이 있는 팀워크...
+138,get along,어울리다,"socialize, harmonize",fight,...which is related to how well people get along...,...사람들이 얼마나 잘 어울리는지와 관련이 있는...
+139,remain,여전히~이다,"stay, persist",leave,...will likely remain difficult to measure.,...여전히 측정하기 어려울 것이다.
+140,similarly,유사하게,"likewise, equally",differently,"Similarly, predicting player performance in a match cannot be entirely accurate...","마찬가지로, 경기에서 선수의 성적을 예측하는 것은 완전히 정확할 수는 없다..."
+141,performance,성적/성과,"execution, feat",failure,"Similarly, predicting player performance in a match cannot be entirely accurate...","마찬가지로, 경기에서 선수의 성적을 예측하는 것은 완전히 정확할 수는 없다..."
+142,match,경기,"game, contest",conflict,"Similarly, predicting player performance in a match cannot be entirely accurate...","마찬가지로, 경기에서 선수의 성적을 예측하는 것은 완전히 정확할 수는 없다..."
+143,entirely,완전히,"completely, totally",partially,"Similarly, predicting player performance in a match cannot be entirely accurate...","마찬가지로, 경기에서 선수의 성적을 예측하는 것은 완전히 정확할 수는 없다..."
+144,accurate,정확한,"precise, exact",inaccurate,"Similarly, predicting player performance in a match cannot be entirely accurate as players are humans...","마찬가지로, 경기에서 선수의 성적을 예측하는 것은 완전히 정확할 수는 없는데, 선수들은 인간이기 때문이다..."
+145,machine,기계,"engine, mechanism",human,...cannot be entirely accurate as players are humans and not machines.,...선수들은 인간이지 기계가 아니기 때문에 (예측이) 완전히 정확할 수는 없다.
+146,undeniably,명백하게,"certainly, obviously",doubtfully,"Still, sports analytics is undeniably elevating the level of play across various sports...","그럼에도 불구하고, 스포츠 분석 정보는 명백하게 다양한 스포츠에 걸쳐 경기 수준을 높여주고 있다..."
+147,elevate,높이다,"raise, boost",lower,"Still, sports analytics is undeniably elevating the level of play across various sports...","그럼에도 불구하고, 스포츠 분석 정보는 명백하게 다양한 스포츠에 걸쳐 경기 수준을 높여주고 있다..."
+148,various,다양한,"diverse, manifold",similar,"Still, sports analytics is undeniably elevating the level of play across various sports...","그럼에도 불구하고, 스포츠 분석 정보는 명백하게 다양한 스포츠에 걸쳐 경기 수준을 높여주고 있다..."
+149,development,발전,"growth, progress",decline,...and fans are enjoying this development.,...그리고 팬들은 이러한 발전을 즐기고 있다.

@@ -1,0 +1,128 @@
+﻿item_no,word,meaning_ko,synonym,antonym,example_en,example_ko,source_file
+1,win,이기다,"defeat, beat",lose,When the Oakland Athletics... won 20 games in a row...,Oakland Athletics가 잇달아 20게임을 이겼을 때...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+2,in a row,잇달아,"consecutively, successively",intermittently,...won 20 games in a row in 2002...,...2002년에 잇달아 20게임을 이겼을 때...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+3,professional,전문적인,"expert, specialist",amateur,...the professional sports industry was shocked.,...전문 스포츠 업계는 충격을 받았다.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+4,industry,산업,"business, field",,...the professional sports industry was shocked.,...전문 스포츠 업계는 충격을 받았다.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+5,shocked,충격받은,"stunned, startled",calm,...the professional sports industry was shocked.,...전문 스포츠 업계는 충격을 받았다.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+6,limited,제한된,"restricted, finite",unlimited,...a small team with limited funds...,...제한된 자금을 가진 작은 팀이었는데...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+7,fund,자금,"capital, finances",debt,...a small team with limited funds...,...제한된 자금을 가진 작은 팀이었는데...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+8,attract,끌어들이다,"draw, appeal",repel,...difficult for them to attract elite players.,...엘리트 선수들을 끌어들이는 것을 어렵게 만들었다.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+9,elite,엘리트의,"top-tier, prime",common,...difficult for them to attract elite players.,...엘리트 선수들을 끌어들이는 것을 어렵게 만들었다.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+10,adopt,도입하다,"accept, embrace",reject,The key to their success was adopting sabermetrics...,성공의 열쇠는 세이버메트릭스를 도입한 것이었다.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+11,sabermetrics,데이터분석법,baseball analytics,,"...adopting sabermetrics, a statistical model...",...통계 모델인 세이버메트릭스를 도입한 것...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+12,statistical,통계적인,"numerical, data-based",anecdotal,"...adopting sabermetrics, a statistical model...",...통계 모델인 세이버메트릭스를 도입한 것...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+13,make a decision,의사결정하다,"decide, determine",hesitate,...used for making decisions in baseball.,...야구에서 의사결정을 내리는 데 사용되는...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+14,a large amount of,많은 양의,"plenty of, a mass of",a small amount,It tries to use large amounts of information...,그것은 많은 양의 정보를 사용하려고 노력한다...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+15,information,정보,"data, facts",ignorance,It tries to use large amounts of information...,그것은 많은 양의 정보를 사용하려고 노력한다...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+16,discover,발견하다,"find out, detect",hide,"...to discover patterns, trends, and insights...","...패턴, 추세, 그리고 통찰력을 발견하기 위해...",YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+17,insight,통찰력,"intuition, wisdom",ignorance,"...to discover patterns, trends, and insights...","...패턴, 추세, 그리고 통찰력을 발견하기 위해...",YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+18,traditional,전통적인,"conventional, customary",modern,...difficult to find with traditional ways...,...전통적인 방식으로는 찾기 어려운...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+19,statistics,통계,"data, figures",,...traditional ways of studying statistics.,...통계를 연구하는 전통적인 방식.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+20,normally,일반적으로,"usually, typically",abnormally,"Normally, coaches and managers prefer players...","일반적으로, 코치와 감독들은 선수들을 선호한다...",YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+21,prefer,선호하다,"favor, like better",dislike,"Normally, coaches and managers prefer players...","일반적으로, 코치와 감독들은 선수들을 선호한다...",YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+22,tend to,~하는 경향이 있다,"be inclined to, prone to",,...for such players tend to hit more home runs...,...그러한 선수들은 홈런을 더 많이 치는 경향이 있다...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+23,home run,홈런,"homer, long ball",,...tend to hit more home runs and extra-base hits.,...더 많은 홈런과 장타를 치는 경향이 있기 때문에.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+24,extra-base hit,장타,"power hit, long hit",single,...tend to hit more home runs and extra-base hits.,...더 많은 홈런과 장타를 치는 경향이 있기 때문에.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+25,offensive,공격의,"aggressive, attacking",defensive,...players’ offensive skills can be better measured...,...선수들의 공격 기술은 더 잘 측정될 수 있다...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+26,measure,측정하다,"assess, calculate",guess,...can be better measured by the frequency...,...빈도에 의해 더 잘 측정될 수 있다...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+27,frequency,빈도,"regularity, rate",rarity,...measured by the frequency with which they...,...그들이 ~하는 빈도에 의해 측정되는...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+28,reach,도달하다,"arrive at, attain",depart,...with which they safely reach base.,...그들이 안전하게 베이스에 도달하는...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+29,base,베이스,"foundation, bottom",top,...with which they safely reach base.,...그들이 안전하게 베이스에 도달하는...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+30,matter,중요하다,"count, be significant",be trivial,It does not matter whether this is achieved...,이것이 성취되는지 여부는 중요하지 않다...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+31,achieve,성취하다,"accomplish, fulfill",fail,...whether this is achieved through hits...,...이것이 안타를 통해 성취되는지...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+32,hit,안타,"strike, base hit",miss,"...achieved through hits, walks, or...","...안타, 볼넷, 또는 ~를 통해 성취되는지...",YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+33,walk,볼넷,base on balls,run,"...achieved through hits, walks, or...","...안타, 볼넷, 또는 ~를 통해 성취되는지...",YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+34,hit by pitch,데드볼,hit batsman,,...or hits by pitch.,...또는 몸에 맞는 공을 통해.,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+35,identify,파악하다,"recognize, pinpoint",confuse,To identify the most effective technique...,가장 효과적인 기술을 파악하기 위해...,YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+36,underrated,저평가된,"undervalued, overlooked",overrated,(유사 맥락 지문 활용),(지문 내용 기반),YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+37,significant,중요한,"important, meaningful",trivial,(유사 맥락 지문 활용),(지문 내용 기반),YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+38,contribution,기여,"input, donation",withdrawal,(유사 맥락 지문 활용),(지문 내용 기반),YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+39,budget,예산,"finances, allowance",,(유사 맥락 지문 활용),(지문 내용 기반),YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+40,prompt,촉발하다,"stimulate, trigger",delay,(유사 맥락 지문 활용),(지문 내용 기반),YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+41,spark,자극하다,"ignite, activate",extinguish,(유사 맥락 지문 활용),(지문 내용 기반),YBM 영어1 3과 단어 정리 1_5 - YBM 영어1 3과 단어 정리.csv
+42,movement,움직임,"motion, activity",stillness,...data on players’ movement patterns...,...선수들의 움직임 패턴에 관한 데이터...,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+64,recruitment,모집,"hiring, enrollment",dismissal,The team... to recruit players who fit...,그 팀은... 적합한 선수들을 모집하기 위해...,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+65,injury,부상,"harm, wound",recovery,...sensors to prevent injuries.,...부상을 예방하기 위해 (센서를 사용하여).,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+66,prevention,예방,"protection, avoidance",promotion,...sensors to prevent injuries.,...부상을 예방하기 위해 (센서를 사용하여).,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+68,fit,적합하다,"suit, be appropriate",mismatch,...recruit players who fit the team’s style...,...팀의 스타일에 적합한 선수들을 모집하기 위해.,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+69,heart rate,심박동수,"pulse, heartbeat",,"...players’ movement patterns, heart rates...","...선수들의 움직임 패턴, 심박동수...",YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+70,vital sign,활력 징후,clinical signs,,"...heart rates, and vital signs...","...심박동수, 그리고 활력 징후...",YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+71,GPS tracker,GPS트래커,"locator, tracking device",,...by using GPS trackers and sensors...,...GPS 트래커와 센서를 사용함으로써...,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+72,tactical,전술적인,"strategic, calculated",unplanned,...they used live data to make tactical decisions...,...전술적인 결정을 내리기 위해 데이터를 사용했다.,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+73,substitution,교체,"replacement, exchange",permanence,...decisions such as substitutions and formations.,...교체와 대형 같은 결정들.,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+74,formation,대형,"arrangement, structure",chaos,...decisions such as substitutions and formations.,...교체와 대형 같은 결정들.,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+75,praise,칭찬하다,"compliment, admire",criticize,The data team was praised for its efforts...,데이터 팀은 그 노력에 대해 찬사를 받았다.,YBM 영어1 3과 단어 정리 2_5 - YBM 영어1 3과 단어 정리.csv
+76,emergence,등장,"appearance, arrival",disappearance,The emergence of sports analytics...,스포츠 분석 정보의 등장은...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+77,unnoticed,간과되는,"overlooked, hidden",noticeable,...did not go unnoticed by the Korean...,...한국 (스포츠 업계)에 의해 간과되지 않았다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+78,notable,주목할만한,"remarkable, striking",insignificant,One notable example of success is...,성공의 한 가지 주목할만한 예는...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+79,example,예시,"instance, illustration",,One notable example of success is...,성공의 한 가지 주목할만한 예는...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+80,debut,첫 출전,"first appearance, launch",retirement,Following its debut at the Winter Olympic...,동계 올림픽에서의 첫 출전 이후...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+81,recognize,인식하다,"identify, acknowledge",ignore,...the team recognized the need to enhance...,...그 팀은 향상할 필요성을 인식했다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+82,enhance,향상하다,"improve, boost",worsen,...recognized the need to enhance its sweeping...,...스위핑 기술을 향상할 필요성을 인식했다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+83,sweep,쓸다,"brush, clean",dirty,Sweeping melts the ice and makes...,스위핑은 얼음을 녹여서 (~하게 만든다).,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+84,technique,기술,"skill, method",clumsiness,...to enhance its sweeping technique.,...스위핑 기술을 향상하기 위해.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+85,melt,녹이다,"thaw, dissolve",freeze,Sweeping melts the ice and makes...,스위핑은 얼음을 녹여서 (~하게 만든다).,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+86,miss,놓치다,"lose, overlook",catch,...the stone moves too fast and misses the target.,...스톤이 너무 빨리 움직여 목표물을 놓친다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+87,depend on,~에 달려있다,"rely on, count on",be independent,The amount of ice melting depends on...,얼음이 녹는 양은 ~에 달려 있다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+88,pressure,압력,"stress, force",relief,...depends on the sweeping speed and pressure.,...스위핑 속도와 압력에 달려 있다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+89,transfer,전달하다,"move, shift",stay,...hard to transfer enough force to the broom.,...빗자루에 충분한 힘을 전달하기 어렵다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+90,broom,빗자루,"brush, sweeper",,...hard to transfer enough force to the broom.,...빗자루에 충분한 힘을 전달하기 어렵다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+91,effective,효과적인,"efficient, productive",useless,To identify the most effective technique...,가장 효과적인 기술을 파악하기 위해...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+92,measurement,측정,"calculation, assessment",guess,...designed a sweeping measurement device.,...스위핑 측정 장치를 고안했다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+93,device,장치,"gadget, tool",,The device consisted of infrared cameras...,그 장치는 적외선 카메라로 구성되었다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+94,consist of,~로 구성되다,"be composed of, comprise",exclude,The device consisted of infrared cameras...,그 장치는 적외선 카메라로 구성되었다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+95,infrared,적외선의,thermal,...consisted of infrared cameras and sensors...,...적외선 카메라와 센서로 구성되었다.,,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+96,attach,부착하다,"fasten, affix",detach,...sensors attached to the players’ bodies...,...선수들의 몸에 부착된 센서들...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+97,motion,동작,"movement, action",stillness,Through the device and motion-capture screens...,장치와 동작 포착 화면을 통해...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+98,value,값,"worth, merit",worthlessness,...foot pressure values and other data...,...발의 압력 수치와 다른 데이터...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+99,obtain,획득하다,"acquire, gain",lose,...and other data were obtained for analysis.,...다른 데이터들이 분석을 위해 수집되었다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+100,monitor,모니터하다,"observe, watch",ignore,After monitoring changes in the temperature...,온도의 변화를 모니터링한 후에...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+101,temperature,온도,"heat, climate",,...changes in the temperature of the ice surface...,...얼음 표면 온도의 변화...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+102,surface,표면,"exterior, outside",interior,...temperature of the ice surface...,...얼음 표면의 온도...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+103,conclude,결론짓다,"finish, decide",start,...the team concluded that speed was more...,...팀은 속도가 더 (~하다고) 결론지었다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+104,economical,경제적인,"thrifty, cost-effective",wasteful,...speed was more economical than strength...,...속도가 힘보다 더 경제적이었다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+105,strength,힘,"power, might",weakness,...economical than strength for sweeping.,...스위핑에 있어 힘보다 (속도가 더) 경제적이었다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+106,critical,결정적인,"crucial, essential",trivial,The use of data analysis was critical...,데이터 분석의 사용은 결정적이었다.,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+107,successful,성공적인,"prosperous, triumphant",failed,The successful use of sports analytics was...,스포츠 분석 정보의 성공적인 사용은...,YBM 영어1 3과 단어 정리 3_5 - YBM 영어1 3과 단어 정리.csv
+108,archery,양궁,bowmanship,,The Korean women’s archery team...,한국 여자 양궁 팀은...,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+109,dominate,지배하다,"control, rule",follow,...had dominated the sport for decades.,...수십 년 동안 그 종목을 지배해 왔다.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+110,decade,10년,ten years,,...had dominated the sport for decades.,...수십 년 동안 그 종목을 지배해 왔다.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+111,maintain,유지하다,"keep, sustain",abandon,...to maintain its edge over its rivals...,...라이벌들에 대한 우위를 유지하기 위해...,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+112,edge,우위,"advantage, lead",disadvantage,...to maintain its edge over its rivals...,...라이벌들에 대한 우위를 유지하기 위해...,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+113,rival,라이벌,"competitor, opponent",ally,...to maintain its edge over its rivals...,...라이벌들에 대한 우위를 유지하기 위해...,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+114,preparation,준비,"readiness, training",neglect,...in preparation for the 2020 Tokyo Olympics.,...2020 도쿄 올림픽 준비 과정에서.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+115,advanced,선진의,"sophisticated, leading",primitive,...by using advanced visual computing technology...,...선진 시각 컴퓨팅 기술을 사용함으로써...,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+116,visual,시각의,"optical, visible",auditory,...using advanced visual computing technology...,...선진 시각 컴퓨팅 기술을 사용함으로써...,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+117,computing technology,컴퓨팅기술,"IT, digital tech",,...visual computing technology to convert...,...변환하기 위한 컴퓨팅 기술.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+118,convert,변환하다,"transform, change",maintain,...to convert facial color variations into...,...얼굴 색의 변화를 ~로 변환하기 위해.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+119,facial,얼굴의,"visage, front",,...to convert facial color variations into...,...얼굴 색의 변화를 ~로 변환하기 위해.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+120,variation,변화,"change, alteration",sameness,...facial color variations into heart rates.,...얼굴 색의 변화를 심박동수로 (변환).,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+121,psychological,심리적인,"mental, emotional",physical,This data was used for psychological training...,이 데이터는 심리 훈련에 사용되었다.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+122,stable,안정적인,"steady, firm",unstable,...help players maintain stable heart rates...,...선수들이 안정적인 심박동수를 유지하도록...,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+123,crucial,중요한,"essential, vital",insignificant,...during crucial moments.,...중요한 순간 동안.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+124,moment,순간,"instant, point",eternity,...during crucial moments.,...중요한 순간 동안.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+125,adjust,조절하다,"adapt, modify",disarrange,...AI coach that helped adjust shooting form.,...슈팅 자세를 조절하는 것을 돕는 AI 코치.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+126,request,요청하다,"ask, demand",refuse,The team managers requested that the AI coach...,팀 매니저들은 AI 코치에게 (~을) 요청했다.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+127,edit,편집하다,"revise, modify",publish,...requested that the AI coach edit training videos...,...훈련 영상을 편집할 것을 요청했다.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+128,assist,도움을 주다,"help, aid",hinder,...to assist with practical analysis.,...실질적인 분석을 돕기 위해.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+129,practical,실질적인,"useful, realistic",impractical,...to assist with practical analysis.,...실질적인 분석을 돕기 위해.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+130,habit,습관,"custom, routine",innovation,...analyze the players’ usual habits...,...선수들의 평소 습관을 분석하기 위해.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+131,weakness,약점,"flaw, defect",strength,...usual habits or weaknesses.,...평소 습관이나 약점을 (분석하기 위해).,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+132,hand,안겨주다,"pass, give",take,...handed them their ninth Olympic gold medal...,...그들에게 9번째 올림픽 금메달을 안겨주었다.,YBM 영어1 3과 단어장 정리 4_5 - YBM 영어1 3과 단어장 정리.csv
+133,limitation,한계,"restriction, constraint",freedom,There are still limitations to what data analysis...,데이터 분석이 (포착할 수 있는 것)에는 여전히 한계가 있다.,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+134,capture,포착하다,"seize, record",release,...to what data analysis can capture in games.,...경기에서 데이터 분석이 포착할 수 있는 것.,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+135,factor,요소,"element, component",result,Factors such as team chemistry...,팀 케미스트리와 같은 요소들은...,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+136,chemistry,조화,"rapport, bond",discord,Factors such as team chemistry...,팀 케미스트리(조화)와 같은 요소들은...,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+137,be related to,연관있다,be connected to,be unrelated,...which is related to how well people...,...사람들이 얼마나 잘 (~하는지)와 연관된.,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+138,get along,어울리다,"socialize, harmonize",fight,...how well people get along...,...사람들이 얼마나 잘 어울리는지...,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+139,remain,여전히~이다,"stay, persist",leave,...will likely remain difficult to measure.,...여전히 측정하기 어려울 것이다.,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+140,similarly,유사하게,"likewise, equally",differently,"Similarly, predicting player performance...","마찬가지로, 선수의 성적을 예측하는 것은...",YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+141,performance,실적/성적,"execution, feat",failure,...predicting player performance in a match...,...경기에서 선수의 성적을 예측하는 것...,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+142,match,경기,"game, contest",conflict,...player performance in a match...,...경기에서의 선수 성적...,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+143,entirely,완전히,"completely, totally",partially,...cannot be entirely accurate...,...완전히 정확할 수는 없다...,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+144,accurate,정확한,"precise, exact",inaccurate,...cannot be entirely accurate as players...,...선수들이 (~하기 때문에) 완전히 정확할 수는 없다.,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+145,machine,기계,"engine, mechanism",human,...as players are humans and not machines.,...선수들은 인간이지 기계가 아니기 때문이다.,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+146,undeniably,명백하게,"certainly, obviously",doubtfully,...sports analytics is undeniably elevating...,...스포츠 분석 정보는 명백하게 높여주고 있다.,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+147,elevate,높이다,"raise, boost",lower,...is undeniably elevating the level of play...,...경기 수준을 명백하게 높여주고 있다.,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+148,various,다양한,"diverse, manifold",similar,...across various sports...,...다양한 스포츠에 걸쳐...,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
+149,development,발전,"growth, progress",decline,...fans are enjoying this development.,...팬들은 이러한 발전을 즐기고 있다.,YBM 영어1 3과 단어장 정리 5_5 - YBM 영어1 3과 단어장 정리.csv
