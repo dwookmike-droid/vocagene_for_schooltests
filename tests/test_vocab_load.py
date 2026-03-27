@@ -75,15 +75,27 @@ class VocabLoadTestCase(unittest.TestCase):
 
     def test_shared_generation_load_path_fails_before_generation_on_schema_error(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
-            path = Path(tmp_dir) / "missing_columns.csv"
-            self._write_csv(
-                path,
-                MISSING_REQUIRED_COLUMNS_FIXTURE["header"],
-                MISSING_REQUIRED_COLUMNS_FIXTURE["rows"],
-            )
+            failure_cases = [
+                (
+                    "missing_columns",
+                    MISSING_REQUIRED_COLUMNS_FIXTURE["header"],
+                    MISSING_REQUIRED_COLUMNS_FIXTURE["rows"],
+                    "Missing required columns",
+                ),
+                (
+                    "blank_source_file",
+                    MISSING_SOURCE_FILE_FIXTURE["header"],
+                    MISSING_SOURCE_FILE_FIXTURE["rows"],
+                    "source_file",
+                ),
+            ]
+            for name, header, rows, message in failure_cases:
+                path = Path(tmp_dir) / f"{name}.csv"
+                self._write_csv(path, header, rows)
 
-            with self.assertRaisesRegex(ValueError, "Missing required columns"):
-                load_from_ingest(path)
+                with self.subTest(case=name):
+                    with self.assertRaisesRegex(ValueError, message):
+                        load_normalized_vocab_csv(path)
 
     def _write_csv(self, path: Path, header: list[str], rows: list[list[str]]) -> None:
         with path.open("w", encoding="utf-8-sig", newline="") as handle:
