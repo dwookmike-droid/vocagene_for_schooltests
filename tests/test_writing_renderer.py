@@ -40,6 +40,46 @@ class WritingRendererTestCase(unittest.TestCase):
             self.assertIn("한글쓰기 실전버전", test_html)
             self.assertIn("&nbsp;", test_html)
 
+    def test_write_writing_sheet_set_freezes_titles_numbering_and_print_css(self) -> None:
+        entries = [
+            VocabEntry(
+                item_no=1,
+                word="win",
+                meaning_ko="이기다",
+                synonym="defeat, beat",
+                antonym="lose",
+                example_en="",
+                example_ko="",
+                source_file="sample.csv",
+            ),
+            VocabEntry(
+                item_no=2,
+                word="attempt",
+                meaning_ko="시도하다",
+                synonym="try",
+                antonym="give up",
+                example_en="",
+                example_ko="",
+                source_file="sample.csv",
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            output_dir = Path(tmp_dir)
+
+            write_writing_sheet_set(entries, "Contract", output_dir)
+
+            practice_html = (output_dir / "english_writing_practice.html").read_text(encoding="utf-8")
+            test_html = (output_dir / "english_writing_test.html").read_text(encoding="utf-8")
+
+            self.assertIn("<title>Contract 영어쓰기 연습버전</title>", practice_html)
+            self.assertIn("<title>Contract 영어쓰기 실전버전</title>", test_html)
+            self.assertIn("001", practice_html)
+            self.assertIn("002", practice_html)
+            self.assertIn('class="answer faint"', practice_html)
+            self.assertIn('class="answer blank"', test_html)
+            self.assertIn("@media print", practice_html)
+            self.assertIn("@media print", test_html)
+
 
 if __name__ == "__main__":
     unittest.main()

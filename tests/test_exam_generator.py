@@ -7,6 +7,19 @@ from vocab_test_generator.models import VocabEntry
 
 
 class ExamGeneratorTestCase(unittest.TestCase):
+    def test_build_exam_default_contract_uses_three_sections_of_ten(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        document = build_exam(entries, title="Contract", seed=7)
+
+        self.assertEqual(document.title, "Contract")
+        self.assertEqual(document.total_count, 30)
+        self.assertEqual([question.question_no for question in document.questions], list(range(1, 31)))
+        counts = {}
+        for question in document.questions:
+            counts[question.question_type] = counts.get(question.question_type, 0) + 1
+        self.assertEqual(counts, {"word_to_meaning": 10, "meaning_to_word": 10, "multiple_choice": 10})
+
     def test_build_exam_creates_requested_count(self) -> None:
         entries = [self._entry(index) for index in range(1, 13)]
         document = build_exam(entries, title="Test", count=9, seed=3)

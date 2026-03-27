@@ -8,15 +8,15 @@ import unittest
 from tests.integration import CliIntegrationTestCase, REVIEW_HEADER, SOURCE_HEADER, VOCAB_HEADER
 
 
-class CliOutputContractsTestCase(CliIntegrationTestCase):
-    def test_raw_to_review_preserves_unparsable_lines_in_review_csv(self) -> None:
+class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
+    def test_grouped_raw_to_review_preserves_unparsable_lines_in_review_csv(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             raw_path = root / "raw.txt"
             raw_path.write_text("[Lesson 3]\n[1~3]\n1. win (이기다)\nbroken line\n3. lose (지다)\n", encoding="utf-8")
             output_path = root / "review.csv"
 
-            result = self.run_cli("raw-to-review", raw_path, output_path)
+            result = self.run_cli("ingest", "raw-to-review", raw_path, output_path)
 
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(self.read_csv_rows(output_path)[0].keys(), dict.fromkeys(REVIEW_HEADER).keys())
@@ -34,18 +34,18 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
                 self.read_csv_rows(output_path),
             )
 
-    def test_raw_to_review_missing_input_path_fails_without_partial_output(self) -> None:
+    def test_grouped_raw_to_review_missing_input_path_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             output_path = root / "review.csv"
 
-            result = self.run_cli("raw-to-review", root / "missing.txt", output_path)
+            result = self.run_cli("ingest", "raw-to-review", root / "missing.txt", output_path)
 
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("No such file or directory", result.stderr)
             self.assertFalse(output_path.exists())
 
-    def test_csv_dir_to_vocab_warns_on_gap_without_fail_on_gap(self) -> None:
+    def test_grouped_csv_dir_to_vocab_warns_on_gap_without_fail_on_gap(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             input_dir = root / "csv"
@@ -62,6 +62,7 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             output_path = root / "vocab.csv"
 
             result = self.run_cli(
+                "ingest",
                 "csv-dir-to-vocab",
                 input_dir,
                 output_path,
@@ -76,7 +77,7 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertTrue(output_path.exists())
             self.assertEqual([row["item_no"] for row in self.read_csv_rows(output_path)], ["1", "3"])
 
-    def test_csv_dir_to_vocab_fail_on_gap_stops_without_output(self) -> None:
+    def test_grouped_csv_dir_to_vocab_fail_on_gap_stops_without_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             input_dir = root / "csv"
@@ -93,6 +94,7 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             output_path = root / "vocab.csv"
 
             result = self.run_cli(
+                "ingest",
                 "csv-dir-to-vocab",
                 input_dir,
                 output_path,
@@ -107,7 +109,7 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertIn("Warning: missing item numbers detected: 2", result.stderr)
             self.assertFalse(output_path.exists())
 
-    def test_csv_dir_to_vocab_required_column_failure_stops_without_output(self) -> None:
+    def test_grouped_csv_dir_to_vocab_required_column_failure_stops_without_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             input_dir = root / "csv"
@@ -118,20 +120,20 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             )
             output_path = root / "vocab.csv"
 
-            result = self.run_cli("csv-dir-to-vocab", input_dir, output_path)
+            result = self.run_cli("ingest", "csv-dir-to-vocab", input_dir, output_path)
 
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Missing required columns", result.stderr)
             self.assertFalse(output_path.exists())
 
-    def test_vocab_to_html_matches_current_output_contract(self) -> None:
+    def test_grouped_build_exam_standard_matches_current_output_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             vocab_path = root / "vocab.csv"
             output_dir = root / "standard"
             self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(30))
 
-            result = self.run_cli("vocab-to-html", vocab_path, output_dir, "--title", "Legacy Standard")
+            result = self.run_cli("build", "exam", "standard", vocab_path, output_dir, "--title", "Grouped Standard")
 
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(
@@ -142,7 +144,7 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             student_html = (output_dir / "student_test.html").read_text(encoding="utf-8")
             answer_html = (output_dir / "answer_sheet.html").read_text(encoding="utf-8")
 
-            self.assertIn("<title>Legacy Standard 시험지</title>", student_html)
+            self.assertIn("<title>Grouped Standard 시험지</title>", student_html)
             self.assertEqual(re.findall(r"Section \d+", student_html), ["Section 1", "Section 2", "Section 3"])
             self.assertEqual(
                 re.findall(r'<h2 class="section-title">([^<]+)</h2>', student_html),
@@ -153,31 +155,31 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertEqual(student_html.count('class="answer-line"'), 20)
             self.assertEqual(student_html.count('class="choices"'), 10)
             self.assertIn("@media print", student_html)
-            self.assertIn("<title>Legacy Standard 정답지</title>", answer_html)
+            self.assertIn("<title>Grouped Standard 정답지</title>", answer_html)
             self.assertIn("@media print", answer_html)
 
-    def test_vocab_to_html_insufficient_input_fails_without_partial_output(self) -> None:
+    def test_grouped_build_exam_standard_insufficient_input_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             vocab_path = root / "small.csv"
             output_dir = root / "standard"
             self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(2))
 
-            result = self.run_cli("vocab-to-html", vocab_path, output_dir, "--title", "Too Small")
+            result = self.run_cli("build", "exam", "standard", vocab_path, output_dir, "--title", "Too Small")
 
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Not enough vocab entries", result.stderr)
             self.assertFalse((output_dir / "student_test.html").exists())
             self.assertFalse((output_dir / "answer_sheet.html").exists())
 
-    def test_vocab_to_relations_html_matches_current_output_contract(self) -> None:
+    def test_grouped_build_exam_relations_matches_current_output_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             vocab_path = root / "vocab.csv"
             output_dir = root / "relations"
             self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(30))
 
-            result = self.run_cli("vocab-to-relations-html", vocab_path, output_dir, "--title", "Legacy Relations")
+            result = self.run_cli("build", "exam", "relations", vocab_path, output_dir, "--title", "Grouped Relations")
 
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(
@@ -196,7 +198,7 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             mixed_html = (output_dir / "mixed_relations_test.html").read_text(encoding="utf-8")
             answer_html = (output_dir / "synonym_answers.html").read_text(encoding="utf-8")
 
-            self.assertIn("<title>Legacy Relations 동의어 시험 시험지</title>", synonym_html)
+            self.assertIn("<title>Grouped Relations 동의어 시험 시험지</title>", synonym_html)
             self.assertEqual(re.findall(r"Section \d+", synonym_html), ["Section 1", "Section 2"])
             self.assertEqual(
                 re.findall(r'<h2 class="section-title">([^<]+)</h2>', synonym_html),
@@ -217,10 +219,10 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertEqual(mixed_html.count('class="choices"'), 10)
             self.assertIn("@media print", mixed_html)
 
-            self.assertIn("<title>Legacy Relations 동의어 시험 정답지</title>", answer_html)
+            self.assertIn("<title>Grouped Relations 동의어 시험 정답지</title>", answer_html)
             self.assertIn("@media print", answer_html)
 
-    def test_vocab_to_relations_html_insufficient_input_fails_without_partial_output(self) -> None:
+    def test_grouped_build_exam_relations_insufficient_input_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             vocab_path = root / "small.csv"
@@ -228,7 +230,9 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(2))
 
             result = self.run_cli(
-                "vocab-to-relations-html",
+                "build",
+                "exam",
+                "relations",
                 vocab_path,
                 output_dir,
                 "--title",
@@ -245,14 +249,14 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertIn("Not enough unique entries", result.stderr)
             self.assertEqual(list(output_dir.glob("*.html")), [])
 
-    def test_vocab_to_writing_html_matches_current_output_contract(self) -> None:
+    def test_grouped_build_worksheet_writing_matches_current_output_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             vocab_path = root / "vocab.csv"
             output_dir = root / "writing"
             self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(3))
 
-            result = self.run_cli("vocab-to-writing-html", vocab_path, output_dir, "--title", "Legacy Writing")
+            result = self.run_cli("build", "worksheet", "writing", vocab_path, output_dir, "--title", "Grouped Writing")
 
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(
@@ -268,14 +272,14 @@ class CliOutputContractsTestCase(CliIntegrationTestCase):
             practice_html = (output_dir / "korean_writing_practice.html").read_text(encoding="utf-8")
             test_html = (output_dir / "korean_writing_test.html").read_text(encoding="utf-8")
 
-            self.assertIn("<title>Legacy Writing 한글쓰기 연습버전</title>", practice_html)
+            self.assertIn("<title>Grouped Writing 한글쓰기 연습버전</title>", practice_html)
             self.assertEqual(re.findall(r'<div class="no">(\d{3})</div>', practice_html), ["001", "002", "003"])
             self.assertIn('class="answer faint"', practice_html)
             self.assertIn("syn-1", practice_html)
             self.assertIn("ant-1", practice_html)
             self.assertIn("@media print", practice_html)
 
-            self.assertIn("<title>Legacy Writing 한글쓰기 실전버전</title>", test_html)
+            self.assertIn("<title>Grouped Writing 한글쓰기 실전버전</title>", test_html)
             self.assertIn('class="answer blank"', test_html)
             self.assertIn("&nbsp;", test_html)
             self.assertIn("@media print", test_html)

@@ -8,6 +8,26 @@ from vocab_test_generator.models import ExamDocument, ExamQuestion
 
 
 class HtmlRendererTestCase(unittest.TestCase):
+    def test_render_exam_html_freezes_title_counts_and_print_css(self) -> None:
+        document = ExamDocument(
+            title="Contract",
+            total_count=3,
+            questions=[
+                ExamQuestion(1, "word_to_meaning", "word-1", "뜻-1", 1),
+                ExamQuestion(2, "meaning_to_word", "뜻-2", "word-2", 2),
+                ExamQuestion(3, "multiple_choice", "word-3", "A. 뜻-3", 3, ["뜻-3", "뜻-x", "뜻-y", "뜻-z"]),
+            ],
+        )
+
+        html = _render_exam_html(document)
+
+        self.assertIn("<title>Contract 시험지</title>", html)
+        self.assertIn("문항 수: 3", html)
+        self.assertEqual(re.findall(r"총 (\d+)문항", html), ["1", "1", "1"])
+        self.assertIn("@media print", html)
+        self.assertEqual(html.count('class="answer-line"'), 2)
+        self.assertEqual(html.count('class="choices"'), 1)
+
     def test_render_exam_html_numbers_sections_in_display_order(self) -> None:
         document = ExamDocument(
             title="Mixed",

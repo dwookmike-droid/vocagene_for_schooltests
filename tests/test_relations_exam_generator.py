@@ -12,6 +12,37 @@ from vocab_test_generator.relations_exam_generator import (
 
 
 class RelationsExamGeneratorTestCase(unittest.TestCase):
+    def test_build_relations_default_contract_balances_relation_sections(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        synonym_document = build_synonym_exam(entries, title="Synonym")
+        antonym_document = build_antonym_exam(entries, title="Antonym")
+        mixed_document = build_mixed_relations_exam(entries, title="Mixed")
+
+        self.assertEqual(synonym_document.total_count, 30)
+        self.assertEqual(antonym_document.total_count, 30)
+        self.assertEqual(mixed_document.total_count, 30)
+        self.assertEqual(
+            [question.question_type for question in synonym_document.questions[:2]],
+            ["word_to_synonym", "word_to_synonym"],
+        )
+        self.assertEqual(
+            [question.question_type for question in antonym_document.questions[:2]],
+            ["word_to_antonym", "word_to_antonym"],
+        )
+        mixed_counts = {}
+        for question in mixed_document.questions:
+            mixed_counts[question.question_type] = mixed_counts.get(question.question_type, 0) + 1
+        self.assertEqual(
+            mixed_counts,
+            {
+                "word_to_synonym": 10,
+                "word_to_antonym": 10,
+                "synonym_choice": 5,
+                "antonym_choice": 5,
+            },
+        )
+
     def test_build_synonym_exam_creates_two_sections(self) -> None:
         entries = [self._entry(index) for index in range(1, 21)]
         document = build_synonym_exam(entries, title="Synonym", count=10, seed=3)
