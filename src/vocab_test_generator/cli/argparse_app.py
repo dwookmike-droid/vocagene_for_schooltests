@@ -73,7 +73,7 @@ def _build_legacy_shim_parsers(subparsers: argparse._SubParsersAction[argparse.A
     )
     _configure_writing_parser(
         subparsers.add_parser("vocab-to-writing-html", help="Generate writing worksheet HTML files from normalized vocab CSV."),
-        build_writing_set.run,
+        build_writing_set.run_legacy,
     )
 
 
@@ -119,4 +119,3 @@ def _configure_writing_parser(parser: argparse.ArgumentParser, handler) -> None:
     parser.add_argument("output_dir", type=Path, help="Directory for generated HTML files.")
     parser.add_argument("--title", default=DEFAULT_TITLE, help="Worksheet title.")
     parser.set_defaults(handler=handler)
-

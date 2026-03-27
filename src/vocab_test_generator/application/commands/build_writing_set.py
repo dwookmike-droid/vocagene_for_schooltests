@@ -8,12 +8,16 @@ from ...writing_renderer import write_writing_sheet_set
 
 
 def run(args: Namespace) -> int:
-    return run_with_paths(args.input, args.output_dir, title=args.title)
+    return run_with_paths(args.input, args.output_dir, title=args.title, allow_empty=False)
 
 
-def run_with_paths(input_path: Path, output_dir: Path, *, title: str) -> int:
+def run_legacy(args: Namespace) -> int:
+    return run_with_paths(args.input, args.output_dir, title=args.title, allow_empty=True)
+
+
+def run_with_paths(input_path: Path, output_dir: Path, *, title: str, allow_empty: bool) -> int:
     entries = load_normalized_vocab_csv(input_path)
-    if not entries:
+    if not entries and not allow_empty:
         raise ValueError("Writing worksheets require at least one valid entry.")
     write_writing_sheet_set(entries, title=title, output_dir=output_dir)
     return 0

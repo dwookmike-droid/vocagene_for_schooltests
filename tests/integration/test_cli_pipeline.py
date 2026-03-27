@@ -140,6 +140,13 @@ class CanonicalGroupedCliPipelineTestCase(CliIntegrationTestCase):
 
 
 class LegacyCliCompatibilitySmokeTestCase(CliIntegrationTestCase):
+    def test_cli_package_re_exports_build_parser(self) -> None:
+        from vocab_test_generator.cli import build_parser
+
+        parser = build_parser()
+
+        self.assertEqual(parser.prog, "vocab-review")
+
     def test_legacy_raw_to_review_smoke(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
@@ -211,6 +218,26 @@ class LegacyCliCompatibilitySmokeTestCase(CliIntegrationTestCase):
             vocab_path = root / "vocab.csv"
             output_dir = root / "writing"
             self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(3))
+
+            result = self.run_cli("vocab-to-writing-html", vocab_path, output_dir, "--title", "Legacy Writing")
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(
+                sorted(path.name for path in output_dir.glob("*.html")),
+                [
+                    "english_writing_practice.html",
+                    "english_writing_test.html",
+                    "korean_writing_practice.html",
+                    "korean_writing_test.html",
+                ],
+            )
+
+    def test_legacy_vocab_to_writing_html_allows_header_only_csv(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "empty.csv"
+            output_dir = root / "writing"
+            self.write_csv(vocab_path, VOCAB_HEADER, [])
 
             result = self.run_cli("vocab-to-writing-html", vocab_path, output_dir, "--title", "Legacy Writing")
 
