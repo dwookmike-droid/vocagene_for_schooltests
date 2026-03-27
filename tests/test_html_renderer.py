@@ -15,6 +15,9 @@ class HtmlRendererTestCase(unittest.TestCase):
         positions = [text.index(item) for item in texts]
         self.assertEqual(positions, sorted(positions))
 
+    def assert_regex_count(self, pattern: str, html: str, expected_count: int) -> None:
+        self.assertEqual(len(re.findall(pattern, html, re.DOTALL)), expected_count)
+
     def test_render_exam_html_freezes_title_counts_and_print_css(self) -> None:
         document = ExamDocument(
             title="Contract",
@@ -36,6 +39,19 @@ class HtmlRendererTestCase(unittest.TestCase):
         self.assert_text_order(text, ["영어를 보고 뜻 쓰기", "뜻을 보고 영어 쓰기", "객관식 뜻 고르기"])
         self.assertEqual(re.findall(r"\b\d+\.\s", text), ["1. ", "2. ", "3. "])
         self.assertEqual(re.findall(r"\b[A-D]\.\s", text), ["A. ", "B. ", "C. ", "D. "])
+        self.assert_regex_count(
+            r"<article[^>]*>\s*<div[^>]*>\d+\.\s[^<]+</div>\s*<div[^>]*>\s*</div>\s*</article>",
+            html,
+            2,
+        )
+        self.assertRegex(
+            html,
+            re.compile(
+                r"<article[^>]*>\s*<div[^>]*>3\.\sword-3</div>\s*<div[^>]*>"
+                r"(?:\s*<div[^>]*>[A-D]\.\s[^<]+</div>){4}\s*</div>\s*</article>",
+                re.DOTALL,
+            ),
+        )
         self.assertIn("뜻-3", text)
         self.assertIn("@media print", html)
 

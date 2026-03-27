@@ -158,6 +158,10 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertEqual(re.findall(r"총 (\d+)문항", student_text), ["10", "10", "10"])
             self.assertEqual([int(number) for number in re.findall(r"\b(\d+)\.\s", student_text)], list(range(1, 31)))
             self.assertEqual(len(re.findall(r"\b[A-D]\.\s", student_text)), 40)
+            self.assertEqual(
+                len(re.findall(r"<tr><td>\d+</td><td>[^<]+</td><td>[^<]+</td></tr>", answer_html)),
+                30,
+            )
             self.assertIn("@media print", student_html)
             self.assertIn("Grouped Standard 정답지", answer_html)
             self.assertIn("@media print", answer_html)
@@ -254,6 +258,10 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertIn("@media print", mixed_html)
 
             self.assertIn("Grouped Relations 동의어 시험 정답지", answer_html)
+            self.assertEqual(
+                len(re.findall(r"<tr><td>\d+</td><td>[^<]+</td><td>[^<]+</td></tr>", answer_html)),
+                30,
+            )
             self.assertIn("@media print", answer_html)
 
     def test_grouped_build_exam_relations_insufficient_input_fails_without_partial_output(self) -> None:
@@ -296,6 +304,22 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertIn("Missing required columns", result.stderr)
             self.assertEqual(list(output_dir.glob("*.html")), [])
 
+    def test_grouped_build_exam_relations_blank_source_file_fails_without_partial_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "blank_source.csv"
+            output_dir = root / "relations"
+            rows = self.make_vocab_rows(30)
+            for row in rows:
+                row[-1] = ""
+            self.write_csv(vocab_path, VOCAB_HEADER, rows)
+
+            result = self.run_cli("build", "exam", "relations", vocab_path, output_dir, "--title", "Blank Source")
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("source_file", result.stderr)
+            self.assertEqual(list(output_dir.glob("*.html")), [])
+
     def test_grouped_build_worksheet_writing_matches_current_output_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
@@ -327,10 +351,12 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertIn("뜻-1", practice_text)
             self.assertIn("syn-1", practice_text)
             self.assertIn("ant-1", practice_text)
+            self.assertEqual(len(re.findall(r"<div[^>]*>\s*뜻-\d+\s*</div>", practice_html)), 3)
             self.assertIn("@media print", practice_html)
 
             self.assertIn("Grouped Writing 한글쓰기 실전버전", test_html)
             self.assertIn("&nbsp;", test_html)
+            self.assertEqual(len(re.findall(r"<div[^>]*>\s*&nbsp;\s*</div>", test_html)), 3)
             self.assertIn("@media print", test_html)
             self.assertIn("word-1", test_text)
 
@@ -362,6 +388,22 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
 
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Missing required columns", result.stderr)
+            self.assertEqual(list(output_dir.glob("*.html")), [])
+
+    def test_grouped_build_worksheet_writing_blank_source_file_fails_without_partial_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "blank_source.csv"
+            output_dir = root / "writing"
+            rows = self.make_vocab_rows(3)
+            for row in rows:
+                row[-1] = ""
+            self.write_csv(vocab_path, VOCAB_HEADER, rows)
+
+            result = self.run_cli("build", "worksheet", "writing", vocab_path, output_dir, "--title", "Blank Source")
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("source_file", result.stderr)
             self.assertEqual(list(output_dir.glob("*.html")), [])
 
 
