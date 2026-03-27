@@ -8,6 +8,13 @@ from vocab_test_generator.models import ExamDocument, ExamQuestion
 
 
 class HtmlRendererTestCase(unittest.TestCase):
+    def normalized_text(self, html: str) -> str:
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+    def assert_text_order(self, text: str, texts: list[str]) -> None:
+        positions = [text.index(item) for item in texts]
+        self.assertEqual(positions, sorted(positions))
+
     def test_render_exam_html_freezes_title_counts_and_print_css(self) -> None:
         document = ExamDocument(
             title="Contract",
@@ -20,13 +27,17 @@ class HtmlRendererTestCase(unittest.TestCase):
         )
 
         html = _render_exam_html(document)
+        text = self.normalized_text(html)
 
-        self.assertIn("<title>Contract 시험지</title>", html)
-        self.assertIn("문항 수: 3", html)
+        self.assertIn("Contract 시험지", text)
+        self.assertIn("문항 수: 3", text)
         self.assertEqual(re.findall(r"총 (\d+)문항", html), ["1", "1", "1"])
+        self.assertEqual(re.findall(r"Section \d+", text), ["Section 1", "Section 2", "Section 3"])
+        self.assert_text_order(text, ["영어를 보고 뜻 쓰기", "뜻을 보고 영어 쓰기", "객관식 뜻 고르기"])
+        self.assertEqual(re.findall(r"\b\d+\.\s", text), ["1. ", "2. ", "3. "])
+        self.assertEqual(re.findall(r"\b[A-D]\.\s", text), ["A. ", "B. ", "C. ", "D. "])
+        self.assertIn("뜻-3", text)
         self.assertIn("@media print", html)
-        self.assertEqual(html.count('class="answer-line"'), 2)
-        self.assertEqual(html.count('class="choices"'), 1)
 
     def test_render_exam_html_numbers_sections_in_display_order(self) -> None:
         document = ExamDocument(
@@ -41,9 +52,10 @@ class HtmlRendererTestCase(unittest.TestCase):
         )
 
         html = _render_exam_html(document)
+        text = self.normalized_text(html)
 
         self.assertEqual(
-            re.findall(r"Section \d+", html),
+            re.findall(r"Section \d+", text),
             ["Section 1", "Section 2", "Section 3", "Section 4"],
         )
 

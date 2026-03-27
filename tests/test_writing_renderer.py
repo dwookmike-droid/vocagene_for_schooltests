@@ -34,6 +34,7 @@ class WritingRendererTestCase(unittest.TestCase):
             practice_html = (output_dir / "korean_writing_practice.html").read_text(encoding="utf-8")
             test_html = (output_dir / "korean_writing_test.html").read_text(encoding="utf-8")
 
+            self.assertIn("한글쓰기 연습버전", practice_html)
             self.assertIn("이기다", practice_html)
             self.assertIn("defeat", practice_html)
             self.assertIn("lose", practice_html)
@@ -71,12 +72,13 @@ class WritingRendererTestCase(unittest.TestCase):
             practice_html = (output_dir / "english_writing_practice.html").read_text(encoding="utf-8")
             test_html = (output_dir / "english_writing_test.html").read_text(encoding="utf-8")
 
-            self.assertIn("<title>Contract 영어쓰기 연습버전</title>", practice_html)
-            self.assertIn("<title>Contract 영어쓰기 실전버전</title>", test_html)
+            self.assertIn("Contract 영어쓰기 연습버전", practice_html)
+            self.assertIn("Contract 영어쓰기 실전버전", test_html)
             self.assertIn("001", practice_html)
             self.assertIn("002", practice_html)
-            self.assertIn('class="answer faint"', practice_html)
-            self.assertIn('class="answer blank"', test_html)
+            self.assertIn("시도하다", practice_html)
+            self.assertIn("give up", practice_html)
+            self.assertIn("&nbsp;", test_html)
             self.assertIn("@media print", practice_html)
             self.assertIn("@media print", test_html)
 
