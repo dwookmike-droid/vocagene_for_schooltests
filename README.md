@@ -6,6 +6,20 @@
 
 현재는 `raw source -> review CSV` 단계까지 구현되어 있다.
 
+## 테스트
+
+기본 테스트 진입점은 아래 명령이다.
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+통합 테스트용 fixture는 아래 원칙을 따른다.
+
+- 작은 synthetic fixture는 각 테스트에서 `tempfile`로 직접 생성한다.
+- 현실적인 normalized vocab 기준 샘플은 `samples/vocab/ybm_lesson3_vocab.csv`를 canonical fixture로 본다.
+- 재사용되는 edge case만 `tests/fixtures/` 아래에 작게 커밋한다.
+
 ## 목표
 
 사용자가 제공한 영어 학습 소스에서 단어 목록을 추출하거나 정제하고, 학교 내신형 단어시험지를 자동 생성한다.
