@@ -1,0 +1,87 @@
+{
+  "file name" : "올림포스단어프린트.pdf",
+  "number of pages" : 13,
+  "author" : null,
+  "title" : null,
+  "creation date" : "D:20260327110343Z00'00'",
+  "modification date" : "D:20260327110343Z00'00'",
+  "kids" : [ {
+    "type" : "image",
+    "id" : 1,
+    "page number" : 1,
+    "bounding box" : [ 0.0, 0.0, 1708.0, 2410.0 ],
+    "source" : "올림포스단어프린트_images/imageFile1.png"
+  }, {
+    "type" : "image",
+    "id" : 2,
+    "page number" : 2,
+    "bounding box" : [ 0.0, 0.0, 1730.0, 2473.0 ],
+    "source" : "올림포스단어프린트_images/imageFile2.png"
+  }, {
+    "type" : "image",
+    "id" : 3,
+    "page number" : 3,
+    "bounding box" : [ 0.0, 0.0, 2104.0, 2935.0 ],
+    "source" : "올림포스단어프린트_images/imageFile3.png"
+  }, {
+    "type" : "image",
+    "id" : 4,
+    "page number" : 4,
+    "bounding box" : [ 0.0, 0.0, 1742.0, 2411.0 ],
+    "source" : "올림포스단어프린트_images/imageFile4.png"
+  }, {
+    "type" : "image",
+    "id" : 5,
+    "page number" : 5,
+    "bounding box" : [ 0.0, 0.0, 1804.0, 2570.0 ],
+    "source" : "올림포스단어프린트_images/imageFile5.png"
+  }, {
+    "type" : "image",
+    "id" : 6,
+    "page number" : 6,
+    "bounding box" : [ 0.0, 0.0, 1713.0, 2395.0 ],
+    "source" : "올림포스단어프린트_images/imageFile6.png"
+  }, {
+    "type" : "image",
+    "id" : 7,
+    "page number" : 7,
+    "bounding box" : [ 0.0, 0.0, 1698.0, 2350.0 ],
+    "source" : "올림포스단어프린트_images/imageFile7.png"
+  }, {
+    "type" : "image",
+    "id" : 8,
+    "page number" : 8,
+    "bounding box" : [ 0.0, 0.0, 1709.0, 2334.0 ],
+    "source" : "올림포스단어프린트_images/imageFile8.png"
+  }, {
+    "type" : "image",
+    "id" : 9,
+    "page number" : 9,
+    "bounding box" : [ 0.0, 0.0, 1709.0, 2333.0 ],
+    "source" : "올림포스단어프린트_images/imageFile9.png"
+  }, {
+    "type" : "image",
+    "id" : 10,
+    "page number" : 10,
+    "bounding box" : [ 0.0, 0.0, 1613.0, 2253.0 ],
+    "source" : "올림포스단어프린트_images/imageFile10.png"
+  }, {
+    "type" : "image",
+    "id" : 11,
+    "page number" : 11,
+    "bounding box" : [ 0.0, 0.0, 1788.0, 2413.0 ],
+    "source" : "올림포스단어프린트_images/imageFile11.png"
+  }, {
+    "type" : "image",
+    "id" : 12,
+    "page number" : 12,
+    "bounding box" : [ 0.0, 0.0, 1667.0, 2285.0 ],
+    "source" : "올림포스단어프린트_images/imageFile12.png"
+  }, {
+    "type" : "image",
+    "id" : 13,
+    "page number" : 13,
+    "bounding box" : [ 0.0, 0.0, 1653.0, 2303.0 ],
+    "source" : "올림포스단어프린트_images/imageFile13.png"
+  } ]
+}
