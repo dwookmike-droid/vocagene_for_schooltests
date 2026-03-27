@@ -13,6 +13,9 @@ class WritingRendererTestCase(unittest.TestCase):
     def assert_regex_count(self, pattern: str, html: str, expected_count: int) -> None:
         self.assertEqual(len(re.findall(pattern, html, re.DOTALL)), expected_count)
 
+    def extract_item_blocks(self, html: str) -> list[str]:
+        return re.findall(r"<article[^>]*>(.*?)</article>", html, re.DOTALL)
+
     def test_write_writing_sheet_set_creates_four_files(self) -> None:
         entries = [
             VocabEntry(
@@ -82,21 +85,16 @@ class WritingRendererTestCase(unittest.TestCase):
             self.assertIn("002", practice_html)
             self.assertIn("시도하다", practice_html)
             self.assertIn("give up", practice_html)
-            self.assertRegex(
-                practice_html,
-                re.compile(
-                    r"<article[^>]*>.*?<div[^>]*>\s*시도하다\s*</div>.*?<div[^>]*>\s*attempt\s*</div>.*?</article>",
-                    re.DOTALL,
-                ),
-            )
-            self.assertRegex(
-                test_html,
-                re.compile(
-                    r"<article[^>]*>.*?<div[^>]*>\s*시도하다\s*</div>.*?<div[^>]*>\s*&nbsp;\s*</div>.*?</article>",
-                    re.DOTALL,
-                ),
-            )
-            self.assertNotIn(">attempt<", test_html)
+            practice_items = self.extract_item_blocks(practice_html)
+            test_items = self.extract_item_blocks(test_html)
+
+            self.assertEqual(len(practice_items), 2)
+            self.assertEqual(len(test_items), 2)
+            self.assertIn("시도하다", practice_items[1])
+            self.assertIn(">attempt<", practice_items[1])
+            self.assertIn("시도하다", test_items[1])
+            self.assertIn("&nbsp;", test_items[1])
+            self.assertNotIn(">attempt<", test_items[1])
             self.assert_regex_count(r"<div[^>]*>\s*&nbsp;\s*</div>", test_html, 2)
             self.assertIn("@media print", practice_html)
             self.assertIn("@media print", test_html)

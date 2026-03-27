@@ -234,9 +234,13 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             )
 
             synonym_html = (output_dir / "synonym_test.html").read_text(encoding="utf-8")
+            antonym_html = (output_dir / "antonym_test.html").read_text(encoding="utf-8")
             mixed_html = (output_dir / "mixed_relations_test.html").read_text(encoding="utf-8")
-            answer_html = (output_dir / "synonym_answers.html").read_text(encoding="utf-8")
+            synonym_answer_html = (output_dir / "synonym_answers.html").read_text(encoding="utf-8")
+            antonym_answer_html = (output_dir / "antonym_answers.html").read_text(encoding="utf-8")
+            mixed_answer_html = (output_dir / "mixed_relations_answers.html").read_text(encoding="utf-8")
             synonym_text = self.normalized_text(synonym_html)
+            antonym_text = self.normalized_text(antonym_html)
             mixed_text = self.normalized_text(mixed_html)
 
             self.assertIn("Grouped Relations 동의어 시험 시험지", synonym_text)
@@ -246,6 +250,14 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertEqual([int(number) for number in re.findall(r"\b(\d+)\.\s", synonym_text)], list(range(1, 31)))
             self.assertEqual(len(re.findall(r"\b[A-D]\.\s", synonym_text)), 0)
             self.assertIn("@media print", synonym_html)
+
+            self.assertIn("Grouped Relations 반의어 시험 시험지", antonym_text)
+            self.assertEqual(re.findall(r"Section \d+", antonym_text), ["Section 1", "Section 2"])
+            self.assert_text_order(antonym_text, ["단어를 보고 반의어 쓰기", "반의어를 보고 원 단어 쓰기"])
+            self.assertEqual(re.findall(r"총 (\d+)문항", antonym_text), ["15", "15"])
+            self.assertEqual([int(number) for number in re.findall(r"\b(\d+)\.\s", antonym_text)], list(range(1, 31)))
+            self.assertEqual(len(re.findall(r"\b[A-D]\.\s", antonym_text)), 0)
+            self.assertIn("@media print", antonym_html)
 
             self.assertEqual(re.findall(r"Section \d+", mixed_text), ["Section 1", "Section 2", "Section 3", "Section 4"])
             self.assert_text_order(
@@ -257,12 +269,26 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertEqual(len(re.findall(r"\b[A-D]\.\s", mixed_text)), 40)
             self.assertIn("@media print", mixed_html)
 
-            self.assertIn("Grouped Relations 동의어 시험 정답지", answer_html)
+            self.assertIn("Grouped Relations 동의어 시험 정답지", synonym_answer_html)
             self.assertEqual(
-                len(re.findall(r"<tr><td>\d+</td><td>[^<]+</td><td>[^<]+</td></tr>", answer_html)),
+                len(re.findall(r"<tr><td>\d+</td><td>[^<]+</td><td>[^<]+</td></tr>", synonym_answer_html)),
                 30,
             )
-            self.assertIn("@media print", answer_html)
+            self.assertIn("@media print", synonym_answer_html)
+
+            self.assertIn("Grouped Relations 반의어 시험 정답지", antonym_answer_html)
+            self.assertEqual(
+                len(re.findall(r"<tr><td>\d+</td><td>[^<]+</td><td>[^<]+</td></tr>", antonym_answer_html)),
+                30,
+            )
+            self.assertIn("@media print", antonym_answer_html)
+
+            self.assertIn("Grouped Relations 혼합 관계 시험 정답지", mixed_answer_html)
+            self.assertEqual(
+                len(re.findall(r"<tr><td>\d+</td><td>[^<]+</td><td>[^<]+</td></tr>", mixed_answer_html)),
+                30,
+            )
+            self.assertIn("@media print", mixed_answer_html)
 
     def test_grouped_build_exam_relations_insufficient_input_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:

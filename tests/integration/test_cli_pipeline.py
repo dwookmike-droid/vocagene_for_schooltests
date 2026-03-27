@@ -10,7 +10,7 @@ from tests.integration import CliIntegrationTestCase, SOURCE_HEADER, VOCAB_HEADE
 class CanonicalGroupedCliPipelineTestCase(CliIntegrationTestCase):
     """Intentional red tests until Task 3 lands the grouped CLI surface."""
 
-    def test_grouped_ingest_command_contract(self) -> None:
+    def test_grouped_ingest_raw_to_review_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
             raw_path = root / "raw.txt"
