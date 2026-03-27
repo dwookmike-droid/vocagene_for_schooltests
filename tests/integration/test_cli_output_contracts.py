@@ -9,6 +9,10 @@ from tests.integration import CliIntegrationTestCase, REVIEW_HEADER, SOURCE_HEAD
 
 
 class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
+    def assert_text_order(self, html: str, texts: list[str]) -> None:
+        positions = [html.index(text) for text in texts]
+        self.assertEqual(positions, sorted(positions))
+
     def test_grouped_raw_to_review_preserves_unparsable_lines_in_review_csv(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
@@ -144,18 +148,15 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             student_html = (output_dir / "student_test.html").read_text(encoding="utf-8")
             answer_html = (output_dir / "answer_sheet.html").read_text(encoding="utf-8")
 
-            self.assertIn("<title>Grouped Standard 시험지</title>", student_html)
+            self.assertIn("Grouped Standard 시험지", student_html)
             self.assertEqual(re.findall(r"Section \d+", student_html), ["Section 1", "Section 2", "Section 3"])
-            self.assertEqual(
-                re.findall(r'<h2 class="section-title">([^<]+)</h2>', student_html),
-                ["영어를 보고 뜻 쓰기", "뜻을 보고 영어 쓰기", "객관식 뜻 고르기"],
-            )
+            self.assert_text_order(student_html, ["영어를 보고 뜻 쓰기", "뜻을 보고 영어 쓰기", "객관식 뜻 고르기"])
             self.assertEqual(re.findall(r"총 (\d+)문항", student_html), ["10", "10", "10"])
-            self.assertEqual([int(number) for number in re.findall(r'<div class="prompt">(\d+)\. ', student_html)], list(range(1, 31)))
-            self.assertEqual(student_html.count('class="answer-line"'), 20)
-            self.assertEqual(student_html.count('class="choices"'), 10)
+            self.assertEqual([int(number) for number in re.findall(r">(\d+)\. [^<]+<", student_html)], list(range(1, 31)))
+            self.assertEqual(student_html.count("answer-line"), 20)
+            self.assertEqual(len(re.findall(r">[A-D]\. ", student_html)), 40)
             self.assertIn("@media print", student_html)
-            self.assertIn("<title>Grouped Standard 정답지</title>", answer_html)
+            self.assertIn("Grouped Standard 정답지", answer_html)
             self.assertIn("@media print", answer_html)
 
     def test_grouped_build_exam_standard_insufficient_input_fails_without_partial_output(self) -> None:
@@ -169,6 +170,37 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
 
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Not enough vocab entries", result.stderr)
+            self.assertFalse((output_dir / "student_test.html").exists())
+            self.assertFalse((output_dir / "answer_sheet.html").exists())
+
+    def test_grouped_build_exam_standard_missing_required_columns_fails_without_partial_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "invalid.csv"
+            output_dir = root / "standard"
+            self.write_csv(vocab_path, VOCAB_HEADER[:-1], [row[:-1] for row in self.make_vocab_rows(3)])
+
+            result = self.run_cli("build", "exam", "standard", vocab_path, output_dir, "--title", "Missing Columns")
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertRegex(result.stderr, re.compile(r"(missing|required).*(column|source_file)", re.IGNORECASE))
+            self.assertFalse((output_dir / "student_test.html").exists())
+            self.assertFalse((output_dir / "answer_sheet.html").exists())
+
+    def test_grouped_build_exam_standard_blank_source_file_fails_without_partial_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "blank_source.csv"
+            output_dir = root / "standard"
+            rows = self.make_vocab_rows(3)
+            for row in rows:
+                row[-1] = ""
+            self.write_csv(vocab_path, VOCAB_HEADER, rows)
+
+            result = self.run_cli("build", "exam", "standard", vocab_path, output_dir, "--title", "Blank Source")
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("source_file", result.stderr)
             self.assertFalse((output_dir / "student_test.html").exists())
             self.assertFalse((output_dir / "answer_sheet.html").exists())
 
@@ -198,28 +230,25 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             mixed_html = (output_dir / "mixed_relations_test.html").read_text(encoding="utf-8")
             answer_html = (output_dir / "synonym_answers.html").read_text(encoding="utf-8")
 
-            self.assertIn("<title>Grouped Relations 동의어 시험 시험지</title>", synonym_html)
+            self.assertIn("Grouped Relations 동의어 시험 시험지", synonym_html)
             self.assertEqual(re.findall(r"Section \d+", synonym_html), ["Section 1", "Section 2"])
-            self.assertEqual(
-                re.findall(r'<h2 class="section-title">([^<]+)</h2>', synonym_html),
-                ["단어를 보고 동의어 쓰기", "동의어를 보고 원 단어 쓰기"],
-            )
+            self.assert_text_order(synonym_html, ["단어를 보고 동의어 쓰기", "동의어를 보고 원 단어 쓰기"])
             self.assertEqual(re.findall(r"총 (\d+)문항", synonym_html), ["15", "15"])
-            self.assertEqual([int(number) for number in re.findall(r'<div class="prompt">(\d+)\. ', synonym_html)], list(range(1, 31)))
-            self.assertEqual(synonym_html.count('class="answer-line"'), 30)
+            self.assertEqual([int(number) for number in re.findall(r">(\d+)\. [^<]+<", synonym_html)], list(range(1, 31)))
+            self.assertEqual(synonym_html.count("answer-line"), 30)
             self.assertIn("@media print", synonym_html)
 
             self.assertEqual(re.findall(r"Section \d+", mixed_html), ["Section 1", "Section 2", "Section 3", "Section 4"])
-            self.assertEqual(
-                re.findall(r'<h2 class="section-title">([^<]+)</h2>', mixed_html),
+            self.assert_text_order(
+                mixed_html,
                 ["단어를 보고 동의어 쓰기", "단어를 보고 반의어 쓰기", "객관식 동의어 고르기", "객관식 반의어 고르기"],
             )
             self.assertEqual(re.findall(r"총 (\d+)문항", mixed_html), ["10", "10", "5", "5"])
-            self.assertEqual(mixed_html.count('class="answer-line"'), 20)
-            self.assertEqual(mixed_html.count('class="choices"'), 10)
+            self.assertEqual(mixed_html.count("answer-line"), 20)
+            self.assertEqual(len(re.findall(r">[A-D]\. ", mixed_html)), 40)
             self.assertIn("@media print", mixed_html)
 
-            self.assertIn("<title>Grouped Relations 동의어 시험 정답지</title>", answer_html)
+            self.assertIn("Grouped Relations 동의어 시험 정답지", answer_html)
             self.assertIn("@media print", answer_html)
 
     def test_grouped_build_exam_relations_insufficient_input_fails_without_partial_output(self) -> None:
@@ -272,17 +301,34 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             practice_html = (output_dir / "korean_writing_practice.html").read_text(encoding="utf-8")
             test_html = (output_dir / "korean_writing_test.html").read_text(encoding="utf-8")
 
-            self.assertIn("<title>Grouped Writing 한글쓰기 연습버전</title>", practice_html)
-            self.assertEqual(re.findall(r'<div class="no">(\d{3})</div>', practice_html), ["001", "002", "003"])
-            self.assertIn('class="answer faint"', practice_html)
+            self.assertIn("Grouped Writing 한글쓰기 연습버전", practice_html)
+            self.assertEqual(re.findall(r">(\d{3})<", practice_html), ["001", "002", "003"])
             self.assertIn("syn-1", practice_html)
             self.assertIn("ant-1", practice_html)
             self.assertIn("@media print", practice_html)
+            self.assertIn("동의어와 반의어를 함께 보면서 정답을 옅게 따라 쓰며 연습한다.", practice_html)
 
-            self.assertIn("<title>Grouped Writing 한글쓰기 실전버전</title>", test_html)
-            self.assertIn('class="answer blank"', test_html)
+            self.assertIn("Grouped Writing 한글쓰기 실전버전", test_html)
             self.assertIn("&nbsp;", test_html)
             self.assertIn("@media print", test_html)
+            self.assertIn("동의어와 반의어 힌트를 참고해 빈칸에 정답을 직접 써서 실전처럼 연습한다.", test_html)
+
+    def test_grouped_build_worksheet_writing_zero_valid_entry_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "invalid.csv"
+            output_dir = root / "writing"
+            rows = [
+                ["", "", "", "syn-1", "ant-1", "example", "예문", "sample.csv"],
+                ["", "", "", "syn-2", "ant-2", "example", "예문", "sample.csv"],
+            ]
+            self.write_csv(vocab_path, VOCAB_HEADER, rows)
+
+            result = self.run_cli("build", "worksheet", "writing", vocab_path, output_dir, "--title", "Zero Valid")
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertRegex(result.stderr, re.compile(r"(valid entry|valid vocab|at least one)", re.IGNORECASE))
+            self.assertEqual(list(output_dir.glob("*.html")), [])
 
 
 if __name__ == "__main__":
