@@ -77,7 +77,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             )
 
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertTrue(result.stderr.strip())
+            self.assertIn("missing item numbers", result.stderr)
             self.assertTrue(output_path.exists())
             self.assertEqual([row["item_no"] for row in self.read_csv_rows(output_path)], ["1", "3"])
 
@@ -110,7 +110,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             )
 
             self.assertNotEqual(result.returncode, 0)
-            self.assertTrue(result.stderr.strip())
+            self.assertIn("missing item numbers", result.stderr)
             self.assertFalse(output_path.exists())
 
     def test_grouped_csv_dir_to_vocab_required_column_failure_stops_without_output(self) -> None:
@@ -127,7 +127,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             result = self.run_cli("ingest", "csv-dir-to-vocab", input_dir, output_path)
 
             self.assertNotEqual(result.returncode, 0)
-            self.assertTrue(result.stderr.strip())
+            self.assertIn("Missing required columns", result.stderr)
             self.assertFalse(output_path.exists())
 
     def test_grouped_build_exam_standard_matches_current_output_contract(self) -> None:
@@ -169,7 +169,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             result = self.run_cli("build", "exam", "standard", vocab_path, output_dir, "--title", "Too Small")
 
             self.assertNotEqual(result.returncode, 0)
-            self.assertTrue(result.stderr.strip())
+            self.assertRegex(result.stderr, re.compile(r"Not enough .*entries", re.IGNORECASE))
             self.assertFalse((output_dir / "student_test.html").exists())
             self.assertFalse((output_dir / "answer_sheet.html").exists())
 
@@ -178,12 +178,12 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             root = Path(tmp_dir)
             vocab_path = root / "invalid.csv"
             output_dir = root / "standard"
-            self.write_csv(vocab_path, VOCAB_HEADER[:-1], [row[:-1] for row in self.make_vocab_rows(3)])
+            self.write_csv(vocab_path, VOCAB_HEADER[:-1], [row[:-1] for row in self.make_vocab_rows(30)])
 
             result = self.run_cli("build", "exam", "standard", vocab_path, output_dir, "--title", "Missing Columns")
 
             self.assertNotEqual(result.returncode, 0)
-            self.assertTrue(result.stderr.strip())
+            self.assertIn("Missing required columns", result.stderr)
             self.assertFalse((output_dir / "student_test.html").exists())
             self.assertFalse((output_dir / "answer_sheet.html").exists())
 
@@ -192,7 +192,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             root = Path(tmp_dir)
             vocab_path = root / "blank_source.csv"
             output_dir = root / "standard"
-            rows = self.make_vocab_rows(3)
+            rows = self.make_vocab_rows(30)
             for row in rows:
                 row[-1] = ""
             self.write_csv(vocab_path, VOCAB_HEADER, rows)
@@ -200,7 +200,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             result = self.run_cli("build", "exam", "standard", vocab_path, output_dir, "--title", "Blank Source")
 
             self.assertNotEqual(result.returncode, 0)
-            self.assertTrue(result.stderr.strip())
+            self.assertIn("source_file", result.stderr)
             self.assertFalse((output_dir / "student_test.html").exists())
             self.assertFalse((output_dir / "answer_sheet.html").exists())
 
@@ -275,7 +275,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             )
 
             self.assertNotEqual(result.returncode, 0)
-            self.assertTrue(result.stderr.strip())
+            self.assertRegex(result.stderr, re.compile(r"Not enough .*entries", re.IGNORECASE))
             self.assertEqual(list(output_dir.glob("*.html")), [])
 
     def test_grouped_build_worksheet_writing_matches_current_output_contract(self) -> None:
@@ -303,16 +303,16 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
 
             self.assertIn("Grouped Writing 한글쓰기 연습버전", practice_html)
             self.assertEqual(re.findall(r"\b\d{3}\b", practice_html)[:3], ["001", "002", "003"])
+            self.assertIn("word-1", practice_html)
+            self.assertIn("뜻-1", practice_html)
             self.assertIn("syn-1", practice_html)
             self.assertIn("ant-1", practice_html)
             self.assertIn("@media print", practice_html)
-            self.assertIn("win", practice_html)
-            self.assertIn("이기다", practice_html)
 
             self.assertIn("Grouped Writing 한글쓰기 실전버전", test_html)
             self.assertIn("&nbsp;", test_html)
             self.assertIn("@media print", test_html)
-            self.assertIn("win", test_html)
+            self.assertIn("word-1", test_html)
 
     def test_grouped_build_worksheet_writing_zero_valid_entry_failure(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -328,7 +328,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             result = self.run_cli("build", "worksheet", "writing", vocab_path, output_dir, "--title", "Zero Valid")
 
             self.assertNotEqual(result.returncode, 0)
-            self.assertTrue(result.stderr.strip())
+            self.assertRegex(result.stderr, re.compile(r"(valid entry|at least one)", re.IGNORECASE))
             self.assertEqual(list(output_dir.glob("*.html")), [])
 
 
