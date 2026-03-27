@@ -8,8 +8,6 @@ from tests.integration import CliIntegrationTestCase, SOURCE_HEADER, VOCAB_HEADE
 
 
 class CanonicalGroupedCliPipelineTestCase(CliIntegrationTestCase):
-    """Intentional red tests until Task 3 lands the grouped CLI surface."""
-
     def test_grouped_ingest_raw_to_review_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
@@ -21,6 +19,124 @@ class CanonicalGroupedCliPipelineTestCase(CliIntegrationTestCase):
 
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertTrue(output_path.exists())
+
+    def test_grouped_ingest_csv_dir_to_vocab_contract(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            input_dir = root / "csv"
+            output_path = root / "vocab.csv"
+            self.write_csv(
+                input_dir / "part1.csv",
+                SOURCE_HEADER,
+                [["1", "win", "이기다", "defeat", "lose", "win games", "게임을 이기다"]],
+            )
+
+            result = self.run_cli("ingest", "csv-dir-to-vocab", input_dir, output_path)
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(output_path.exists())
+
+    def test_grouped_build_exam_standard_defaults_to_seed_7(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "vocab.csv"
+            default_output = root / "default"
+            explicit_output = root / "explicit"
+            self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(60))
+
+            default_result = self.run_cli("build", "exam", "standard", vocab_path, default_output, "--title", "Grouped Standard")
+            explicit_result = self.run_cli(
+                "build",
+                "exam",
+                "standard",
+                vocab_path,
+                explicit_output,
+                "--title",
+                "Grouped Standard",
+                "--seed",
+                "7",
+            )
+
+            self.assertEqual(default_result.returncode, 0, default_result.stderr)
+            self.assertEqual(explicit_result.returncode, 0, explicit_result.stderr)
+            self.assertEqual(
+                (default_output / "student_test.html").read_text(encoding="utf-8"),
+                (explicit_output / "student_test.html").read_text(encoding="utf-8"),
+            )
+            self.assertEqual(
+                (default_output / "answer_sheet.html").read_text(encoding="utf-8"),
+                (explicit_output / "answer_sheet.html").read_text(encoding="utf-8"),
+            )
+
+    def test_grouped_build_exam_standard_accepts_seed_override(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "vocab.csv"
+            default_output = root / "default"
+            override_output = root / "override"
+            self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(60))
+
+            default_result = self.run_cli("build", "exam", "standard", vocab_path, default_output, "--title", "Grouped Standard")
+            override_result = self.run_cli(
+                "build",
+                "exam",
+                "standard",
+                vocab_path,
+                override_output,
+                "--title",
+                "Grouped Standard",
+                "--seed",
+                "19",
+            )
+
+            self.assertEqual(default_result.returncode, 0, default_result.stderr)
+            self.assertEqual(override_result.returncode, 0, override_result.stderr)
+            self.assertNotEqual(
+                (default_output / "student_test.html").read_text(encoding="utf-8"),
+                (override_output / "student_test.html").read_text(encoding="utf-8"),
+            )
+
+    def test_grouped_build_exam_relations_contract(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "vocab.csv"
+            output_dir = root / "relations"
+            self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(30))
+
+            result = self.run_cli("build", "exam", "relations", vocab_path, output_dir, "--title", "Grouped Relations")
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(
+                sorted(path.name for path in output_dir.glob("*.html")),
+                [
+                    "antonym_answers.html",
+                    "antonym_test.html",
+                    "mixed_relations_answers.html",
+                    "mixed_relations_test.html",
+                    "synonym_answers.html",
+                    "synonym_test.html",
+                ],
+            )
+
+    def test_grouped_build_worksheet_writing_contract(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "vocab.csv"
+            output_dir = root / "writing"
+            self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(3))
+
+            result = self.run_cli("build", "worksheet", "writing", vocab_path, output_dir, "--title", "Grouped Writing")
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(
+                sorted(path.name for path in output_dir.glob("*.html")),
+                [
+                    "english_writing_practice.html",
+                    "english_writing_test.html",
+                    "korean_writing_practice.html",
+                    "korean_writing_test.html",
+                ],
+            )
 
 
 class LegacyCliCompatibilitySmokeTestCase(CliIntegrationTestCase):

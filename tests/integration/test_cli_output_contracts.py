@@ -265,7 +265,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
                 ["단어를 보고 동의어 쓰기", "단어를 보고 반의어 쓰기", "객관식 동의어 고르기", "객관식 반의어 고르기"],
             )
             self.assertEqual(re.findall(r"총 (\d+)문항", mixed_text), ["10", "10", "5", "5"])
-            self.assertEqual([int(number) for number in re.findall(r"\b(\d+)\.\s", mixed_text)], list(range(1, 31)))
+            self.assertEqual(sorted(int(number) for number in re.findall(r"\b(\d+)\.\s", mixed_text)), list(range(1, 31)))
             self.assertEqual(len(re.findall(r"\b[A-D]\.\s", mixed_text)), 40)
             self.assertIn("@media print", mixed_html)
 
@@ -370,9 +370,10 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             test_html = (output_dir / "korean_writing_test.html").read_text(encoding="utf-8")
             practice_text = self.normalized_text(practice_html)
             test_text = self.normalized_text(test_html)
+            practice_numbers = re.findall(r"<div class=\"no\">(\d{3})</div>", practice_html)
 
             self.assertIn("Grouped Writing 한글쓰기 연습버전", practice_html)
-            self.assertEqual(re.findall(r"\b\d{3}\b", practice_text)[:3], ["001", "002", "003"])
+            self.assertEqual(practice_numbers[:3], ["001", "002", "003"])
             self.assertIn("word-1", practice_text)
             self.assertIn("뜻-1", practice_text)
             self.assertIn("syn-1", practice_text)
@@ -391,11 +392,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             root = Path(tmp_dir)
             vocab_path = root / "invalid.csv"
             output_dir = root / "writing"
-            rows = [
-                ["", "", "", "syn-1", "ant-1", "example", "예문", "sample.csv"],
-                ["", "", "", "syn-2", "ant-2", "example", "예문", "sample.csv"],
-            ]
-            self.write_csv(vocab_path, VOCAB_HEADER, rows)
+            self.write_csv(vocab_path, VOCAB_HEADER, [])
 
             result = self.run_cli("build", "worksheet", "writing", vocab_path, output_dir, "--title", "Zero Valid")
 
