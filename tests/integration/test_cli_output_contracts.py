@@ -283,7 +283,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             )
             self.assertIn("@media print", antonym_answer_html)
 
-            self.assertIn("Grouped Relations 혼합 관계 시험 정답지", mixed_answer_html)
+            self.assertIn("Grouped Relations 관계어 혼합 시험 정답지", mixed_answer_html)
             self.assertEqual(
                 len(re.findall(r"<tr><td>\d+</td><td>[^<]+</td><td>[^<]+</td></tr>", mixed_answer_html)),
                 30,
