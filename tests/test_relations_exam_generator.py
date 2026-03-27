@@ -36,6 +36,14 @@ class RelationsExamGeneratorTestCase(unittest.TestCase):
         self.assertTrue(any(question.question_type in {"synonym_choice", "antonym_choice"} for question in document.questions))
         self.assertTrue(all(question.answer for question in document.questions))
 
+    def test_build_mixed_relations_exam_uses_unique_source_entries(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        document = build_mixed_relations_exam(entries, title="Mixed", count=12, seed=7)
+
+        source_item_numbers = [question.source_item_no for question in document.questions]
+        self.assertEqual(len(source_item_numbers), len(set(source_item_numbers)))
+
     def _entry(self, index: int, antonym: Optional[str] = None) -> VocabEntry:
         return VocabEntry(
             item_no=index,

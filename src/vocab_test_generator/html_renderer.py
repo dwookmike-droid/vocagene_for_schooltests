@@ -18,7 +18,11 @@ def write_answer_html(document: ExamDocument, output_path: Path) -> None:
 
 
 def _render_exam_html(document: ExamDocument) -> str:
-    section_blocks = "\n".join(_render_section(document.questions, question_type) for question_type in _ordered_types(document.questions))
+    ordered_types = _ordered_types(document.questions)
+    section_blocks = "\n".join(
+        _render_section(document.questions, question_type, index + 1)
+        for index, question_type in enumerate(ordered_types)
+    )
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -188,24 +192,24 @@ def _render_question_block(question: ExamQuestion) -> str:
     """
 
 
-def _render_section(questions: List[ExamQuestion], question_type: str) -> str:
+def _render_section(questions: List[ExamQuestion], question_type: str, section_number: int) -> str:
     section_questions = [question for question in questions if question.question_type == question_type]
     blocks = "\n".join(_render_question_block(question) for question in section_questions)
     title_map = {
-        "word_to_meaning": ("Section 1", "영어를 보고 뜻 쓰기"),
-        "meaning_to_word": ("Section 2", "뜻을 보고 영어 쓰기"),
-        "multiple_choice": ("Section 3", "객관식 뜻 고르기"),
-        "word_to_synonym": ("Section 1", "단어를 보고 동의어 쓰기"),
-        "synonym_to_word": ("Section 2", "동의어를 보고 원 단어 쓰기"),
-        "word_to_antonym": ("Section 1", "단어를 보고 반의어 쓰기"),
-        "antonym_to_word": ("Section 2", "반의어를 보고 원 단어 쓰기"),
-        "synonym_choice": ("Section 3", "객관식 동의어 고르기"),
-        "antonym_choice": ("Section 3", "객관식 반의어 고르기"),
+        "word_to_meaning": "영어를 보고 뜻 쓰기",
+        "meaning_to_word": "뜻을 보고 영어 쓰기",
+        "multiple_choice": "객관식 뜻 고르기",
+        "word_to_synonym": "단어를 보고 동의어 쓰기",
+        "synonym_to_word": "동의어를 보고 원 단어 쓰기",
+        "word_to_antonym": "단어를 보고 반의어 쓰기",
+        "antonym_to_word": "반의어를 보고 원 단어 쓰기",
+        "synonym_choice": "객관식 동의어 고르기",
+        "antonym_choice": "객관식 반의어 고르기",
     }
-    section_code, section_title = title_map[question_type]
+    section_title = title_map[question_type]
     return f"""
     <section class="section">
-      <div class="question-head">{section_code}</div>
+      <div class="question-head">Section {section_number}</div>
       <h2 class="section-title">{section_title}</h2>
       <p class="section-note">총 {len(section_questions)}문항</p>
       <div class="question-list">

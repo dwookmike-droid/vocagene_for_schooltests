@@ -77,14 +77,40 @@ def build_antonym_exam(entries: List[VocabEntry], title: str, count: int = 30, s
 def build_mixed_relations_exam(entries: List[VocabEntry], title: str, count: int = 30, seed: int = 17) -> ExamDocument:
     synonym_entries = [entry for entry in entries if entry.primary_synonym()]
     antonym_entries = [entry for entry in entries if entry.primary_antonym()]
+    relation_entries = [entry for entry in entries if entry.primary_synonym() or entry.primary_antonym()]
 
     synonym_count = min(count // 3, len(synonym_entries))
     antonym_count = min(count // 3, len(antonym_entries))
     choice_count = count - synonym_count - antonym_count
 
-    synonym_selected = _select_entries(synonym_entries, synonym_count, seed)
-    antonym_selected = _select_entries(antonym_entries, antonym_count, seed + 1)
-    choice_selected = _select_entries(antonym_entries + synonym_entries, choice_count, seed + 2)
+    if len(relation_entries) < count:
+        raise ValueError("Not enough unique entries for the requested mixed relation exam.")
+
+    synonym_only_entries = [entry for entry in synonym_entries if not entry.primary_antonym()]
+    antonym_only_entries = [entry for entry in antonym_entries if not entry.primary_synonym()]
+    both_relation_entries = [entry for entry in relation_entries if entry.primary_synonym() and entry.primary_antonym()]
+
+    synonym_selected = _select_entries_with_priority(
+        primary_entries=synonym_only_entries,
+        secondary_entries=both_relation_entries,
+        count=synonym_count,
+        seed=seed,
+    )
+    used_item_numbers = {entry.item_no for entry in synonym_selected}
+
+    antonym_selected = _select_entries_with_priority(
+        primary_entries=[entry for entry in antonym_only_entries if entry.item_no not in used_item_numbers],
+        secondary_entries=[entry for entry in both_relation_entries if entry.item_no not in used_item_numbers],
+        count=antonym_count,
+        seed=seed + 1,
+    )
+    used_item_numbers.update(entry.item_no for entry in antonym_selected)
+
+    choice_selected = _select_entries(
+        [entry for entry in relation_entries if entry.item_no not in used_item_numbers],
+        choice_count,
+        seed + 2,
+    )
 
     randomizer = random.Random(seed)
     questions: List[ExamQuestion] = []
@@ -172,3 +198,21 @@ def _select_entries(entries: List[VocabEntry], count: int, seed: int) -> List[Vo
     pool = entries[:]
     randomizer.shuffle(pool)
     return pool[:count]
+
+
+def _select_entries_with_priority(
+    primary_entries: List[VocabEntry],
+    secondary_entries: List[VocabEntry],
+    count: int,
+    seed: int,
+) -> List[VocabEntry]:
+    if count <= 0:
+        return []
+
+    primary_selected = _select_entries(primary_entries, min(count, len(primary_entries)), seed)
+    remaining = count - len(primary_selected)
+    if remaining <= 0:
+        return primary_selected
+
+    secondary_selected = _select_entries(secondary_entries, remaining, seed + 1000)
+    return primary_selected + secondary_selected
