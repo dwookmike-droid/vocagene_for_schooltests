@@ -47,17 +47,27 @@ VOCAB_HEADER = [
 
 class CliIntegrationTestCase(unittest.TestCase):
     maxDiff = None
+    CLI_TIMEOUT_SECONDS = 10
 
     def run_cli(self, *args: object) -> subprocess.CompletedProcess[str]:
         env = dict(os.environ)
         env["PYTHONPATH"] = str(SRC_PATH)
-        return subprocess.run(
-            [sys.executable, "-m", "vocab_test_generator.cli", *[str(arg) for arg in args]],
-            cwd=PROJECT_ROOT,
-            text=True,
-            capture_output=True,
-            env=env,
-        )
+        try:
+            return subprocess.run(
+                [sys.executable, "-m", "vocab_test_generator.cli", *[str(arg) for arg in args]],
+                cwd=PROJECT_ROOT,
+                text=True,
+                capture_output=True,
+                env=env,
+                timeout=self.CLI_TIMEOUT_SECONDS,
+            )
+        except subprocess.TimeoutExpired as error:
+            self.fail(
+                f"CLI timed out after {self.CLI_TIMEOUT_SECONDS}s: "
+                f"{' '.join(str(arg) for arg in args)}\n"
+                f"stdout: {error.stdout or ''}\n"
+                f"stderr: {error.stderr or ''}"
+            )
 
     def write_csv(
         self,
