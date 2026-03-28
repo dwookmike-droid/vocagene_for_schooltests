@@ -5,6 +5,7 @@ import re
 import tempfile
 import unittest
 
+from vocab_test_generator.builders.worksheets import build_writing_sheet_set
 from vocab_test_generator.models import VocabEntry
 from vocab_test_generator.writing_renderer import write_writing_sheet_set
 
@@ -15,6 +16,50 @@ class WritingRendererTestCase(unittest.TestCase):
 
     def extract_item_blocks(self, html: str) -> list[str]:
         return re.findall(r"<article[^>]*>(.*?)</article>", html, re.DOTALL)
+
+    def test_build_writing_sheet_set_constructs_documents_without_filesystem_access(self) -> None:
+        entries = [
+            VocabEntry(
+                item_no=1,
+                word="win",
+                meaning_ko="이기다",
+                synonym="defeat, beat",
+                antonym="lose",
+                example_en="",
+                example_ko="",
+                source_file="sample.csv",
+            )
+        ]
+
+        worksheet_set = build_writing_sheet_set(entries, "Builder Contract")
+
+        self.assertEqual(worksheet_set.title, "Builder Contract")
+        self.assertEqual(
+            [document.output_name for document in worksheet_set.documents],
+            [
+                "korean_writing_practice.html",
+                "english_writing_practice.html",
+                "korean_writing_test.html",
+                "english_writing_test.html",
+            ],
+        )
+        self.assertEqual(
+            [document.subtitle for document in worksheet_set.documents],
+            [
+                "한글쓰기 연습버전",
+                "영어쓰기 연습버전",
+                "한글쓰기 실전버전",
+                "영어쓰기 실전버전",
+            ],
+        )
+        self.assertEqual(
+            [(document.prompt_label, document.answer_label) for document in worksheet_set.documents],
+            [("영어", "한글"), ("한글", "영어"), ("영어", "한글"), ("한글", "영어")],
+        )
+        self.assertEqual(
+            [document.show_faint_answer for document in worksheet_set.documents],
+            [True, True, False, False],
+        )
 
     def test_write_writing_sheet_set_creates_four_files(self) -> None:
         entries = [
