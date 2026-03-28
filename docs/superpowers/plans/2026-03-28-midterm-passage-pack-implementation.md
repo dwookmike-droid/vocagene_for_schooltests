@@ -60,49 +60,50 @@
 - [ ] **Step 1: Write the failing manifest contract tests**
 
 ```python
-def test_load_midterm_manifest_returns_ybm_and_olympos_targets() -> None:
-    manifest = load_midterm_manifest(Path("data/delivery/dongdaejeon_g2_midterm_2026_1.json"))
-    assert manifest.delivery_root_name == "동대전고2-2026-1학기-중간고사-단어시험"
-    assert {target.slug for target in manifest.targets} == {
-        "YBM-1과",
-        "YBM-3과",
-        "올림포스-unit01-03",
-        "올림포스-unit01-04",
-        "올림포스-unit01-05",
-        "올림포스-unit03-02",
-        "올림포스-unit03-03",
-        "올림포스-unit03-04",
-        "올림포스-unit03-05",
-        "올림포스-unit05-02",
-        "올림포스-unit05-04",
-        "올림포스-unit05-05",
-        "올림포스-unit05-06",
-        "올림포스-unit07-01",
-        "올림포스-unit07-02",
-        "올림포스-unit07-04",
-        "올림포스-unit07-05",
-        "올림포스-unit07-06",
-        "올림포스-unit09-03",
-        "올림포스-unit09-04",
-        "올림포스-unit09-05",
-        "올림포스-unit11-01",
-        "올림포스-unit11-02",
-        "올림포스-unit11-03",
-        "올림포스-unit11-05",
-        "올림포스-unit11-06",
-    }
-    assert len(manifest.targets) == 26
-    assert set(manifest.representatives.keys()) == {
-        "한글쓰기-실전",
-        "영어쓰기-실전",
-        "동의어-시험",
-        "반의어-시험",
-    }
+class MidtermManifestTestCase(unittest.TestCase):
+    def test_load_midterm_manifest_returns_full_approved_scope(self) -> None:
+        manifest = load_midterm_manifest(Path("data/delivery/dongdaejeon_g2_midterm_2026_1.json"))
+        self.assertEqual(manifest.delivery_root_name, "동대전고2-2026-1학기-중간고사-단어시험")
+        self.assertEqual(
+            {target.slug for target in manifest.targets},
+            {
+                "YBM-1과",
+                "YBM-3과",
+                "올림포스-unit01-03",
+                "올림포스-unit01-04",
+                "올림포스-unit01-05",
+                "올림포스-unit03-02",
+                "올림포스-unit03-03",
+                "올림포스-unit03-04",
+                "올림포스-unit03-05",
+                "올림포스-unit05-02",
+                "올림포스-unit05-04",
+                "올림포스-unit05-05",
+                "올림포스-unit05-06",
+                "올림포스-unit07-01",
+                "올림포스-unit07-02",
+                "올림포스-unit07-04",
+                "올림포스-unit07-05",
+                "올림포스-unit07-06",
+                "올림포스-unit09-03",
+                "올림포스-unit09-04",
+                "올림포스-unit09-05",
+                "올림포스-unit11-01",
+                "올림포스-unit11-02",
+                "올림포스-unit11-03",
+                "올림포스-unit11-05",
+                "올림포스-unit11-06",
+            },
+        )
+        self.assertEqual(len(manifest.targets), 26)
+        self.assertEqual(
+            set(manifest.representatives.keys()),
+            {"한글쓰기-실전", "영어쓰기-실전", "동의어-시험", "반의어-시험"},
+        )
 
-
-def test_load_midterm_manifest_rejects_missing_representative_mapping() -> None:
-    with self.assertRaisesRegex(ValueError, "representative"):
-        load_midterm_manifest(invalid_manifest_path)
+    def test_load_midterm_manifest_rejects_missing_representative_mapping(self) -> None:
+        with self.assertRaisesRegex(ValueError, "representative"):
+            load_midterm_manifest(invalid_manifest_path)
 ```
 
 - [ ] **Step 2: Run the manifest tests to verify they fail**
@@ -119,7 +120,11 @@ class PassageTarget:
     slug: str
     provider: str
     vocab_csv: str
-    passage_ref: str
+    structure_csv: str | None
+    range_bundle_json: str | None
+    item_json: str | None
+    source_unit: str | None
+    item_no: str
     output_title: str
 
 
@@ -162,34 +167,30 @@ git commit -m "feat: add midterm delivery manifest contract"
 - [ ] **Step 1: Write the failing validation tests**
 
 ```python
-def test_validate_ybm_lesson1_sources_requires_item01_rows() -> None:
-    with self.assertRaisesRegex(ValueError, "lesson 1.+item_no=01"):
-        validate_ybm_lesson1_sources(bad_lesson1_target)
+class MidtermPackValidationTestCase(unittest.TestCase):
+    def test_validate_ybm_lesson1_sources_requires_item01_rows(self) -> None:
+        with self.assertRaisesRegex(ValueError, "lesson 1.+item_no=01"):
+            validate_ybm_lesson1_sources(bad_lesson1_target)
 
+    def test_validate_ybm_lesson3_sources_requires_item01_and_fr_rows(self) -> None:
+        with self.assertRaisesRegex(ValueError, "item_no=01.+item_no=FR"):
+            validate_ybm_lesson3_sources(bad_manifest_target)
 
-def test_validate_ybm_lesson3_sources_requires_item01_and_fr_rows() -> None:
-    with self.assertRaisesRegex(ValueError, "item_no=01.+item_no=FR"):
-        validate_ybm_lesson3_sources(bad_manifest_target)
+    def test_validate_ybm_lesson3_sources_rejects_fr_sentinel_words_in_vocab_csv(self) -> None:
+        with self.assertRaisesRegex(ValueError, "sweet spot"):
+            validate_ybm_lesson3_sources(target_with_fr_vocab)
 
+    def test_validate_olympos_target_requires_matching_unit_item_json(self) -> None:
+        with self.assertRaisesRegex(ValueError, "unit11_05"):
+            validate_olympos_target(missing_item_target)
 
-def test_validate_ybm_lesson3_sources_rejects_fr_sentinel_words_in_vocab_csv() -> None:
-    with self.assertRaisesRegex(ValueError, "sweet spot"):
-        validate_ybm_lesson3_sources(target_with_fr_vocab)
+    def test_validate_olympos_target_requires_selected_item_in_extracted_range_bundle(self) -> None:
+        with self.assertRaisesRegex(ValueError, "extracted_09_11.json"):
+            validate_olympos_target(target_missing_from_extracted_bundle)
 
-
-def test_validate_olympos_target_requires_matching_unit_item_json() -> None:
-    with self.assertRaisesRegex(ValueError, "unit11_05"):
-        validate_olympos_target(missing_item_target)
-
-
-def test_validate_olympos_target_requires_selected_item_in_extracted_range_bundle() -> None:
-    with self.assertRaisesRegex(ValueError, "extracted_09_11.json"):
-        validate_olympos_target(target_missing_from_extracted_bundle)
-
-
-def test_validate_olympos_target_rejects_manifest_title_drift_from_item_json() -> None:
-    with self.assertRaisesRegex(ValueError, "source_title"):
-        validate_olympos_target(target_with_wrong_manifest_title)
+    def test_validate_olympos_target_rejects_manifest_title_drift_from_item_json(self) -> None:
+        with self.assertRaisesRegex(ValueError, "source_title"):
+            validate_olympos_target(target_with_wrong_manifest_title)
 ```
 
 - [ ] **Step 2: Run the new pack validation tests to verify they fail**
@@ -253,14 +254,16 @@ git commit -m "feat: validate midterm passage sources"
 - [ ] **Step 1: Write the failing generation tests**
 
 ```python
-def test_build_midterm_passage_pack_writes_writing_and_relations_per_target() -> None:
-    result = build_midterm_passage_pack(manifest, output_root=temp_output_root)
-    assert (result.root_dir / "YBM-1과" / "writing" / "korean_writing_test.html").exists()
-    assert (result.root_dir / "YBM-1과" / "relations" / "synonym_test.md").exists()
+class MidtermPackBuildTestCase(unittest.TestCase):
+    def test_build_midterm_passage_pack_writes_writing_and_relations_per_target(self) -> None:
+        result = build_midterm_passage_pack(manifest, output_root=temp_output_root)
+        self.assertTrue((result.root_dir / "YBM-1과" / "writing" / "korean_writing_test.html").exists())
+        self.assertTrue((result.root_dir / "YBM-1과" / "relations" / "synonym_test.md").exists())
 
-
-def test_build_midterm_passage_pack_materializes_normalized_vocab_csv_per_target() -> None:
-    assert (result.root_dir / "올림포스-unit11-05" / "normalized_vocab.csv").exists()
+    def test_build_midterm_passage_pack_cleans_partial_output_when_later_target_fails(self) -> None:
+        with self.assertRaises(ValueError):
+            build_midterm_passage_pack(manifest_with_late_failure, output_root=temp_output_root)
+        self.assertFalse((temp_output_root / "동대전고2-2026-1학기-중간고사-단어시험").exists())
 ```
 
 - [ ] **Step 2: Run generation tests to verify they fail**
@@ -273,10 +276,11 @@ Expected: FAIL because the delivery builder does not yet write target folders.
 
 ```python
 def build_midterm_passage_pack(manifest: MidtermManifest, output_root: Path) -> DeliveryResult:
+    staging_root = output_root / f".{manifest.delivery_root_name}.tmp"
     delivery_root = output_root / manifest.delivery_root_name
     for target in manifest.targets:
-        target_dir = delivery_root / target.slug
-        normalized_csv = target_dir / "normalized_vocab.csv"
+        target_dir = staging_root / target.slug
+        normalized_csv = staging_root / ".staging" / f"{target.slug}.csv"
         entries = build_passage_entries(target)
         relation_counts = _derive_relation_counts(entries)
         _write_normalized_vocab_csv(normalized_csv, entries)
@@ -287,6 +291,7 @@ def build_midterm_passage_pack(manifest: MidtermManifest, output_root: Path) -> 
             title=target.output_title,
             relation_counts=relation_counts,
         )
+    staging_root.replace(delivery_root)
     return DeliveryResult(root_dir=delivery_root)
 ```
 
@@ -294,6 +299,8 @@ Implementation notes:
 - Reuse `build_writing_set.run_with_paths` and `build_relations_exam.run_with_paths`; do not fork renderer logic.
 - Compute relation counts defensively with the same minimum-available logic already used in `auto_ingest`.
 - Reuse the same mixed-relations fallback behavior as `auto_ingest`: try the requested `mixed_count`, and on `ValueError` retry once with `mixed_count=0` when synonym/antonym outputs are still valid.
+- Treat per-target `normalized_vocab.csv` as staging-only input, not a delivery artifact. Final delivery tree should expose only `writing/`, `relations/`, `대표/`, `README.md`, and `시험범위.md`.
+- Preserve no-partial-output semantics for the whole delivery root. Build in a staging directory and atomically move into place only after all targets succeed.
 - Do not generate `standard/` outputs for this feature.
 
 - [ ] **Step 4: Re-run generation tests to verify they pass**
@@ -318,23 +325,23 @@ git commit -m "feat: build passage-scoped midterm delivery outputs"
 - [ ] **Step 1: Write the failing representative/memo tests**
 
 ```python
-def test_build_midterm_passage_pack_copies_representative_files() -> None:
-    rep_dir = result.root_dir / "YBM-1과" / "대표"
-    assert (rep_dir / "한글쓰기-실전.html").exists()
-    assert (rep_dir / "한글쓰기-실전.md").exists()
-    assert (rep_dir / "영어쓰기-실전.html").exists()
-    assert (rep_dir / "영어쓰기-실전.md").exists()
-    assert (rep_dir / "동의어-시험.html").exists()
-    assert (rep_dir / "동의어-시험.md").exists()
-    assert (rep_dir / "반의어-시험.html").exists()
-    assert (rep_dir / "반의어-시험.md").exists()
+class MidtermPackArtifactTestCase(unittest.TestCase):
+    def test_build_midterm_passage_pack_copies_all_representative_files(self) -> None:
+        rep_dir = result.root_dir / "YBM-1과" / "대표"
+        self.assertTrue((rep_dir / "한글쓰기-실전.html").exists())
+        self.assertTrue((rep_dir / "한글쓰기-실전.md").exists())
+        self.assertTrue((rep_dir / "영어쓰기-실전.html").exists())
+        self.assertTrue((rep_dir / "영어쓰기-실전.md").exists())
+        self.assertTrue((rep_dir / "동의어-시험.html").exists())
+        self.assertTrue((rep_dir / "동의어-시험.md").exists())
+        self.assertTrue((rep_dir / "반의어-시험.html").exists())
+        self.assertTrue((rep_dir / "반의어-시험.md").exists())
 
-
-def test_build_midterm_passage_pack_writes_root_readme_and_scope_memo() -> None:
-    readme = (result.root_dir / "README.md").read_text(encoding="utf-8")
-    scope = (result.root_dir / "시험범위.md").read_text(encoding="utf-8")
-    assert "Lexie" in readme
-    assert "YBM 3과는 FR 제외" in scope
+    def test_build_midterm_passage_pack_writes_root_readme_and_scope_memo(self) -> None:
+        readme = (result.root_dir / "README.md").read_text(encoding="utf-8")
+        scope = (result.root_dir / "시험범위.md").read_text(encoding="utf-8")
+        self.assertIn("Lexie", readme)
+        self.assertIn("YBM 3과는 FR 제외", scope)
 ```
 
 - [ ] **Step 2: Run the representative/memo tests to verify they fail**
@@ -385,18 +392,19 @@ git commit -m "feat: add representative artifacts and delivery memos"
 - [ ] **Step 1: Write the failing CLI integration tests**
 
 ```python
-def test_build_delivery_midterm_passage_pack_creates_delivery_root() -> None:
-    exit_code = main([
-        "build",
-        "delivery",
-        "midterm-passage-pack",
-        "--manifest",
-        manifest_path.as_posix(),
-        "--output-root",
-        output_root.as_posix(),
-    ])
-    self.assertEqual(exit_code, 0)
-    self.assertTrue((output_root / "동대전고2-2026-1학기-중간고사-단어시험" / "YBM-1과").exists())
+class MidtermPassagePackCliIntegrationTestCase(CliIntegrationTestCase):
+    def test_build_delivery_midterm_passage_pack_creates_delivery_root(self) -> None:
+        exit_code = main([
+            "build",
+            "delivery",
+            "midterm-passage-pack",
+            "--manifest",
+            manifest_path.as_posix(),
+            "--output-root",
+            output_root.as_posix(),
+        ])
+        self.assertEqual(exit_code, 0)
+        self.assertTrue((output_root / "동대전고2-2026-1학기-중간고사-단어시험" / "YBM-1과").exists())
 ```
 
 - [ ] **Step 2: Run the CLI integration tests to verify they fail**
