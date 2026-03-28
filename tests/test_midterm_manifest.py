@@ -99,6 +99,11 @@ class MidtermManifestContractTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     load_midterm_manifest(path)
 
+    def test_slug_remap_to_other_valid_tuple_raises_value_error(self) -> None:
+        with self._manifest_copy(self._remap_olympos_slug_to_other_valid_tuple) as path:
+            with self.assertRaises(ValueError):
+                load_midterm_manifest(path)
+
     def test_ybm_lesson3_fr_sentinels_are_baked_in(self) -> None:
         manifest = load_midterm_manifest(self.manifest_path)
         self.assertEqual(
@@ -114,6 +119,22 @@ class MidtermManifestContractTests(unittest.TestCase):
             temp_path = Path(temp_dir) / "manifest.json"
             temp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
             yield temp_path
+
+    @staticmethod
+    def _remap_olympos_slug_to_other_valid_tuple(payload: dict[str, object]) -> None:
+        targets = payload["targets"]
+        assert isinstance(targets, list)
+        target = targets[2]
+        assert isinstance(target, dict)
+        target.update(
+            {
+                "source_unit": "unit05",
+                "item_no": "02",
+                "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_02.json",
+                "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
+                "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_02.json",
+            }
+        )
 
 
 if __name__ == "__main__":
