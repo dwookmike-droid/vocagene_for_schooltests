@@ -20,10 +20,14 @@
   - Delivery package exports.
 - `src/vocab_test_generator/delivery/midterm_manifest.py`
   - Manifest dataclasses, JSON loader, and static validation.
+- `src/vocab_test_generator/delivery/source_adapters.py`
+  - Exact field mapping from Lexie YBM CSV rows and OlympOS `words` rows into unique `VocabEntry` items.
 - `src/vocab_test_generator/delivery/midterm_pack.py`
   - Delivery orchestration: external-source validation, per-passage normalized CSV generation, grouped output generation, representative artifact copy, root memo writing.
 - `tests/test_midterm_manifest.py`
   - Unit tests for manifest parsing and validation.
+- `tests/test_source_adapters.py`
+  - Unit tests for YBM/OlympOS source row normalization and deterministic item numbering.
 - `tests/test_midterm_pack.py`
   - Unit tests for delivery builder behavior, fail-fast rules, and representative mapping.
 - `tests/integration/test_midterm_passage_pack_cli.py`
@@ -157,7 +161,89 @@ git add data/delivery/dongdaejeon_g2_midterm_2026_1.json src/vocab_test_generato
 git commit -m "feat: add midterm delivery manifest contract"
 ```
 
-### Task 2: Build And Validate Passage Inputs
+### Task 2: Add Source Adapters For Lexie Inputs
+
+**Files:**
+- Create: `src/vocab_test_generator/delivery/source_adapters.py`
+- Test: `tests/test_source_adapters.py`
+
+- [ ] **Step 1: Write the failing source-adapter tests**
+
+```python
+class SourceAdaptersTestCase(unittest.TestCase):
+    def test_map_ybm_csv_rows_to_vocab_entries_uses_definition_and_sentence_fields(self) -> None:
+        entries = map_ybm_csv_rows_to_entries(sample_ybm_rows, source_file="동대전고2_YBM박영어I_1과_기본어휘.csv")
+        self.assertEqual(entries[0].item_no, 1)
+        self.assertEqual(entries[0].word, "left-handed")
+        self.assertEqual(entries[0].meaning_ko, "왼손잡이의")
+        self.assertEqual(entries[0].example_en, "About 10% of the population is left-handed.")
+
+    def test_map_olympos_words_to_vocab_entries_assigns_unique_item_numbers(self) -> None:
+        entries = map_olympos_words_to_entries(sample_item_json_words, slug="올림포스-unit11-05")
+        self.assertEqual([entry.item_no for entry in entries[:3]], [1, 2, 3])
+        self.assertEqual(entries[0].source_file, "올림포스-unit11-05")
+```
+
+- [ ] **Step 2: Run the source-adapter tests to verify they fail**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_source_adapters -v`
+
+Expected: FAIL because the source adapter module does not exist yet.
+
+- [ ] **Step 3: Implement exact field mapping for YBM and OlympOS**
+
+```python
+def map_ybm_csv_rows_to_entries(rows: list[dict[str, str]], *, source_file: str) -> list[VocabEntry]:
+    return [
+        VocabEntry(
+            item_no=index,
+            word=row["word"].strip(),
+            meaning_ko=row["definition_ko"].strip(),
+            synonym=_normalize_relation(row["synonyms"]),
+            antonym=_normalize_relation(row["antonyms"]),
+            example_en=row["sentence_text"].strip(),
+            example_ko=row["sentence_ko"].strip(),
+            source_file=source_file,
+        )
+        for index, row in enumerate(rows, start=1)
+    ]
+
+
+def map_olympos_words_to_entries(words: list[dict[str, str]], *, slug: str) -> list[VocabEntry]:
+    return [
+        VocabEntry(
+            item_no=index,
+            word=row["word"].strip(),
+            meaning_ko=(row["context_meaning_ko"] or row["base_meaning_ko"]).strip(),
+            synonym=_normalize_relation(row["synonyms"]),
+            antonym=_normalize_relation(row["antonyms"]),
+            example_en=row["source_sentence_en"].strip(),
+            example_ko=row["source_sentence_ko"].strip(),
+            source_file=slug,
+        )
+        for index, row in enumerate(words, start=1)
+    ]
+```
+
+Implementation notes:
+- Do not rely on Lexie YBM CSV `item_no`; it does not exist in the approved files.
+- Do not reuse OlympOS `words[].item_no` as the normalized `item_no`; that value is the passage number, not a unique row id.
+- Use deterministic per-target enumeration starting at `1` for normalized entries in both adapters.
+
+- [ ] **Step 4: Re-run source-adapter tests to verify they pass**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_source_adapters -v`
+
+Expected: PASS for the YBM and OlympOS normalization contract tests.
+
+- [ ] **Step 5: Commit the source adapters**
+
+```bash
+git add src/vocab_test_generator/delivery/source_adapters.py tests/test_source_adapters.py
+git commit -m "feat: add lexie source adapters for midterm delivery"
+```
+
+### Task 3: Build And Validate Passage Inputs
 
 **Files:**
 - Modify: `src/vocab_test_generator/delivery/midterm_manifest.py`
@@ -203,13 +289,13 @@ Expected: FAIL because validation helpers do not exist yet.
 
 ```python
 def validate_ybm_lesson1_sources(target: PassageTarget) -> None:
-    rows = _read_csv_rows(Path(target.passage_ref))
+    rows = _read_csv_rows(Path(target.structure_csv))
     if {row["item_no"] for row in rows} != {"01"}:
         raise ValueError("YBM lesson 1 validation requires only item_no=01 rows.")
 
 
 def validate_ybm_lesson3_sources(target: PassageTarget) -> None:
-    rows = _read_csv_rows(Path(target.passage_ref))
+    rows = _read_csv_rows(Path(target.structure_csv))
     item_numbers = {row["item_no"] for row in rows}
     if {"01", "FR"} - item_numbers:
         raise ValueError("YBM lesson 3 validation requires item_no=01 and item_no=FR rows.")
@@ -218,8 +304,8 @@ def validate_ybm_lesson3_sources(target: PassageTarget) -> None:
 
 def build_passage_entries(target: PassageTarget) -> list[VocabEntry]:
     if target.provider == "olympos":
-        return _entries_from_olympos_item_json(target)
-    return load_vocab_entries_from_csv_file(Path(target.vocab_csv))
+        return map_olympos_words_to_entries(_read_item_json_words(Path(target.item_json)), slug=target.slug)
+    return map_ybm_csv_rows_to_entries(_read_csv_rows(Path(target.vocab_csv)), source_file=Path(target.vocab_csv).name)
 ```
 
 Implementation notes:
@@ -230,6 +316,7 @@ Implementation notes:
 - OlympOS validation must also cross-check title linkage: the manifest title or label must match `unitXX_YY.json` metadata such as `source_title` or `title_short`.
 - OlympOS passage entries should come from the per-item JSON `words` list, mapped into `VocabEntry`.
 - YBM uses the approved source vocab CSV through `load_vocab_entries_from_csv_file`, and lesson 3 must pass explicit FR exclusion validation first.
+- YBM uses the approved source vocab CSV through the new source adapter, not `load_vocab_entries_from_csv_file`.
 - YBM lesson 1 must also validate its structure CSV contract before generation, not just lesson 3.
 
 - [ ] **Step 4: Re-run validation tests to verify they pass**
@@ -264,6 +351,12 @@ class MidtermPackBuildTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_midterm_passage_pack(manifest_with_late_failure, output_root=temp_output_root)
         self.assertFalse((temp_output_root / "동대전고2-2026-1학기-중간고사-단어시험").exists())
+
+    def test_build_midterm_passage_pack_can_replace_existing_delivery_root_on_rerun(self) -> None:
+        first = build_midterm_passage_pack(manifest, output_root=temp_output_root)
+        second = build_midterm_passage_pack(manifest, output_root=temp_output_root)
+        self.assertTrue((second.root_dir / "YBM-1과" / "writing" / "korean_writing_test.html").exists())
+        self.assertEqual(first.root_dir, second.root_dir)
 ```
 
 - [ ] **Step 2: Run generation tests to verify they fail**
@@ -291,7 +384,14 @@ def build_midterm_passage_pack(manifest: MidtermManifest, output_root: Path) -> 
             title=target.output_title,
             relation_counts=relation_counts,
         )
+    backup_root = output_root / f".{manifest.delivery_root_name}.bak"
+    if delivery_root.exists():
+        if backup_root.exists():
+            shutil.rmtree(backup_root)
+        delivery_root.replace(backup_root)
     staging_root.replace(delivery_root)
+    if backup_root.exists():
+        shutil.rmtree(backup_root)
     return DeliveryResult(root_dir=delivery_root)
 ```
 
@@ -301,13 +401,14 @@ Implementation notes:
 - Reuse the same mixed-relations fallback behavior as `auto_ingest`: try the requested `mixed_count`, and on `ValueError` retry once with `mixed_count=0` when synonym/antonym outputs are still valid.
 - Treat per-target `normalized_vocab.csv` as staging-only input, not a delivery artifact. Final delivery tree should expose only `writing/`, `relations/`, `대표/`, `README.md`, and `시험범위.md`.
 - Preserve no-partial-output semantics for the whole delivery root. Build in a staging directory and atomically move into place only after all targets succeed.
+- Define rerun behavior explicitly: a successful rerun replaces the prior fixed delivery root owned by this command.
 - Do not generate `standard/` outputs for this feature.
 
 - [ ] **Step 4: Re-run generation tests to verify they pass**
 
 Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_pack.MidtermPackBuildTestCase -v`
 
-Expected: PASS with per-target `writing/`, `relations/`, and `normalized_vocab.csv` outputs present.
+Expected: PASS with per-target `writing/` and `relations/` outputs present, the delivery root replaced cleanly on rerun, and no final `normalized_vocab.csv` files exposed.
 
 - [ ] **Step 5: Commit the passage output builder**
 
@@ -461,7 +562,7 @@ If an existing documentation contract test is a better fit, extend it instead of
 
 - [ ] **Step 2: Run the focused verification suite before docs edits**
 
-Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_manifest tests.test_midterm_pack tests.integration.test_midterm_passage_pack_cli -v`
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_manifest tests.test_source_adapters tests.test_midterm_pack tests.integration.test_midterm_passage_pack_cli -v`
 
 Expected: PASS for the new feature tests before touching docs.
 
@@ -478,11 +579,21 @@ Documentation notes:
 
 - [ ] **Step 4: Run the full regression suite**
 
+Run the focused docs contract check only after the docs update in Step 3.
+
+Run:
+
+`PYTHONPATH=src python3 -m unittest tests.integration.test_cli_pipeline.DocumentationContractTestCase -v`
+
+Expected: PASS with the new command documented.
+
+- [ ] **Step 5: Run the full regression suite**
+
 Run: `PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'`
 
 Expected: PASS for the entire repository test suite.
 
-- [ ] **Step 5: Run a smoke build of the delivery command**
+- [ ] **Step 6: Run a smoke build of the delivery command**
 
 Run:
 
@@ -495,7 +606,7 @@ Expected:
 - `output/delivery/동대전고2-2026-1학기-중간고사-단어시험/YBM-1과/writing/korean_writing_test.html` exists
 - `output/delivery/동대전고2-2026-1학기-중간고사-단어시험/올림포스-unit11-05/relations/synonym_test.md` exists
 
-- [ ] **Step 6: Commit the docs and final verified implementation**
+- [ ] **Step 7: Commit the docs and final verified implementation**
 
 ```bash
 git add README.md docs/2026-03-28-lexie-batch-and-pdf-status.md
@@ -507,8 +618,10 @@ git commit -m "docs: add midterm passage pack delivery flow"
 ## Verification Checklist
 
 - [ ] `PYTHONPATH=src python3 -m unittest tests.test_midterm_manifest -v`
+- [ ] `PYTHONPATH=src python3 -m unittest tests.test_source_adapters -v`
 - [ ] `PYTHONPATH=src python3 -m unittest tests.test_midterm_pack -v`
 - [ ] `PYTHONPATH=src python3 -m unittest tests.integration.test_midterm_passage_pack_cli -v`
+- [ ] `PYTHONPATH=src python3 -m unittest tests.integration.test_cli_pipeline.DocumentationContractTestCase -v`
 - [ ] `PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'`
 - [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build delivery midterm-passage-pack`
 
