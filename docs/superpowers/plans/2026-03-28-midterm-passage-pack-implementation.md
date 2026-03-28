@@ -63,11 +63,41 @@
 def test_load_midterm_manifest_returns_ybm_and_olympos_targets() -> None:
     manifest = load_midterm_manifest(Path("data/delivery/dongdaejeon_g2_midterm_2026_1.json"))
     assert manifest.delivery_root_name == "동대전고2-2026-1학기-중간고사-단어시험"
-    assert [target.slug for target in manifest.targets[:3]] == [
+    assert {target.slug for target in manifest.targets} == {
         "YBM-1과",
         "YBM-3과",
         "올림포스-unit01-03",
-    ]
+        "올림포스-unit01-04",
+        "올림포스-unit01-05",
+        "올림포스-unit03-02",
+        "올림포스-unit03-03",
+        "올림포스-unit03-04",
+        "올림포스-unit03-05",
+        "올림포스-unit05-02",
+        "올림포스-unit05-04",
+        "올림포스-unit05-05",
+        "올림포스-unit05-06",
+        "올림포스-unit07-01",
+        "올림포스-unit07-02",
+        "올림포스-unit07-04",
+        "올림포스-unit07-05",
+        "올림포스-unit07-06",
+        "올림포스-unit09-03",
+        "올림포스-unit09-04",
+        "올림포스-unit09-05",
+        "올림포스-unit11-01",
+        "올림포스-unit11-02",
+        "올림포스-unit11-03",
+        "올림포스-unit11-05",
+        "올림포스-unit11-06",
+    }
+    assert len(manifest.targets) == 26
+    assert set(manifest.representatives.keys()) == {
+        "한글쓰기-실전",
+        "영어쓰기-실전",
+        "동의어-시험",
+        "반의어-시험",
+    }
 
 
 def test_load_midterm_manifest_rejects_missing_representative_mapping() -> None:
@@ -155,6 +185,11 @@ def test_validate_olympos_target_requires_matching_unit_item_json() -> None:
 def test_validate_olympos_target_requires_selected_item_in_extracted_range_bundle() -> None:
     with self.assertRaisesRegex(ValueError, "extracted_09_11.json"):
         validate_olympos_target(target_missing_from_extracted_bundle)
+
+
+def test_validate_olympos_target_rejects_manifest_title_drift_from_item_json() -> None:
+    with self.assertRaisesRegex(ValueError, "source_title"):
+        validate_olympos_target(target_with_wrong_manifest_title)
 ```
 
 - [ ] **Step 2: Run the new pack validation tests to verify they fail**
@@ -191,6 +226,7 @@ Implementation notes:
 - OlympOS validation must be two-stage:
   - confirm the approved `source_unit + item_no` appears in the relevant `extracted_*` bundle
   - confirm the matching `unitXX_YY.json` file exists and is readable
+- OlympOS validation must also cross-check title linkage: the manifest title or label must match `unitXX_YY.json` metadata such as `source_title` or `title_short`.
 - OlympOS passage entries should come from the per-item JSON `words` list, mapped into `VocabEntry`.
 - YBM uses the approved source vocab CSV through `load_vocab_entries_from_csv_file`, and lesson 3 must pass explicit FR exclusion validation first.
 - YBM lesson 1 must also validate its structure CSV contract before generation, not just lesson 3.
@@ -283,8 +319,15 @@ git commit -m "feat: build passage-scoped midterm delivery outputs"
 
 ```python
 def test_build_midterm_passage_pack_copies_representative_files() -> None:
-    assert (result.root_dir / "YBM-1과" / "대표" / "한글쓰기-실전.html").exists()
-    assert (result.root_dir / "YBM-1과" / "대표" / "동의어-시험.md").exists()
+    rep_dir = result.root_dir / "YBM-1과" / "대표"
+    assert (rep_dir / "한글쓰기-실전.html").exists()
+    assert (rep_dir / "한글쓰기-실전.md").exists()
+    assert (rep_dir / "영어쓰기-실전.html").exists()
+    assert (rep_dir / "영어쓰기-실전.md").exists()
+    assert (rep_dir / "동의어-시험.html").exists()
+    assert (rep_dir / "동의어-시험.md").exists()
+    assert (rep_dir / "반의어-시험.html").exists()
+    assert (rep_dir / "반의어-시험.md").exists()
 
 
 def test_build_midterm_passage_pack_writes_root_readme_and_scope_memo() -> None:
