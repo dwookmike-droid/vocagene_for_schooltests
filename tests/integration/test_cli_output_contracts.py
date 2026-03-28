@@ -16,6 +16,15 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
         positions = [html.index(text) for text in texts]
         self.assertEqual(positions, sorted(positions))
 
+    def extract_relation_source_ids(self, html: str) -> list[str]:
+        prompts = re.findall(r'<div class="prompt">\d+\.\s*([^<]+)</div>', html)
+        source_ids = []
+        for prompt in prompts:
+            match = re.search(r"(?:word|syn|ant)-(\d+)", prompt)
+            if match:
+                source_ids.append(match.group(1))
+        return source_ids
+
     def test_grouped_raw_to_review_preserves_unparsable_lines_in_review_csv(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = Path(tmp_dir)
@@ -345,6 +354,55 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("source_file", result.stderr)
             self.assertEqual(list(output_dir.glob("*.html")), [])
+
+    def test_grouped_build_exam_relations_rerun_overwrites_same_filenames(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "vocab.csv"
+            output_dir = root / "relations"
+            self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(30))
+
+            first_result = self.run_cli("build", "exam", "relations", vocab_path, output_dir, "--title", "First Title")
+            self.assertEqual(first_result.returncode, 0, first_result.stderr)
+
+            second_result = self.run_cli("build", "exam", "relations", vocab_path, output_dir, "--title", "Second Title")
+
+            self.assertEqual(second_result.returncode, 0, second_result.stderr)
+            self.assertEqual(
+                sorted(path.name for path in output_dir.glob("*.html")),
+                [
+                    "antonym_answers.html",
+                    "antonym_test.html",
+                    "mixed_relations_answers.html",
+                    "mixed_relations_test.html",
+                    "synonym_answers.html",
+                    "synonym_test.html",
+                ],
+            )
+            self.assertIn("Second Title 동의어 시험 시험지", (output_dir / "synonym_test.html").read_text(encoding="utf-8"))
+            self.assertNotIn("First Title 동의어 시험 시험지", (output_dir / "synonym_test.html").read_text(encoding="utf-8"))
+
+    def test_grouped_build_exam_relations_reuses_sources_across_outputs_but_not_within_each_exam(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "vocab.csv"
+            output_dir = root / "relations"
+            self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(30))
+
+            result = self.run_cli("build", "exam", "relations", vocab_path, output_dir, "--title", "Source Coverage")
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+            synonym_ids = self.extract_relation_source_ids((output_dir / "synonym_test.html").read_text(encoding="utf-8"))
+            antonym_ids = self.extract_relation_source_ids((output_dir / "antonym_test.html").read_text(encoding="utf-8"))
+            mixed_ids = self.extract_relation_source_ids((output_dir / "mixed_relations_test.html").read_text(encoding="utf-8"))
+
+            self.assertEqual(len(synonym_ids), len(set(synonym_ids)))
+            self.assertEqual(len(antonym_ids), len(set(antonym_ids)))
+            self.assertEqual(len(mixed_ids), len(set(mixed_ids)))
+            self.assertTrue(set(synonym_ids) & set(antonym_ids))
+            self.assertTrue(set(synonym_ids) & set(mixed_ids))
+            self.assertTrue(set(antonym_ids) & set(mixed_ids))
 
     def test_grouped_build_worksheet_writing_matches_current_output_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
