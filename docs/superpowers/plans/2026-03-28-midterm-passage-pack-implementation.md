@@ -33,8 +33,6 @@
 
 - `src/vocab_test_generator/cli/argparse_app.py`
   - Add `build delivery midterm-passage-pack` parser and `--manifest` / `--output-root` options.
-- `src/vocab_test_generator/application/commands/__init__.py`
-  - Export the new delivery command module.
 - `README.md`
   - Document the new delivery command and delivery-root output contract.
 - `docs/2026-03-28-lexie-batch-and-pdf-status.md`
@@ -44,9 +42,10 @@
 
 - `src/vocab_test_generator/application/commands/build_relations_exam.py`
 - `src/vocab_test_generator/application/commands/build_writing_set.py`
-- `src/vocab_test_generator/application/commands/csv_dir_to_vocab.py`
+- `src/vocab_test_generator/ingest/csv_directory_loader.py`
 - `src/vocab_test_generator/application/options.py`
 - `src/vocab_test_generator/domain/vocab.py`
+- `src/vocab_test_generator/cli/main.py`
 
 ---
 
@@ -163,13 +162,13 @@ def validate_ybm_lesson3_sources(target: PassageTarget) -> None:
 def build_passage_entries(target: PassageTarget) -> list[VocabEntry]:
     if target.provider == "olympos":
         return _entries_from_olympos_item_json(target)
-    return load_normalized_vocab_csv(Path(target.vocab_csv))
+    return load_vocab_entries_from_csv_file(Path(target.vocab_csv))
 ```
 
 Implementation notes:
 - Keep fail-fast behavior. Missing external files or mismatched passage refs must raise `ValueError`.
 - OlympOS passage entries should come from the per-item JSON `words` list, mapped into `VocabEntry`.
-- YBM uses the approved normalized vocab CSV directly, but lesson 3 must pass explicit FR exclusion validation first.
+- YBM uses the approved source vocab CSV through `load_vocab_entries_from_csv_file`, and lesson 3 must pass explicit FR exclusion validation first.
 
 - [ ] **Step 4: Re-run validation tests to verify they pass**
 
@@ -217,9 +216,19 @@ def build_midterm_passage_pack(manifest: MidtermManifest, output_root: Path) -> 
     for target in manifest.targets:
         target_dir = delivery_root / target.slug
         normalized_csv = target_dir / "normalized_vocab.csv"
-        _write_normalized_vocab_csv(normalized_csv, build_passage_entries(target))
-        build_writing(normalized_csv, target_dir / "writing", title=target.output_title, allow_empty=False)
-        build_relations(normalized_csv, target_dir / "relations", title=target.output_title, ...)
+        entries = build_passage_entries(target)
+        relation_counts = _derive_relation_counts(entries)
+        _write_normalized_vocab_csv(normalized_csv, entries)
+        build_writing(normalized_csv, target_dir / "writing", title=target.output_title, allow_empty=False, include_markdown=True)
+        build_relations(
+            normalized_csv,
+            target_dir / "relations",
+            title=target.output_title,
+            synonym_count=relation_counts["synonym_count"],
+            antonym_count=relation_counts["antonym_count"],
+            mixed_count=relation_counts["mixed_count"],
+            include_markdown=True,
+        )
     return DeliveryResult(root_dir=delivery_root)
 ```
 
@@ -304,7 +313,6 @@ git commit -m "feat: add representative artifacts and delivery memos"
 
 **Files:**
 - Create: `src/vocab_test_generator/application/commands/build_midterm_passage_pack.py`
-- Modify: `src/vocab_test_generator/application/commands/__init__.py`
 - Modify: `src/vocab_test_generator/cli/argparse_app.py`
 - Test: `tests/integration/test_midterm_passage_pack_cli.py`
 
@@ -354,7 +362,7 @@ Expected: PASS with the delivery command invoking the new orchestration layer su
 - [ ] **Step 5: Commit the CLI command**
 
 ```bash
-git add src/vocab_test_generator/application/commands/build_midterm_passage_pack.py src/vocab_test_generator/application/commands/__init__.py src/vocab_test_generator/cli/argparse_app.py tests/integration/test_midterm_passage_pack_cli.py
+git add src/vocab_test_generator/application/commands/build_midterm_passage_pack.py src/vocab_test_generator/cli/argparse_app.py tests/integration/test_midterm_passage_pack_cli.py
 git commit -m "feat: add midterm passage pack delivery command"
 ```
 
