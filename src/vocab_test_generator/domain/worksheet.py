@@ -21,7 +21,6 @@ class WritingSheetDocument:
     prompt_label: str
     answer_label: str
     show_faint_answer: bool
-    direction: str = ""
     rows: List[WritingSheetRow] = field(default_factory=list)
 
 

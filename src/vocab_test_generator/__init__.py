@@ -1,2 +1,5 @@
-"""English vocab test generator package."""
+"""Internal CLI for English vocab ingestion and exam generation."""
 
+__version__ = "0.1.0"
+
+__all__ = ["__version__"]

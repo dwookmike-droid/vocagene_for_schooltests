@@ -4,7 +4,19 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tests.integration import CliIntegrationTestCase, SOURCE_HEADER, VOCAB_HEADER
+from tests.integration import CliIntegrationTestCase, PROJECT_ROOT, SOURCE_HEADER, VOCAB_HEADER
+
+
+class DocumentationContractTestCase(unittest.TestCase):
+    def test_readme_mentions_canonical_cli_and_blessed_test_command(self) -> None:
+        readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+
+        self.assertIn("vocab-review ingest raw-to-review", readme)
+        self.assertIn("vocab-review ingest csv-dir-to-vocab", readme)
+        self.assertIn("vocab-review build exam standard", readme)
+        self.assertIn("vocab-review build exam relations", readme)
+        self.assertIn("vocab-review build worksheet writing", readme)
+        self.assertIn("PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'", readme)
 
 
 class CanonicalGroupedCliPipelineTestCase(CliIntegrationTestCase):

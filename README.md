@@ -1,10 +1,22 @@
 # English Vocab Test Generator
 
-영어 내신용 단어시험지를 자동 생성하는 도구 프로젝트다.
+영어 내신 단어 데이터를 정리하고, 시험지와 워크시트를 HTML로 생성하는 내부 CLI 도구다.
 
-현재 단계는 구현 전 설계 확정 단계이며, 아래 문서를 기준으로 개발을 진행한다.
+현재 제품 포지셔닝은 `교사용/학원용 내부 CLI`이며, canonical CLI surface는 `vocab-review ingest ...` / `vocab-review build ...` 계열이다.
 
-현재는 `raw source -> review CSV` 단계까지 구현되어 있다.
+## 현재 범위
+
+- 전처리:
+  - raw text -> review CSV
+  - review/source CSV directory -> normalized vocab CSV
+- 생성:
+  - `standard` 기본 단어시험지
+  - `relations` 동의어/반의어 시험지
+  - `writing` 쓰기 훈련지
+- 출력:
+  - 인쇄용 HTML
+  - grouped CLI를 canonical path로 유지
+  - legacy `vocab-to-*` 명령은 이번 릴리즈에서 compatibility shim으로만 유지
 
 ## 테스트
 
@@ -20,78 +32,51 @@ PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'
 - 현실적인 normalized vocab 기준 샘플은 `samples/vocab/ybm_lesson3_vocab.csv`를 canonical fixture로 본다.
 - 재사용되는 edge case만 `tests/fixtures/` 아래에 작게 커밋한다.
 
-## 목표
+## 출력군
 
-사용자가 제공한 영어 학습 소스에서 단어 목록을 추출하거나 정제하고, 학교 내신형 단어시험지를 자동 생성한다.
+- `build exam standard`
+  - 영어->뜻, 뜻->영어, 객관식 뜻 고르기
+- `build exam relations`
+  - 동의어 시험, 반의어 시험, 혼합 관계어 시험
+- `build worksheet writing`
+  - 한글쓰기/영어쓰기 연습 및 실전 버전
 
-## 핵심 산출물
+## canonical CLI
 
-- 학생용 시험지
-- 교사용 정답지
-- 필요 시 단어 리스트 원본/정제본
-
-## 우선 개발 범위
-
-1. 사용자가 직접 정리한 단어 목록 파일을 입력받는다.
-2. 시험지 유형별로 문제를 자동 생성한다.
-3. 출력 파일을 바로 인쇄 가능한 형태로 만든다.
-
-세부 설계는 [docs/project-plan.md](/Users/dongwookkang/Desktop/내신단어시험 자동생성기/docs/project-plan.md)를 따른다.
-
-## 현재 구현
-
-- YBM 형식 원본 텍스트 파싱
-- 섹션 헤더 인식
-- 번호 누락 구간 감지
-- 깨진 문자열 감지
-- 검수용 CSV 생성 CLI
-- 구조화된 CSV 여러 개 병합
-- 정규화 단어 CSV 생성 CLI
-- 학생용 시험지 HTML 생성
-- 정답지 HTML 생성
-
-## 실행 예시
+### 1. Raw text를 review CSV로 변환
 
 ```bash
-PYTHONPATH=src python3 -m vocab_test_generator.cli \
-  raw-to-review \
+vocab-review ingest raw-to-review \
   samples/raw/ybm_english1_lesson3_raw.txt \
-  samples/review/generated_review_output.csv
+  /tmp/review.csv
 ```
 
-생성 결과 예시는 [samples/review/generated_review_output.csv](/Users/dongwookkang/Desktop/내신단어시험 자동생성기/samples/review/generated_review_output.csv)에 있다.
-
-## CSV 병합 예시
+### 2. CSV directory를 normalized vocab CSV로 변환
 
 ```bash
-PYTHONPATH=src python3 -m vocab_test_generator.cli \
-  csv-dir-to-vocab \
-  '/Users/dongwookkang/Desktop/3과 단어' \
-  samples/vocab/ybm_lesson3_vocab.csv
+vocab-review ingest csv-dir-to-vocab \
+  samples/source_csv \
+  /tmp/vocab.csv
 ```
-
-이 결과물은 [samples/vocab/ybm_lesson3_vocab.csv](/Users/dongwookkang/Desktop/내신단어시험 자동생성기/samples/vocab/ybm_lesson3_vocab.csv)에 생성해 두었다.
 
 번호 누락까지 검사하려면 아래처럼 실행한다.
 
 ```bash
-PYTHONPATH=src python3 -m vocab_test_generator.cli \
-  csv-dir-to-vocab \
-  '/Users/dongwookkang/Desktop/3과 단어' \
-  samples/vocab/ybm_lesson3_vocab.csv \
+vocab-review ingest csv-dir-to-vocab \
+  samples/source_csv \
+  /tmp/vocab.csv \
   --expected-start 1 \
   --expected-end 149
 ```
 
 누락이 있으면 경고를 출력하고, `--fail-on-gap`를 추가하면 파일 생성을 중단한다.
 
-## 시험지 생성 예시
+### 3. 기본 시험지 생성
 
 ```bash
-PYTHONPATH=src python3 -m vocab_test_generator.cli \
-  vocab-to-html \
-  samples/vocab/ybm_lesson3_vocab.csv \
-  outputs/ybm_lesson3_exam \
+vocab-review build exam standard \
+  samples/vocab/ybm_lesson3_vocab_full149.csv \
+  /tmp/standard \
   --title 'YBM 영어1 3과 단어시험' \
   --seed 7 \
   --word-to-meaning 10 \
@@ -99,7 +84,58 @@ PYTHONPATH=src python3 -m vocab_test_generator.cli \
   --multiple-choice 10
 ```
 
-생성 결과는 아래 파일이다.
+생성 파일:
 
-- [student_test.html](/Users/dongwookkang/Desktop/내신단어시험 자동생성기/outputs/ybm_lesson3_exam/student_test.html)
-- [answer_sheet.html](/Users/dongwookkang/Desktop/내신단어시험 자동생성기/outputs/ybm_lesson3_exam/answer_sheet.html)
+- `student_test.html`
+- `answer_sheet.html`
+
+### 4. 관계형 시험지 생성
+
+```bash
+vocab-review build exam relations \
+  samples/vocab/ybm_lesson3_vocab_full149.csv \
+  /tmp/relations \
+  --title 'YBM 영어1 3과 관계어 시험'
+```
+
+생성 파일:
+
+- `synonym_test.html`
+- `synonym_answers.html`
+- `antonym_test.html`
+- `antonym_answers.html`
+- `mixed_relations_test.html`
+- `mixed_relations_answers.html`
+
+### 5. 쓰기 워크시트 생성
+
+```bash
+vocab-review build worksheet writing \
+  samples/vocab/ybm_lesson3_vocab_full149.csv \
+  /tmp/writing \
+  --title 'YBM 영어1 3과 쓰기 훈련'
+```
+
+생성 파일:
+
+- `korean_writing_practice.html`
+- `korean_writing_test.html`
+- `english_writing_practice.html`
+- `english_writing_test.html`
+
+## Legacy Compatibility
+
+다음 legacy 명령은 이번 릴리즈 동안만 compatibility shim으로 유지한다.
+
+- `raw-to-review`
+- `csv-dir-to-vocab`
+- `vocab-to-html`
+- `vocab-to-relations-html`
+- `vocab-to-writing-html`
+
+새 문서와 자동화 예시는 항상 grouped CLI를 기준으로 유지한다.
+
+## 참고 문서
+
+- [docs/project-plan.md](docs/project-plan.md)
+- [docs/mvp-checklist.md](docs/mvp-checklist.md)

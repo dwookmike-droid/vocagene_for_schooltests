@@ -1,263 +1,157 @@
 # Project Plan
 
-## 1. 문제 정의
+# 현재 제품 방향
 
-목표는 "소스를 주면 영어 내신용 단어시험지를 자동 생성"하는 것이다.
+이 저장소는 영어 내신 단어 데이터를 정리하고 시험지를 생성하는 `교사용/학원용 내부 CLI`를 목표로 한다. 현재 canonical 인터페이스는 grouped CLI인 `vocab-review ingest ...` / `vocab-review build ...` 이다.
 
-하지만 실제 구현 난이도는 입력 소스 품질에 크게 좌우된다. PDF, 이미지, 스캔본, 교재 본문처럼 자유도가 높은 입력을 바로 정확하게 처리하려 하면 초기에 실패 확률이 높다. 따라서 1차 MVP는 입력을 통제하고, 이후에 입력 어댑터를 확장하는 구조로 잡는다.
-
-## 2. 사용자 시나리오
-
-### 기본 시나리오
-
-1. 사용자가 단어 목록이 담긴 파일을 넣는다.
-2. 생성 옵션을 선택한다.
-3. 프로그램이 시험지와 정답지를 만든다.
-4. 사용자는 출력 또는 수정 후 배포한다.
-
-### 확장 시나리오
-
-1. 사용자가 지문, 본문, 교재 텍스트, OCR 결과물 등을 넣는다.
-2. 프로그램이 후보 단어를 추출한다.
-3. 사용자가 추출 결과를 검수한다.
-4. 검수된 목록으로 시험지를 생성한다.
-
-## 3. MVP 범위
+## 1. 제품 경계
 
 ### 포함
 
-- 입력: `csv`, `xlsx`, `json` 중 최소 1개
-- 필드: 영어 단어, 뜻, 품사, 예문(선택), 중요도(선택)
-- 시험 유형:
-  - 영단어 -> 뜻 쓰기
-  - 뜻 -> 영단어 쓰기
-  - 객관식 뜻 고르기
-  - 단어 철자 완성
-  - 혼합형
-- 출력:
-  - 학생용 시험지
-  - 정답지
-  - 인쇄 친화형 HTML 또는 DOCX/PDF 전 단계 포맷
-- 옵션:
-  - 문항 수
-  - 시험 유형 비율
-  - 단어 셔플
-  - 난이도 또는 중요도 필터
+- raw text -> review CSV 전처리
+- source CSV directory -> normalized vocab CSV 변환
+- 세 가지 1차 출력군
+  - `standard` 기본 단어시험지
+  - `relations` 동의어/반의어 시험지
+  - `writing` 쓰기 훈련지
+- 인쇄용 HTML 출력
+- legacy `vocab-to-*` 명령의 compatibility shim 유지
 
 ### 제외
 
-- 이미지 OCR 내장
-- PDF 스캔본 직접 인식
-- 완전 자동 난이도 추론
-- 학교별 포맷 커스텀 템플릿 대량 지원
+- OCR / 이미지 / PDF 스캔 직접 인식
+- GUI / 웹 제품화
+- DOCX / PDF 직접 export
+- 학교별 템플릿 대량 지원
 
-## 4. 입력 계약
+## 2. 입력 계약
 
-실제 확인된 소스는 완전한 표 형식이 아니라 "교재 단어 리스트를 복붙한 원시 텍스트"에 가깝다. 따라서 입력은 아래 2단계로 나눠 설계한다.
+생성 파이프라인은 두 단계 입력을 기준으로 한다.
 
 1. `raw source`
-   - 사용자가 복붙한 원문 텍스트
+   - 교재/수업 자료에서 복붙한 원문 텍스트
    - 헤더, 번호, 단어, 뜻이 섞여 있음
-   - 줄 깨짐, 문자 깨짐, 누락 가능
-2. `normalized vocab`
-   - 검수 가능한 구조화 데이터
-   - 시험지 생성은 이 단계의 데이터만 사용
+   - 줄 깨짐, 번호 누락, 문자 깨짐 가능
+2. `normalized vocab CSV`
+   - 생성 명령이 직접 소비하는 정규화된 표 형식 데이터
 
-### 실제 확인된 원본 형식
+현재 normalized vocab의 핵심 컬럼은 아래와 같다.
 
-현재 받은 YBM 예시는 아래 특징을 가진다.
+- `item_no`
+- `word`
+- `meaning_ko`
+- `synonym`
+- `antonym`
+- `example_en`
+- `example_ko`
+- `source_file`
 
-- 제목 헤더가 대괄호로 감싸져 있음
-- 구간 헤더가 대괄호로 감싸져 있음
-- 각 단어는 `번호. 영어 표현 (한글 뜻)` 패턴
-- 단어가 구동사, 숙어, 구문일 수 있음
-- 한글 뜻 내부에 쉼표, 추가 괄호가 들어갈 수 있음
-- 복붙 과정에서 줄 병합, 문자 깨짐, 번호 누락이 발생할 수 있음
+## 3. canonical CLI
 
-예시:
+### ingest
 
-```text
-[YBM박 영어1 3과 단어시험]
-[1. 영어 + 한글 연하게 / 1~50]
-001. win (이기다)
-002. in a row (잇달아, 연속해서)
-013. make a decision (의사결정을 내리다)
-044. not only A but also B (A뿐만 아니라 B도)
-```
+- `vocab-review ingest raw-to-review <raw.txt> <review.csv>`
+- `vocab-review ingest csv-dir-to-vocab <csv-dir> <vocab.csv>`
 
-### raw parser 규칙
+### build
 
-원본 텍스트 파서는 아래 규칙으로 설계한다.
+- `vocab-review build exam standard <vocab.csv> <output-dir> --title ...`
+- `vocab-review build exam relations <vocab.csv> <output-dir> --title ...`
+- `vocab-review build worksheet writing <vocab.csv> <output-dir> --title ...`
 
-1. 대괄호 한 줄은 헤더로 처리
-2. `^\d{3}\.` 으로 시작하는 줄은 단어 후보로 처리
-3. 번호 뒤 첫 본문은 영어 표현으로 처리
-4. 마지막 닫는 괄호 기준으로 뜻 영역을 추출
-5. 파싱 실패 줄은 버리지 않고 `needs_review` 상태로 저장
+Legacy 명령은 이번 릴리즈에서 compatibility-only 경로다.
 
-즉, "파싱 실패 시 제거"가 아니라 "검수 대상으로 보존"이 원칙이다.
+- `raw-to-review`
+- `csv-dir-to-vocab`
+- `vocab-to-html`
+- `vocab-to-relations-html`
+- `vocab-to-writing-html`
 
-### 권장 표준 스키마
+## 4. 생성 파이프라인
 
-| field | required | description |
-| --- | --- | --- |
-| `item_no` | yes | 원본 번호 |
-| `word` | yes | 영어 표제어 |
-| `meaning_ko` | yes | 한국어 뜻 |
-| `part_of_speech` | no | `n.`, `v.`, `adj.` 등 |
-| `example_en` | no | 영어 예문 |
-| `example_ko` | no | 예문 해석 |
-| `unit` | no | 교과서 단원/범위 |
-| `level` | no | 난이도 또는 중요도 |
-| `source` | no | 출처 |
-| `parse_status` | no | `ok`, `needs_review` |
-| `issue_code` | no | 파싱/인코딩 문제 코드 |
-| `raw_line` | no | 원본 라인 보존 |
-
-### CSV 예시
-
-```csv
-item_no,word,meaning_ko,part_of_speech,example_en,example_ko,unit,level,parse_status,issue_code,raw_line
-51,abandon,버리다,v.,He had to abandon the plan.,그는 그 계획을 포기해야 했다.,Unit 3,2,ok,,051. abandon (버리다)
-52,accurate,정확한,adj.,The report is accurate.,그 보고서는 정확하다.,Unit 3,1,ok,,052. accurate (정확한)
-```
-
-## 5. 생성 파이프라인
-
-전체 구조는 아래 순서를 따른다.
+현재 구조는 아래 단계를 기준으로 유지한다.
 
 1. `ingest`
-   - 원본 텍스트 또는 csv 입력 감지
-   - 입력 데이터 파싱
-2. `review`
-   - 원본 텍스트 파싱 결과 중 `needs_review` 추출
-   - 번호 누락/줄 병합/문자 깨짐 감지
-3. `validate`
-   - 필수 컬럼 검사
-   - 공백/중복/이상값 처리
-4. `normalize`
-   - 품사 표준화
-   - 뜻 문자열 정리
-   - 중복 단어 병합 규칙 적용
-5. `select`
-   - 범위, 단원, 난이도 기준으로 출제 대상 선정
-6. `generate`
-   - 문제 유형별 문항 생성
-   - 객관식 오답 보기 생성
-7. `render`
-   - 학생용 시험지 렌더링
-   - 정답지 렌더링
-8. `export`
-   - HTML 저장
-   - 추후 DOCX/PDF 변환 지원
+   - raw parser
+   - csv directory loader
+   - normalized CSV loader
+2. `build`
+   - standard exam builder
+   - relation exam builder
+   - writing worksheet builder
+3. `render`
+   - exam paper HTML
+   - answer key HTML
+   - writing sheet HTML
+4. `export`
+   - bundle write with no-partial-output contract
 
-## 6. 문제 생성 규칙
+## 5. 출력 계약
 
-### 영단어 -> 뜻 쓰기
+### standard
 
-- 문제: 영어 단어 제시
-- 정답: 한국어 뜻
-- 채점 기준: 정확 일치 우선, 추후 유사어 허용 옵션 검토
+- 기본 문항 수 `30`
+- 기본 분배 `10 / 10 / 10`
+- 기본 seed `7`
+- 출력 파일
+  - `student_test.html`
+  - `answer_sheet.html`
 
-### 뜻 -> 영단어 쓰기
+### relations
 
-- 문제: 한국어 뜻 제시
-- 정답: 영어 단어
-- 철자 평가가 중요하므로 MVP에서는 대표 표제어 1개만 정답 처리
+- 기본 seed
+  - synonym `11`
+  - antonym `13`
+  - mixed `17`
+- 출력 파일
+  - `synonym_test.html`
+  - `synonym_answers.html`
+  - `antonym_test.html`
+  - `antonym_answers.html`
+  - `mixed_relations_test.html`
+  - `mixed_relations_answers.html`
 
-### 객관식 뜻 고르기
+### writing
 
-- 정답 단어의 뜻 1개
-- 같은 품사 또는 비슷한 난이도의 보기 3개 생성
-- 정답 위치는 셔플
+- 모든 valid entry 포함
+- zero valid entry면 실패
+- 출력 파일
+  - `korean_writing_practice.html`
+  - `korean_writing_test.html`
+  - `english_writing_practice.html`
+  - `english_writing_test.html`
 
-### 철자 완성
+## 6. 품질 기준
 
-- 일부 문자 마스킹 규칙 적용
-- 너무 짧은 단어는 제외
+- 입력 검증 실패 시 구체적인 에러 메시지
+- raw parser는 실패 줄을 버리지 않고 review row로 보존
+- grouped build 명령은 failure 시 partial output을 남기지 않음
+- 기본/관계형 객관식은 중복 보기 없이 4-choice 유지
+- 학생용/정답지 문항 번호 일치
+- 동일 seed에서 재현 가능한 결과
+- 인쇄용 CSS 포함
 
-### 혼합형
-
-- 사용자가 유형 비율을 지정하면 그 비율대로 조합
-
-## 7. 권장 기술 구조
-
-MVP는 Python 기반이 가장 현실적이다.
-
-### 이유
-
-- 표 형식 입력 처리에 강하다
-- 템플릿 렌더링이 쉽다
-- 파일 기반 자동화에 적합하다
-- 추후 GUI 또는 웹으로 확장 가능하다
-
-### 제안 구조
+## 7. 현재 코드 구조
 
 ```text
-src/
-  vocab_test_generator/
-    ingest/
-    validate/
-    normalize/
-    generate/
-    render/
-    models/
-    cli/
-templates/
-samples/
-tests/
+src/vocab_test_generator/
+  application/commands/
+  builders/
+    exams/
+    worksheets/
+  cli/
+  domain/
+  ingest/
+  render/
+    html/
 ```
 
-## 8. 출력 전략
+## 8. 다음 유지 원칙
 
-1차 출력은 HTML이 가장 실용적이다.
-
-### 이유
-
-- 빠르게 구현 가능
-- 인쇄 미리보기 확인이 쉽다
-- 템플릿 수정이 간단하다
-- 추후 PDF 변환 파이프라인 추가가 쉽다
-
-필요하면 2차로 DOCX 내보내기를 붙인다.
-
-## 9. 품질 기준
-
-MVP에서도 아래는 반드시 지켜야 한다.
-
-- 입력 오류 메시지가 구체적일 것
-- 원본 번호 누락 구간을 감지할 것
-- 파싱 실패 라인을 버리지 않고 검수 목록으로 남길 것
-- 동일 입력에 대해 재현 가능한 결과를 낼 것
-- 시험지와 정답지의 문항 번호가 정확히 일치할 것
-- 객관식 보기 중복이 없을 것
-- 출력물이 A4 인쇄 기준으로 크게 깨지지 않을 것
-
-## 10. 구현 순서
-
-### Phase 1
-
-- 프로젝트 초기화
-- 샘플 입력 포맷 정의
-- 데이터 모델 정의
-- YBM raw text 파서 구현
-- review CSV 출력 구현
-- CSV 입력 파서 구현
-
-### Phase 2
-
-- 문제 생성기 구현
-- 학생용/정답지 HTML 템플릿 구현
-- CLI 옵션 구현
-
-### Phase 3
-
-- 객관식 오답 보기 품질 개선
-- XLSX/JSON 입력 확장
-- 레이아웃 개선
-- 테스트 보강
-
-### Phase 4
+- grouped CLI를 항상 canonical interface로 유지
+- compatibility wrapper는 public CLI를 보호하는 범위에서만 유지
+- 새로운 출력군이나 UI 계층은 현재 범위에 추가하지 않음
+- contract test와 integration test를 먼저 보강한 뒤 동작을 바꾼다
 
 - 지문 기반 후보 단어 추출 기능
 - GUI 또는 웹 UI

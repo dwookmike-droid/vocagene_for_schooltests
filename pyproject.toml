@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "english-vocab-test-generator"
 version = "0.1.0"
-description = "Generate review-ready vocab data from raw English exam source text."
+description = "Internal CLI for ingesting vocab sources and generating exam and worksheet HTML."
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = []
