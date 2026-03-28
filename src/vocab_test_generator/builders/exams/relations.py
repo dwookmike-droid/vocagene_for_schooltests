@@ -84,10 +84,27 @@ def build_mixed_relations_exam_paper(
     )
     used_item_numbers.update(entry.item_no for entry in antonym_selected)
 
-    choice_selected = _select_entries(
-        [entry for entry in relation_entries if entry.item_no not in used_item_numbers],
-        choice_count,
-        seed + 2,
+    remaining_relation_entries = [entry for entry in relation_entries if entry.item_no not in used_item_numbers]
+    synonym_choice_count = choice_count // 2
+    antonym_choice_count = choice_count - synonym_choice_count
+
+    choice_synonym_only = [entry for entry in remaining_relation_entries if entry.primary_synonym() and not entry.primary_antonym()]
+    choice_antonym_only = [entry for entry in remaining_relation_entries if entry.primary_antonym() and not entry.primary_synonym()]
+    choice_both = [entry for entry in remaining_relation_entries if entry.primary_synonym() and entry.primary_antonym()]
+
+    synonym_choice_selected = _select_entries_with_priority(
+        primary_entries=choice_synonym_only,
+        secondary_entries=choice_both,
+        count=synonym_choice_count,
+        seed=seed + 2,
+    )
+    used_item_numbers.update(entry.item_no for entry in synonym_choice_selected)
+
+    antonym_choice_selected = _select_entries_with_priority(
+        primary_entries=[entry for entry in choice_antonym_only if entry.item_no not in used_item_numbers],
+        secondary_entries=[entry for entry in choice_both if entry.item_no not in used_item_numbers],
+        count=antonym_choice_count,
+        seed=seed + 3,
     )
 
     randomizer = random.Random(seed)
@@ -118,8 +135,12 @@ def build_mixed_relations_exam_paper(
         )
         question_no += 1
 
-    for entry in choice_selected:
-        questions.append(_build_relation_choice_question(question_no, entry, entries, randomizer))
+    for entry in synonym_choice_selected:
+        questions.append(_build_relation_choice_question(question_no, entry, entries, randomizer, use_antonym=False))
+        question_no += 1
+
+    for entry in antonym_choice_selected:
+        questions.append(_build_relation_choice_question(question_no, entry, entries, randomizer, use_antonym=True))
         question_no += 1
 
     return ExamPaper(title=title, questions=questions, total_count=len(questions))
@@ -181,8 +202,9 @@ def _build_relation_choice_question(
     entry: VocabEntry,
     entries: List[VocabEntry],
     randomizer: random.Random,
+    *,
+    use_antonym: bool,
 ) -> ExamQuestion:
-    use_antonym = bool(entry.primary_antonym()) and (not entry.primary_synonym() or question_no % 2 == 0)
     relation_type = "antonym_choice" if use_antonym else "synonym_choice"
     correct_answer = entry.primary_antonym() if use_antonym else entry.primary_synonym()
     pool = [
@@ -190,21 +212,15 @@ def _build_relation_choice_question(
         for candidate in entries
         if candidate.item_no != entry.item_no
     ]
-    pool = [candidate for candidate in pool if candidate]
-    pool = list(dict.fromkeys(pool))
+    pool = [candidate for candidate in dict.fromkeys(pool) if candidate and candidate != correct_answer]
     ranked = sorted(
         pool,
         key=lambda candidate: (-(abs(len(candidate) - len(correct_answer))), randomizer.random()),
         reverse=True,
     )
-    choices = ranked[:3]
-    if correct_answer not in choices:
-        choices.append(correct_answer)
-    choices = list(dict.fromkeys(choices))
-    while len(choices) < 4 and pool:
-        filler = randomizer.choice(pool)
-        if filler not in choices:
-            choices.append(filler)
+    if len(ranked) < 3:
+        raise ValueError("Not enough unique relation choices to build a 4-choice relation question.")
+    choices = ranked[:3] + [correct_answer]
     randomizer.shuffle(choices)
     answer_label = ["A", "B", "C", "D"][choices.index(correct_answer)]
     prompt = f"{entry.word}의 {'반의어' if use_antonym else '동의어'}"

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ..options import DEFAULT_STANDARD_COUNT
 from ...builders.exams.standard import build_standard_answer_key, build_standard_exam_paper
-from ...render.export import write_html
+from ...render.export import write_html_bundle
 from ...render.html.answer_key import render_answer_key_html
 from ...render.html.exam_paper import render_exam_paper_html
 from ...vocab_load import load_normalized_vocab_csv
@@ -65,6 +65,11 @@ def run_with_paths(
     )
     student_html = render_exam_paper_html(exam_paper)
     answer_html = render_answer_key_html(answer_key)
-    write_html(student_html, output_dir / "student_test.html")
-    write_html(answer_html, output_dir / "answer_sheet.html")
+    write_html_bundle(
+        output_dir,
+        [
+            ("student_test.html", student_html),
+            ("answer_sheet.html", answer_html),
+        ],
+    )
     return 0

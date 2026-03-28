@@ -1,6 +1,17 @@
-from ...models import ExamDocument
+from __future__ import annotations
 
-ExamPaper = ExamDocument
-AnswerKey = ExamDocument
+from dataclasses import dataclass
+
+from ...domain.exam import ExamDocument
+
+
+@dataclass
+class ExamPaper(ExamDocument):
+    pass
+
+
+@dataclass
+class AnswerKey(ExamDocument):
+    pass
 
 __all__ = ["AnswerKey", "ExamPaper"]

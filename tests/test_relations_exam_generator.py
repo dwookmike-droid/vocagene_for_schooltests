@@ -39,6 +39,7 @@ class RelationsExamGeneratorTestCase(unittest.TestCase):
         for document in [synonym_answers, antonym_answers, mixed_answers]:
             self.assertIsInstance(document, AnswerKey)
             self.assertEqual(document.total_count, 30)
+            self.assertIsNot(type(document), type(synonym_exam))
 
     def test_build_relations_default_contract_balances_relation_sections(self) -> None:
         entries = [self._entry(index) for index in range(1, 31)]
@@ -117,6 +118,24 @@ class RelationsExamGeneratorTestCase(unittest.TestCase):
             self.assertEqual(len(set(question.choices or [])), 4)
             self.assertIn(question.answer.split(". ", 1)[1], question.choices or [])
         self.assertTrue(all(question.answer for question in document.questions))
+
+    def test_build_mixed_relations_exam_fails_when_unique_choice_pool_is_too_small(self) -> None:
+        entries = [
+            VocabEntry(
+                item_no=index,
+                word=f"word-{index}",
+                meaning_ko=f"뜻-{index}",
+                synonym="shared-syn",
+                antonym="shared-ant",
+                example_en="",
+                example_ko="",
+                source_file="sample.csv",
+            )
+            for index in range(1, 31)
+        ]
+
+        with self.assertRaisesRegex(ValueError, "4-choice"):
+            build_mixed_relations_exam(entries, title="Mixed", count=12, seed=7)
 
     def test_build_mixed_relations_exam_uses_unique_source_entries(self) -> None:
         entries = [self._entry(index) for index in range(1, 31)]

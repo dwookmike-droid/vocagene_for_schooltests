@@ -21,6 +21,7 @@ class ExamGeneratorTestCase(unittest.TestCase):
 
         self.assertIsInstance(exam_paper, ExamPaper)
         self.assertIsInstance(answer_key, AnswerKey)
+        self.assertIsNot(type(exam_paper), type(answer_key))
         self.assertEqual(exam_paper.total_count, 30)
         self.assertEqual(answer_key.total_count, 30)
 
@@ -63,6 +64,33 @@ class ExamGeneratorTestCase(unittest.TestCase):
         self.assertEqual(len(multiple_choice.choices or []), 4)
         self.assertEqual(len(set(multiple_choice.choices or [])), 4)
         self.assertIn(multiple_choice.answer.split(". ", 1)[1], multiple_choice.choices or [])
+
+    def test_multiple_choice_requires_four_unique_meanings(self) -> None:
+        entries = [
+            VocabEntry(
+                item_no=index,
+                word=f"word-{index}",
+                meaning_ko="same-meaning",
+                synonym="",
+                antonym="",
+                example_en="",
+                example_ko="",
+                source_file="sample.csv",
+            )
+            for index in range(1, 5)
+        ]
+
+        with self.assertRaisesRegex(ValueError, "4-choice"):
+            build_standard_exam_paper(
+                entries,
+                title="Contract",
+                count=1,
+                question_type_counts={
+                    "word_to_meaning": 0,
+                    "meaning_to_word": 0,
+                    "multiple_choice": 1,
+                },
+            )
 
     def test_build_exam_respects_explicit_type_counts(self) -> None:
         entries = [self._entry(index) for index in range(1, 21)]

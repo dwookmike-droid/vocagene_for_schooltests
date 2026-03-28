@@ -102,15 +102,19 @@ def _build_multiple_choice_question(
         ),
         reverse=True,
     )
-    choices = [candidate.meaning_ko for candidate in ranked_distractors[:3]]
-    if entry.meaning_ko not in choices:
-        choices.append(entry.meaning_ko)
-    choices = list(dict.fromkeys(choices))
-    fallback_pool = [candidate.meaning_ko for candidate in ranked_distractors]
-    while len(choices) < 4 and fallback_pool:
-        filler = fallback_pool.pop(0)
-        if filler not in choices:
-            choices.append(filler)
+    distractor_meanings = []
+    for candidate in ranked_distractors:
+        meaning = candidate.meaning_ko
+        if meaning == entry.meaning_ko or meaning in distractor_meanings:
+            continue
+        distractor_meanings.append(meaning)
+        if len(distractor_meanings) == 3:
+            break
+
+    if len(distractor_meanings) < 3:
+        raise ValueError("Not enough unique meanings to build a 4-choice multiple-choice question.")
+
+    choices = distractor_meanings + [entry.meaning_ko]
     randomizer.shuffle(choices)
     answer_label = _choice_label(choices.index(entry.meaning_ko))
     return ExamQuestion(

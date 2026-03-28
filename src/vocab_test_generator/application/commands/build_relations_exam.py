@@ -11,7 +11,7 @@ from ...builders.exams.relations import (
     build_synonym_answer_key,
     build_synonym_exam_paper,
 )
-from ...render.export import write_html
+from ...render.export import write_html_bundle
 from ...render.html.answer_key import render_answer_key_html
 from ...render.html.exam_paper import render_exam_paper_html
 from ...vocab_load import load_normalized_vocab_csv
@@ -46,13 +46,12 @@ def run_with_paths(
     mixed_answers = build_mixed_relations_answer_key(entries, title=f"{title} 관계어 혼합 시험", count=mixed_count)
 
     rendered_outputs = [
-        (output_dir / "synonym_test.html", render_exam_paper_html(synonym_exam)),
-        (output_dir / "synonym_answers.html", render_answer_key_html(synonym_answers)),
-        (output_dir / "antonym_test.html", render_exam_paper_html(antonym_exam)),
-        (output_dir / "antonym_answers.html", render_answer_key_html(antonym_answers)),
-        (output_dir / "mixed_relations_test.html", render_exam_paper_html(mixed_exam)),
-        (output_dir / "mixed_relations_answers.html", render_answer_key_html(mixed_answers)),
+        ("synonym_test.html", render_exam_paper_html(synonym_exam)),
+        ("synonym_answers.html", render_answer_key_html(synonym_answers)),
+        ("antonym_test.html", render_exam_paper_html(antonym_exam)),
+        ("antonym_answers.html", render_answer_key_html(antonym_answers)),
+        ("mixed_relations_test.html", render_exam_paper_html(mixed_exam)),
+        ("mixed_relations_answers.html", render_answer_key_html(mixed_answers)),
     ]
-    for output_path, html in rendered_outputs:
-        write_html(html, output_path)
+    write_html_bundle(output_dir, rendered_outputs)
     return 0
