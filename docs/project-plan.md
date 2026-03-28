@@ -1,5 +1,3 @@
-# Project Plan
-
 # 현재 제품 방향
 
 이 저장소는 영어 내신 단어 데이터를 정리하고 시험지를 생성하는 `교사용/학원용 내부 CLI`를 목표로 한다. 현재 canonical 인터페이스는 grouped CLI인 `vocab-review ingest ...` / `vocab-review build ...` 이다.
