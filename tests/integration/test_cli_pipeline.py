@@ -10,6 +10,9 @@ from tests.integration import CliIntegrationTestCase, PROJECT_ROOT, SOURCE_HEADE
 class DocumentationContractTestCase(unittest.TestCase):
     def test_readme_mentions_canonical_cli_and_blessed_test_command(self) -> None:
         readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+        plan = (
+            PROJECT_ROOT / "docs" / "superpowers" / "plans" / "2026-03-27-internal-cli-platform.md"
+        ).read_text(encoding="utf-8")
 
         self.assertIn("vocab-review ingest raw-to-review", readme)
         self.assertIn("vocab-review ingest csv-dir-to-vocab", readme)
@@ -17,6 +20,10 @@ class DocumentationContractTestCase(unittest.TestCase):
         self.assertIn("vocab-review build exam relations", readme)
         self.assertIn("vocab-review build worksheet writing", readme)
         self.assertIn("PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'", readme)
+        self.assertIn("samples/source_csv", readme)
+        self.assertNotIn("samples/review", readme)
+        self.assertIn("samples/source_csv", plan)
+        self.assertNotIn("samples/review", plan)
 
 
 class CanonicalGroupedCliPipelineTestCase(CliIntegrationTestCase):

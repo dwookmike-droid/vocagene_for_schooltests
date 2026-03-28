@@ -660,7 +660,7 @@ Run:
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v
 PYTHONPATH=src python3 -m vocab_test_generator.cli ingest raw-to-review samples/raw/ybm_english1_lesson3_raw.txt /tmp/plan-review.csv
-PYTHONPATH=src python3 -m vocab_test_generator.cli ingest csv-dir-to-vocab samples/review /tmp/plan-vocab.csv
+PYTHONPATH=src python3 -m vocab_test_generator.cli ingest csv-dir-to-vocab samples/source_csv /tmp/plan-vocab.csv
 PYTHONPATH=src python3 -m vocab_test_generator.cli build exam standard samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/plan-standard --title 'Plan Check'
 PYTHONPATH=src python3 -m vocab_test_generator.cli build exam relations samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/plan-relations --title 'Plan Check'
 PYTHONPATH=src python3 -m vocab_test_generator.cli build worksheet writing samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/plan-writing --title 'Plan Check'
@@ -686,7 +686,7 @@ git commit -m "docs: align project docs with internal CLI platform"
 
 - [ ] `PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v`
 - [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli ingest raw-to-review samples/raw/ybm_english1_lesson3_raw.txt /tmp/verify-review.csv`
-- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli ingest csv-dir-to-vocab samples/review /tmp/verify-vocab.csv`
+- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli ingest csv-dir-to-vocab samples/source_csv /tmp/verify-vocab.csv`
 - [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build exam standard samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/verify-standard --title 'Verify'`
 - [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build exam relations samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/verify-relations --title 'Verify'`
 - [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build worksheet writing samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/verify-writing --title 'Verify'`

@@ -8,7 +8,7 @@
 
 - 전처리:
   - raw text -> review CSV
-  - review/source CSV directory -> normalized vocab CSV
+  - source CSV directory -> normalized vocab CSV
 - 생성:
   - `standard` 기본 단어시험지
   - `relations` 동의어/반의어 시험지

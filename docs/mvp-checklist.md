@@ -35,8 +35,7 @@
 - [x] no partial output on failure 계약 고정
 - [x] A4 인쇄용 CSS 포함 확인
 
-## 남은 작업
+## 후속 메모
 
-- [ ] README / project docs를 canonical grouped CLI 기준으로 최종 정리
-- [ ] compatibility wrapper surface 최종 축소 여부 점검
-- [ ] branch final review 후 정리
+- compatibility wrapper는 grouped CLI와 tested legacy import surface를 보호하는 범위에서만 유지한다.
+- 추가 정리는 branch final review 이후 별도 작업으로 다룬다.
