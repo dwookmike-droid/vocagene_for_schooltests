@@ -56,6 +56,11 @@ EXPECTED_REPRESENTATIVE_MAP = {
     "동의어-시험": "relations/synonym_test.html",
     "반의어-시험": "relations/antonym_test.html",
 }
+VALID_PROVIDERS = {"ybm", "olympos"}
+YBM_LESSON_KEYS_BY_SOURCE_UNIT = {
+    "lesson01": "1과",
+    "lesson03": "3과",
+}
 
 
 @dataclass(frozen=True)
@@ -116,6 +121,13 @@ class MidtermManifest:
 
         targets_payload = _require_list_of_dicts(payload, "targets")
         targets = tuple(_build_target(entry) for entry in targets_payload)
+        _validate_targets(
+            targets,
+            ybm_structure_csvs=ybm_structure_csvs,
+            ybm_vocab_csvs=ybm_vocab_csvs,
+            olympos_range_bundles=olympos_range_bundles,
+            olympos_item_json_root=olympos_item_json_root,
+        )
         if len(targets) != len(EXPECTED_TARGET_SLUGS):
             raise ValueError("Midterm manifest must contain 26 approved targets.")
         if {target.slug for target in targets} != EXPECTED_TARGET_SLUGS:
@@ -153,6 +165,65 @@ def _build_target(entry: Mapping[str, Any]) -> PassageTarget:
         item_no=_require_str(entry, "item_no"),
         output_title=_require_str(entry, "output_title"),
     )
+
+
+def _validate_targets(
+    targets: tuple[PassageTarget, ...],
+    *,
+    ybm_structure_csvs: Mapping[str, str],
+    ybm_vocab_csvs: Mapping[str, str],
+    olympos_range_bundles: tuple[str, ...],
+    olympos_item_json_root: str,
+) -> None:
+    for target in targets:
+        if target.provider not in VALID_PROVIDERS:
+            raise ValueError(f"Unsupported provider {target.provider!r} for target {target.slug!r}.")
+        if target.provider == "ybm":
+            _validate_ybm_target(target, ybm_structure_csvs=ybm_structure_csvs, ybm_vocab_csvs=ybm_vocab_csvs)
+        else:
+            _validate_olympos_target(
+                target,
+                olympos_range_bundles=olympos_range_bundles,
+                olympos_item_json_root=olympos_item_json_root,
+            )
+
+
+def _validate_ybm_target(
+    target: PassageTarget,
+    *,
+    ybm_structure_csvs: Mapping[str, str],
+    ybm_vocab_csvs: Mapping[str, str],
+) -> None:
+    lesson_key = YBM_LESSON_KEYS_BY_SOURCE_UNIT.get(target.source_unit or "")
+    if lesson_key is None:
+        raise ValueError(f"YBM target {target.slug!r} must use lesson01 or lesson03 source_unit.")
+    if target.structure_csv != ybm_structure_csvs[lesson_key]:
+        raise ValueError(f"YBM target {target.slug!r} has an invalid structure_csv path.")
+    if target.vocab_csv != ybm_vocab_csvs[lesson_key]:
+        raise ValueError(f"YBM target {target.slug!r} has an invalid vocab_csv path.")
+    if target.range_bundle_json is not None or target.item_json is not None:
+        raise ValueError(f"YBM target {target.slug!r} must not define OlympOS source paths.")
+
+
+def _validate_olympos_target(
+    target: PassageTarget,
+    *,
+    olympos_range_bundles: tuple[str, ...],
+    olympos_item_json_root: str,
+) -> None:
+    if target.source_unit is None:
+        raise ValueError(f"OlympOS target {target.slug!r} requires source_unit.")
+    if target.range_bundle_json is None or target.item_json is None:
+        raise ValueError(f"OlympOS target {target.slug!r} requires range_bundle_json and item_json.")
+    if target.structure_csv is not None:
+        raise ValueError(f"OlympOS target {target.slug!r} must not define structure_csv.")
+    if target.range_bundle_json not in olympos_range_bundles:
+        raise ValueError(f"OlympOS target {target.slug!r} has an invalid range_bundle_json path.")
+    expected_item_json = f"{olympos_item_json_root}/{target.source_unit}/json/items/{target.source_unit}_{target.item_no}.json"
+    if target.item_json != expected_item_json:
+        raise ValueError(f"OlympOS target {target.slug!r} has an invalid item_json path.")
+    if target.vocab_csv != target.item_json:
+        raise ValueError(f"OlympOS target {target.slug!r} must mirror item_json in vocab_csv.")
 
 
 def _require_str(payload: Mapping[str, Any], key: str) -> str:

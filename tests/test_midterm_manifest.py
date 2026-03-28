@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import json
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from vocab_test_generator.delivery.midterm_manifest import (
     DELIVERY_ROOT_NAME,
@@ -14,8 +17,9 @@ class MidtermManifestContractTests(unittest.TestCase):
     def setUp(self) -> None:
         self.manifest_path = Path("data/delivery/dongdaejeon_g2_midterm_2026_1.json")
 
-    def test_delivery_root_name(self) -> None:
-        self.assertEqual(DELIVERY_ROOT_NAME, "동대전고2-2026-1학기-중간고사-단어시험")
+    def test_loaded_manifest_has_approved_root_name(self) -> None:
+        manifest = load_midterm_manifest(self.manifest_path)
+        self.assertEqual(manifest.delivery_root_name, DELIVERY_ROOT_NAME)
 
     def test_manifest_contract_targets_and_representatives(self) -> None:
         manifest = load_midterm_manifest(self.manifest_path)
@@ -52,23 +56,48 @@ class MidtermManifestContractTests(unittest.TestCase):
                 "올림포스-unit11-06",
             },
         )
-        self.assertEqual(
-            set(manifest.representative_targets),
-            {"한글쓰기-실전", "영어쓰기-실전", "동의어-시험", "반의어-시험"},
-        )
+        self.assertEqual(set(manifest.representative_targets), set(REPRESENTATIVE_TARGETS))
 
     def test_missing_representative_mapping_raises_value_error(self) -> None:
-        manifest_data = self.manifest_path.read_text(encoding="utf-8")
-        broken_path = Path("data/delivery/.tmp-broken-midterm.json")
-        broken_path.write_text(
-            manifest_data.replace('"representative_targets"', '"representative_targets_missing"'),
-            encoding="utf-8",
-        )
-        try:
+        with self._manifest_copy(lambda payload: payload["representative_targets"].pop("반의어-시험")) as path:
             with self.assertRaises(ValueError):
-                load_midterm_manifest(broken_path)
-        finally:
-            broken_path.unlink(missing_ok=True)
+                load_midterm_manifest(path)
+
+    def test_invalid_provider_value_raises_value_error(self) -> None:
+        with self._manifest_copy(lambda payload: payload["targets"][0].__setitem__("provider", "invalid")) as path:
+            with self.assertRaises(ValueError):
+                load_midterm_manifest(path)
+
+    def test_missing_provider_required_fields_raise_value_error(self) -> None:
+        cases = [
+            lambda payload: payload["targets"][0].__setitem__("structure_csv", None),
+            lambda payload: payload["targets"][2].__setitem__("range_bundle_json", None),
+            lambda payload: payload["targets"][2].__setitem__("item_json", None),
+        ]
+        for mutate in cases:
+            with self._manifest_copy(mutate) as path:
+                with self.assertRaises(ValueError):
+                    load_midterm_manifest(path)
+
+    def test_path_mismatch_against_top_level_mappings_raises_value_error(self) -> None:
+        cases = [
+            lambda payload: payload["targets"][0].__setitem__(
+                "vocab_csv",
+                "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/csv/wrong.csv",
+            ),
+            lambda payload: payload["targets"][2].__setitem__(
+                "range_bundle_json",
+                "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_bad.json",
+            ),
+            lambda payload: payload["targets"][2].__setitem__(
+                "item_json",
+                "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_99.json",
+            ),
+        ]
+        for mutate in cases:
+            with self._manifest_copy(mutate) as path:
+                with self.assertRaises(ValueError):
+                    load_midterm_manifest(path)
 
     def test_ybm_lesson3_fr_sentinels_are_baked_in(self) -> None:
         manifest = load_midterm_manifest(self.manifest_path)
@@ -76,6 +105,15 @@ class MidtermManifestContractTests(unittest.TestCase):
             manifest.fr_validation_sentinels,
             ("seam", "seams", "Magnus", "sweet spot"),
         )
+
+    @contextmanager
+    def _manifest_copy(self, mutate):
+        with TemporaryDirectory() as temp_dir:
+            payload = json.loads(self.manifest_path.read_text(encoding="utf-8"))
+            mutate(payload)
+            temp_path = Path(temp_dir) / "manifest.json"
+            temp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            yield temp_path
 
 
 if __name__ == "__main__":
