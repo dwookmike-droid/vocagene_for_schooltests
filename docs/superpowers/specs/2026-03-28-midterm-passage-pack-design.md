@@ -79,6 +79,8 @@
 
 #### YBM
 
+YBM 범위 검증용 source-of-truth는 `lesson01/lesson03` 본문 구조 CSV이며, 허용 범위는 `1과 item_no=01`, `3과 item_no=01`로 고정한다.
+
 - 본문 구조 참고:
   - `/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/본문연습데이터/교과서/YBM박 영어1(고2)/lesson01/MD 정제본/lesson1_main_text_passage_csv_final_v2.csv`
   - `/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/본문연습데이터/교과서/YBM박 영어1(고2)/lesson03/lesson3_passage_csv.csv`
@@ -214,7 +216,10 @@ output/delivery/동대전고2-2026-1학기-중간고사-단어시험/
 - `YBM-3과`는 3과 기본어휘 CSV를 사용하되, source 해석은 `lesson3_passage_csv.csv`의 `item_no=01` 본문 기준으로 둔다.
 - `lesson3_passage_csv.csv` 안의 `item_no=FR`는 이번 범위에서 제외한다.
 - 현재 spot check 기준으로 `동대전고2_YBM박영어I_3과_기본어휘.csv`에는 `FR` 전용 표지어가 명확히 보이지 않으므로 raw CSV 재사용을 우선 허용한다.
-- 단, 구현에는 `FR 제외 검증 단계`를 반드시 둔다. 검증은 최소한 `lesson3_passage_csv.csv`의 본문/FR 구조 확인과 `FR` 누출 의심 시 중단을 포함해야 한다.
+- 단, 구현에는 `FR 제외 검증 단계`를 반드시 둔다.
+- 검증 통과 조건은 아래 둘 다 만족하는 경우로 고정한다.
+  - `lesson3_passage_csv.csv`에 `item_no=01`과 `item_no=FR`가 모두 존재한다.
+  - `동대전고2_YBM박영어I_3과_기본어휘.csv`의 `word`와 `sentence_text` 어디에도 `seam`, `seams`, `Magnus`, `sweet spot`가 나타나지 않는다.
 - 검증 실패 시 `YBM-3과` 생성은 건너뛰지 않고 전체 작업을 `fail fast`로 중단한다.
 
 즉, YBM은 실제 생성 입력으로는 `기본어휘 CSV`를 사용하고, 지문 메타데이터 및 범위 정합성 확인에는 본문 구조 CSV를 사용한다.
