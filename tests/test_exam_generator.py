@@ -2,11 +2,28 @@ from __future__ import annotations
 
 import unittest
 
+from vocab_test_generator.builders.exams.standard import (
+    AnswerKey,
+    ExamPaper,
+    build_standard_answer_key,
+    build_standard_exam_paper,
+)
 from vocab_test_generator.exam_generator import build_exam
 from vocab_test_generator.models import VocabEntry
 
 
 class ExamGeneratorTestCase(unittest.TestCase):
+    def test_standard_builder_module_returns_exam_output_models_without_writing_files(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        exam_paper = build_standard_exam_paper(entries, title="Canonical", seed=7)
+        answer_key = build_standard_answer_key(entries, title="Canonical", seed=7)
+
+        self.assertIsInstance(exam_paper, ExamPaper)
+        self.assertIsInstance(answer_key, AnswerKey)
+        self.assertEqual(exam_paper.total_count, 30)
+        self.assertEqual(answer_key.total_count, 30)
+
     def test_build_exam_default_contract_uses_three_sections_of_ten(self) -> None:
         entries = [self._entry(index) for index in range(1, 31)]
 
@@ -19,6 +36,14 @@ class ExamGeneratorTestCase(unittest.TestCase):
         for question in document.questions:
             counts[question.question_type] = counts.get(question.question_type, 0) + 1
         self.assertEqual(counts, {"word_to_meaning": 10, "meaning_to_word": 10, "multiple_choice": 10})
+
+    def test_build_exam_default_seed_matches_explicit_seed(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        default_seed_document = build_exam(entries, title="Contract")
+        explicit_seed_document = build_exam(entries, title="Contract", seed=7)
+
+        self.assertEqual(default_seed_document.questions, explicit_seed_document.questions)
 
     def test_build_exam_creates_requested_count(self) -> None:
         entries = [self._entry(index) for index in range(1, 13)]
@@ -37,7 +62,7 @@ class ExamGeneratorTestCase(unittest.TestCase):
 
         self.assertEqual(len(multiple_choice.choices or []), 4)
         self.assertEqual(len(set(multiple_choice.choices or [])), 4)
-        self.assertIn("뜻", multiple_choice.answer)
+        self.assertIn(multiple_choice.answer.split(". ", 1)[1], multiple_choice.choices or [])
 
     def test_build_exam_respects_explicit_type_counts(self) -> None:
         entries = [self._entry(index) for index in range(1, 21)]

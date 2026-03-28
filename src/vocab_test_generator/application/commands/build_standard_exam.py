@@ -4,8 +4,10 @@ from argparse import Namespace
 from pathlib import Path
 
 from ..options import DEFAULT_STANDARD_COUNT
-from ...exam_generator import build_exam
-from ...html_renderer import write_answer_html, write_exam_html
+from ...builders.exams.standard import build_standard_answer_key, build_standard_exam_paper
+from ...render.export import write_html
+from ...render.html.answer_key import render_answer_key_html
+from ...render.html.exam_paper import render_exam_paper_html
 from ...vocab_load import load_normalized_vocab_csv
 
 
@@ -47,15 +49,22 @@ def run_with_paths(
         count = derived_count
 
     resolved_count = DEFAULT_STANDARD_COUNT if count is None else count
-    document = build_exam(
+    exam_paper = build_standard_exam_paper(
         entries,
         title=title,
         count=resolved_count,
         seed=seed,
         question_type_counts=question_type_counts,
     )
-    output_dir.mkdir(parents=True, exist_ok=True)
-    write_exam_html(document, output_dir / "student_test.html")
-    write_answer_html(document, output_dir / "answer_sheet.html")
+    answer_key = build_standard_answer_key(
+        entries,
+        title=title,
+        count=resolved_count,
+        seed=seed,
+        question_type_counts=question_type_counts,
+    )
+    student_html = render_exam_paper_html(exam_paper)
+    answer_html = render_answer_key_html(answer_key)
+    write_html(student_html, output_dir / "student_test.html")
+    write_html(answer_html, output_dir / "answer_sheet.html")
     return 0
-

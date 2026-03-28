@@ -3,8 +3,17 @@ from __future__ import annotations
 from argparse import Namespace
 from pathlib import Path
 
-from ...html_renderer import write_answer_html, write_exam_html
-from ...relations_exam_generator import build_antonym_exam, build_mixed_relations_exam, build_synonym_exam
+from ...builders.exams.relations import (
+    build_antonym_answer_key,
+    build_antonym_exam_paper,
+    build_mixed_relations_answer_key,
+    build_mixed_relations_exam_paper,
+    build_synonym_answer_key,
+    build_synonym_exam_paper,
+)
+from ...render.export import write_html
+from ...render.html.answer_key import render_answer_key_html
+from ...render.html.exam_paper import render_exam_paper_html
 from ...vocab_load import load_normalized_vocab_csv
 
 
@@ -29,16 +38,21 @@ def run_with_paths(
     mixed_count: int,
 ) -> int:
     entries = load_normalized_vocab_csv(input_path)
-    synonym_exam = build_synonym_exam(entries, title=f"{title} 동의어 시험", count=synonym_count)
-    antonym_exam = build_antonym_exam(entries, title=f"{title} 반의어 시험", count=antonym_count)
-    mixed_exam = build_mixed_relations_exam(entries, title=f"{title} 관계어 혼합 시험", count=mixed_count)
+    synonym_exam = build_synonym_exam_paper(entries, title=f"{title} 동의어 시험", count=synonym_count)
+    antonym_exam = build_antonym_exam_paper(entries, title=f"{title} 반의어 시험", count=antonym_count)
+    mixed_exam = build_mixed_relations_exam_paper(entries, title=f"{title} 관계어 혼합 시험", count=mixed_count)
+    synonym_answers = build_synonym_answer_key(entries, title=f"{title} 동의어 시험", count=synonym_count)
+    antonym_answers = build_antonym_answer_key(entries, title=f"{title} 반의어 시험", count=antonym_count)
+    mixed_answers = build_mixed_relations_answer_key(entries, title=f"{title} 관계어 혼합 시험", count=mixed_count)
 
-    output_dir.mkdir(parents=True, exist_ok=True)
-    write_exam_html(synonym_exam, output_dir / "synonym_test.html")
-    write_answer_html(synonym_exam, output_dir / "synonym_answers.html")
-    write_exam_html(antonym_exam, output_dir / "antonym_test.html")
-    write_answer_html(antonym_exam, output_dir / "antonym_answers.html")
-    write_exam_html(mixed_exam, output_dir / "mixed_relations_test.html")
-    write_answer_html(mixed_exam, output_dir / "mixed_relations_answers.html")
+    rendered_outputs = [
+        (output_dir / "synonym_test.html", render_exam_paper_html(synonym_exam)),
+        (output_dir / "synonym_answers.html", render_answer_key_html(synonym_answers)),
+        (output_dir / "antonym_test.html", render_exam_paper_html(antonym_exam)),
+        (output_dir / "antonym_answers.html", render_answer_key_html(antonym_answers)),
+        (output_dir / "mixed_relations_test.html", render_exam_paper_html(mixed_exam)),
+        (output_dir / "mixed_relations_answers.html", render_answer_key_html(mixed_answers)),
+    ]
+    for output_path, html in rendered_outputs:
+        write_html(html, output_path)
     return 0
-

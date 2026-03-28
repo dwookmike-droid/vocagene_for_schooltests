@@ -3,8 +3,11 @@ from __future__ import annotations
 import re
 import unittest
 
+from vocab_test_generator.builders.exams.standard import build_standard_answer_key, build_standard_exam_paper
 from vocab_test_generator.html_renderer import _render_exam_html
-from vocab_test_generator.models import ExamDocument, ExamQuestion
+from vocab_test_generator.models import ExamDocument, ExamQuestion, VocabEntry
+from vocab_test_generator.render.html.answer_key import render_answer_key_html
+from vocab_test_generator.render.html.exam_paper import render_exam_paper_html
 
 
 class HtmlRendererTestCase(unittest.TestCase):
@@ -17,6 +20,15 @@ class HtmlRendererTestCase(unittest.TestCase):
 
     def assert_regex_count(self, pattern: str, html: str, expected_count: int) -> None:
         self.assertEqual(len(re.findall(pattern, html, re.DOTALL)), expected_count)
+
+    def test_render_modules_accept_exam_output_models(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        exam_html = render_exam_paper_html(build_standard_exam_paper(entries, title="Canonical", seed=7))
+        answer_html = render_answer_key_html(build_standard_answer_key(entries, title="Canonical", seed=7))
+
+        self.assertIn("Canonical 시험지", self.normalized_text(exam_html))
+        self.assertIn("Canonical 정답지", self.normalized_text(answer_html))
 
     def test_render_exam_html_freezes_title_counts_and_print_css(self) -> None:
         document = ExamDocument(
@@ -73,6 +85,18 @@ class HtmlRendererTestCase(unittest.TestCase):
         self.assertEqual(
             re.findall(r"Section \d+", text),
             ["Section 1", "Section 2", "Section 3", "Section 4"],
+        )
+
+    def _entry(self, index: int) -> VocabEntry:
+        return VocabEntry(
+            item_no=index,
+            word=f"word-{index}",
+            meaning_ko=f"뜻-{index}",
+            synonym=f"syn-{index}, syn2-{index}",
+            antonym=f"ant-{index}",
+            example_en="",
+            example_ko="",
+            source_file="sample.csv",
         )
 
 

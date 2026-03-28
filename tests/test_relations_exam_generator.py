@@ -3,6 +3,16 @@ from __future__ import annotations
 import unittest
 from typing import Optional
 
+from vocab_test_generator.builders.exams.relations import (
+    AnswerKey,
+    ExamPaper,
+    build_antonym_answer_key,
+    build_antonym_exam_paper,
+    build_mixed_relations_answer_key,
+    build_mixed_relations_exam_paper,
+    build_synonym_answer_key,
+    build_synonym_exam_paper,
+)
 from vocab_test_generator.models import VocabEntry
 from vocab_test_generator.relations_exam_generator import (
     build_antonym_exam,
@@ -12,6 +22,24 @@ from vocab_test_generator.relations_exam_generator import (
 
 
 class RelationsExamGeneratorTestCase(unittest.TestCase):
+    def test_relations_builder_module_returns_exam_output_models_without_writing_files(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        synonym_exam = build_synonym_exam_paper(entries, title="Synonym")
+        antonym_exam = build_antonym_exam_paper(entries, title="Antonym")
+        mixed_exam = build_mixed_relations_exam_paper(entries, title="Mixed")
+        synonym_answers = build_synonym_answer_key(entries, title="Synonym")
+        antonym_answers = build_antonym_answer_key(entries, title="Antonym")
+        mixed_answers = build_mixed_relations_answer_key(entries, title="Mixed")
+
+        for document in [synonym_exam, antonym_exam, mixed_exam]:
+            self.assertIsInstance(document, ExamPaper)
+            self.assertEqual(document.total_count, 30)
+
+        for document in [synonym_answers, antonym_answers, mixed_answers]:
+            self.assertIsInstance(document, AnswerKey)
+            self.assertEqual(document.total_count, 30)
+
     def test_build_relations_default_contract_balances_relation_sections(self) -> None:
         entries = [self._entry(index) for index in range(1, 31)]
 
@@ -43,6 +71,22 @@ class RelationsExamGeneratorTestCase(unittest.TestCase):
             },
         )
 
+    def test_build_relations_default_seeds_match_explicit_seeds(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        self.assertEqual(
+            build_synonym_exam(entries, title="Synonym").questions,
+            build_synonym_exam(entries, title="Synonym", seed=11).questions,
+        )
+        self.assertEqual(
+            build_antonym_exam(entries, title="Antonym").questions,
+            build_antonym_exam(entries, title="Antonym", seed=13).questions,
+        )
+        self.assertEqual(
+            build_mixed_relations_exam(entries, title="Mixed").questions,
+            build_mixed_relations_exam(entries, title="Mixed", seed=17).questions,
+        )
+
     def test_build_synonym_exam_creates_two_sections(self) -> None:
         entries = [self._entry(index) for index in range(1, 21)]
         document = build_synonym_exam(entries, title="Synonym", count=10, seed=3)
@@ -64,7 +108,14 @@ class RelationsExamGeneratorTestCase(unittest.TestCase):
         document = build_mixed_relations_exam(entries, title="Mixed", count=12, seed=7)
 
         self.assertEqual(document.total_count, 12)
-        self.assertTrue(any(question.question_type in {"synonym_choice", "antonym_choice"} for question in document.questions))
+        choice_questions = [
+            question for question in document.questions if question.question_type in {"synonym_choice", "antonym_choice"}
+        ]
+        self.assertTrue(choice_questions)
+        for question in choice_questions:
+            self.assertEqual(len(question.choices or []), 4)
+            self.assertEqual(len(set(question.choices or [])), 4)
+            self.assertIn(question.answer.split(". ", 1)[1], question.choices or [])
         self.assertTrue(all(question.answer for question in document.questions))
 
     def test_build_mixed_relations_exam_uses_unique_source_entries(self) -> None:
