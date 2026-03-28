@@ -1,21 +1,17 @@
 from __future__ import annotations
 
 from html import escape
-from typing import Callable, List
 
-from ...models import VocabEntry, WritingSheetDocument
+from ...domain.worksheet import WritingSheetDocument, WritingSheetRow
 
 
-def render_writing_sheet_html(document: WritingSheetDocument, entries: List[VocabEntry]) -> str:
-    prompt_getter, answer_getter = _resolve_prompt_and_answer_getters(document)
+def render_writing_sheet_html(document: WritingSheetDocument) -> str:
     rows = "\n".join(
         _render_row(
-            entry,
-            prompt_getter(entry),
-            answer_getter(entry),
+            row,
             show_faint_answer=document.show_faint_answer,
         )
-        for entry in entries
+        for row in document.rows
     )
     guidance = (
         "동의어와 반의어를 함께 보면서 정답을 옅게 따라 쓰며 연습한다."
@@ -189,7 +185,7 @@ def render_writing_sheet_html(document: WritingSheetDocument, entries: List[Voca
         <h1>{escape(document.title)} {escape(document.subtitle)}</h1>
       </div>
       <div class="meta">
-        <div>문항 수: {len(entries)}</div>
+        <div>문항 수: {len(document.rows)}</div>
         <div class="meta-line">이름</div>
         <div class="meta-line">학급 / 번호</div>
       </div>
@@ -209,36 +205,22 @@ def render_writing_sheet_html(document: WritingSheetDocument, entries: List[Voca
 """
 
 
-def _resolve_prompt_and_answer_getters(
-    document: WritingSheetDocument,
-) -> tuple[Callable[[VocabEntry], str], Callable[[VocabEntry], str]]:
-    if document.prompt_label == "영어" and document.answer_label == "한글":
-        return (lambda entry: entry.word, lambda entry: entry.meaning_ko)
-    if document.prompt_label == "한글" and document.answer_label == "영어":
-        return (lambda entry: entry.meaning_ko, lambda entry: entry.word)
-    raise ValueError(
-        f"Unsupported writing sheet labels: {document.prompt_label!r} -> {document.answer_label!r}"
-    )
-
-
-def _render_row(entry: VocabEntry, prompt: str, answer: str, show_faint_answer: bool) -> str:
+def _render_row(row: WritingSheetRow, show_faint_answer: bool) -> str:
     answer_class = "answer faint" if show_faint_answer else "answer blank"
-    answer_text = escape(answer) if show_faint_answer else "&nbsp;"
-    synonym = entry.primary_synonym() or "-"
-    antonym = entry.primary_antonym() or "-"
+    answer_text = escape(row.answer) if show_faint_answer else "&nbsp;"
     return f"""
     <article class="item">
-      <div class="no">{entry.item_no:03d}</div>
+      <div class="no">{row.item_no:03d}</div>
       <div class="content">
-        <div class="prompt">{escape(prompt)}</div>
+        <div class="prompt">{escape(row.prompt)}</div>
         <div class="relations">
           <div class="relation">
             <span class="relation-label">Synonym</span>
-            {escape(synonym)}
+            {escape(row.synonym)}
           </div>
           <div class="relation">
             <span class="relation-label">Antonym</span>
-            {escape(antonym)}
+            {escape(row.antonym)}
           </div>
         </div>
         <div class="{answer_class}">{answer_text}</div>

@@ -12,7 +12,7 @@ from .render.html.writing_sheet import render_writing_sheet_html
 def write_writing_sheet_set(entries: List[VocabEntry], title: str, output_dir: Path) -> None:
     worksheet_set = build_writing_sheet_set(entries, title)
     rendered_outputs = [
-        (document.output_name, render_writing_sheet_html(document, entries))
+        (document.output_name, render_writing_sheet_html(document))
         for document in worksheet_set.documents
     ]
     write_html_bundle(output_dir, rendered_outputs)

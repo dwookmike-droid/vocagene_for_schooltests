@@ -1,7 +1,7 @@
 from .exam import AnswerKey, ExamDocument, ExamPaper, ExamQuestion
 from .review import ParsedItemLine, ReviewRow, SectionContext
 from .vocab import VocabEntry
-from .worksheet import WritingSheetDocument, WritingSheetSet
+from .worksheet import WritingSheetDocument, WritingSheetRow, WritingSheetSet
 
 __all__ = [
     "AnswerKey",
@@ -13,5 +13,6 @@ __all__ = [
     "SectionContext",
     "VocabEntry",
     "WritingSheetDocument",
+    "WritingSheetRow",
     "WritingSheetSet",
 ]

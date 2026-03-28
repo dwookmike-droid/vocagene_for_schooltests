@@ -7,6 +7,7 @@ import unittest
 
 from vocab_test_generator.builders.worksheets import build_writing_sheet_set
 from vocab_test_generator.models import VocabEntry
+from vocab_test_generator.render.html.writing_sheet import render_writing_sheet_html
 from vocab_test_generator.writing_renderer import write_writing_sheet_set
 
 
@@ -60,6 +61,34 @@ class WritingRendererTestCase(unittest.TestCase):
             [document.show_faint_answer for document in worksheet_set.documents],
             [True, True, False, False],
         )
+        self.assertEqual(len(worksheet_set.documents[0].rows), 1)
+        self.assertEqual(worksheet_set.documents[0].rows[0].prompt, "win")
+        self.assertEqual(worksheet_set.documents[0].rows[0].answer, "이기다")
+        self.assertEqual(worksheet_set.documents[0].rows[0].synonym, "defeat")
+        self.assertEqual(worksheet_set.documents[0].rows[0].antonym, "lose")
+
+    def test_render_writing_sheet_html_renders_built_document(self) -> None:
+        entries = [
+            VocabEntry(
+                item_no=1,
+                word="win",
+                meaning_ko="이기다",
+                synonym="defeat, beat",
+                antonym="lose",
+                example_en="",
+                example_ko="",
+                source_file="sample.csv",
+            )
+        ]
+
+        worksheet_set = build_writing_sheet_set(entries, "Renderer Contract")
+        html = render_writing_sheet_html(worksheet_set.documents[0])
+
+        self.assertIn("Renderer Contract 한글쓰기 연습버전", html)
+        self.assertIn(">win<", html)
+        self.assertIn(">이기다<", html)
+        self.assertIn("defeat", html)
+        self.assertIn("lose", html)
 
     def test_write_writing_sheet_set_creates_four_files(self) -> None:
         entries = [

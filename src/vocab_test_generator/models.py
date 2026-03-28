@@ -10,6 +10,7 @@ from .domain import (
     SectionContext,
     VocabEntry,
     WritingSheetDocument,
+    WritingSheetRow,
     WritingSheetSet,
 )
 
@@ -23,5 +24,6 @@ __all__ = [
     "SectionContext",
     "VocabEntry",
     "WritingSheetDocument",
+    "WritingSheetRow",
     "WritingSheetSet",
 ]
