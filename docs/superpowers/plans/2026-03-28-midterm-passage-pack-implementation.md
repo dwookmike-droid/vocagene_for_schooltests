@@ -4,7 +4,7 @@
 
 **Goal:** Build a repo-local, repeatable delivery command that generates the approved `동대전고2-2026-1학기-중간고사-단어시험` passage-by-passage `writing`, `relations`, and `대표` outputs from external Lexie source files.
 
-**Architecture:** Store the approved range as a repo-local manifest under `data/delivery/`, including external Lexie absolute paths, selected YBM/OlympOS passages, and representative-file mappings. Add a new grouped CLI delivery command that loads the manifest, validates external sources, materializes per-passage `normalized_vocab.csv`, reuses existing `build_writing_set` and `build_relations_exam` commands, then writes delivery-root memo files and representative artifacts under `output/delivery/...`.
+**Architecture:** Store the approved range as a repo-local manifest under `data/delivery/`, including external Lexie absolute paths, selected YBM/OlympOS passages, and representative-file mappings. Add a new grouped CLI delivery command that loads the manifest, validates external sources, stages per-passage normalized CSV inputs outside the final delivery tree, reuses existing `build_writing_set` and `build_relations_exam` commands, then writes delivery-root memo files and representative artifacts under `output/delivery/...`.
 
 **Tech Stack:** Python 3.9+, `argparse`, `unittest`, existing grouped build commands, filesystem-based HTML/Markdown artifact generation, repo-local JSON manifest data
 
@@ -315,7 +315,6 @@ Implementation notes:
   - confirm the matching `unitXX_YY.json` file exists and is readable
 - OlympOS validation must also cross-check title linkage: the manifest title or label must match `unitXX_YY.json` metadata such as `source_title` or `title_short`.
 - OlympOS passage entries should come from the per-item JSON `words` list, mapped into `VocabEntry`.
-- YBM uses the approved source vocab CSV through `load_vocab_entries_from_csv_file`, and lesson 3 must pass explicit FR exclusion validation first.
 - YBM uses the approved source vocab CSV through the new source adapter, not `load_vocab_entries_from_csv_file`.
 - YBM lesson 1 must also validate its structure CSV contract before generation, not just lesson 3.
 
@@ -553,9 +552,10 @@ git commit -m "feat: add midterm passage pack delivery command"
 - [ ] **Step 1: Write documentation contract assertions if needed**
 
 ```python
-def test_readme_mentions_midterm_delivery_command(self) -> None:
-    readme = Path("README.md").read_text(encoding="utf-8")
-    self.assertIn("build delivery midterm-passage-pack", readme)
+class DocumentationContractTestCase(unittest.TestCase):
+    def test_readme_mentions_midterm_delivery_command(self) -> None:
+        readme = Path("README.md").read_text(encoding="utf-8")
+        self.assertIn("build delivery midterm-passage-pack", readme)
 ```
 
 If an existing documentation contract test is a better fit, extend it instead of creating a redundant test file.
