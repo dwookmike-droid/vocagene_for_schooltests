@@ -8,6 +8,14 @@
 
 이번 작업의 목표는 `동대전고2 2026 1학기 중간고사` 시험범위를 이 저장소 안에서 재생산 가능한 방식으로 고정하고, 해당 범위만 대상으로 `지문 단위 단어시험지 묶음`을 생성할 수 있는 운영 규칙을 정의하는 것이다.
 
+여기서 "이 저장소 안에서 고정"의 의미는 `Lexie` 원천 데이터를 이 저장소로 복사해 vendor 하겠다는 뜻이 아니다. 원천 데이터는 계속 외부 read-only dependency로 두고, 이 저장소 안에는 아래만 고정한다.
+
+- 시험범위 메모
+- 생성 대상 목록
+- 외부 source 절대경로 목록
+- 제외 규칙
+- 최종 산출물 폴더
+
 핵심 요구는 아래와 같다.
 
 - 시험범위를 더 이상 대화에만 남기지 않고 파일로 고정한다.
@@ -62,6 +70,13 @@
 
 실제 생성 기준은 아래처럼 나눈다.
 
+외부 source dependency 정책은 아래로 고정한다.
+
+- `Lexie` 데이터를 이 저장소로 복사하지 않는다.
+- 생성 시점에는 외부 절대경로를 직접 읽는다.
+- 대신 최종 산출물 루트의 `README.md`와 `시험범위.md`에 사용한 source 절대경로를 기록한다.
+- source 파일이 없거나 지정 범위가 맞지 않으면 경고 후 계속하지 않고 `fail fast`로 중단한다.
+
 #### YBM
 
 - 본문 구조 참고:
@@ -76,9 +91,9 @@
 - 지문 구조 및 단어 데이터가 함께 들어 있는 원천:
   - `/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unitXX/json/items/unitXX_YY.json`
 - 범위용 단어 추출 묶음:
-  - `extracted_01_03.json`
-  - `extracted_05_07.json`
-  - `extracted_09_11.json`
+  - `/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_01_03.json`
+  - `/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json`
+  - `/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json`
 
 여기서 `unitXX_YY.json`은 `sentence_pairs`와 `words`를 같이 제공하므로 지문 라벨, 지문 제목, 단어 세트, 원문 대응을 모두 확보할 수 있다.
 
@@ -117,6 +132,10 @@
 
 ## 5. 출력 구조
 
+최종 산출물 루트는 아래로 고정한다.
+
+- `output/delivery/동대전고2-2026-1학기-중간고사-단어시험`
+
 상위 폴더 이름은 아래로 고정한다.
 
 - `동대전고2-2026-1학기-중간고사-단어시험`
@@ -124,7 +143,7 @@
 기본 구조는 아래와 같다.
 
 ```text
-동대전고2-2026-1학기-중간고사-단어시험/
+output/delivery/동대전고2-2026-1학기-중간고사-단어시험/
   README.md
   시험범위.md
   YBM-1과/
@@ -176,10 +195,14 @@
 
 생성은 전체 묶음을 유지하되, 사용 빈도가 높은 대표본만 모은다.
 
-- `한글쓰기-실전`
-- `영어쓰기-실전`
-- `동의어-시험`
-- `반의어-시험`
+- `한글쓰기-실전.html` + `한글쓰기-실전.md`
+  - source: `writing/korean_writing_test.html`, `writing/korean_writing_test.md`
+- `영어쓰기-실전.html` + `영어쓰기-실전.md`
+  - source: `writing/english_writing_test.html`, `writing/english_writing_test.md`
+- `동의어-시험.html` + `동의어-시험.md`
+  - source: `relations/synonym_test.html`, `relations/synonym_test.md`
+- `반의어-시험.html` + `반의어-시험.md`
+  - source: `relations/antonym_test.html`, `relations/antonym_test.md`
 
 이 디렉터리는 사람 중심 동선이다. 구현 방식은 파일 복사든 링크든 가능하지만, 사용자 관점에서는 "바로 열어볼 수 있는 대표본 모음"이면 충분하다.
 
@@ -190,6 +213,9 @@
 - `YBM-1과`는 1과 기본어휘 CSV 전체를 사용한다.
 - `YBM-3과`는 3과 기본어휘 CSV를 사용하되, source 해석은 `lesson3_passage_csv.csv`의 `item_no=01` 본문 기준으로 둔다.
 - `lesson3_passage_csv.csv` 안의 `item_no=FR`는 이번 범위에서 제외한다.
+- 현재 spot check 기준으로 `동대전고2_YBM박영어I_3과_기본어휘.csv`에는 `FR` 전용 표지어가 명확히 보이지 않으므로 raw CSV 재사용을 우선 허용한다.
+- 단, 구현에는 `FR 제외 검증 단계`를 반드시 둔다. 검증은 최소한 `lesson3_passage_csv.csv`의 본문/FR 구조 확인과 `FR` 누출 의심 시 중단을 포함해야 한다.
+- 검증 실패 시 `YBM-3과` 생성은 건너뛰지 않고 전체 작업을 `fail fast`로 중단한다.
 
 즉, YBM은 실제 생성 입력으로는 `기본어휘 CSV`를 사용하고, 지문 메타데이터 및 범위 정합성 확인에는 본문 구조 CSV를 사용한다.
 
@@ -198,6 +224,7 @@
 - 범위 판별은 `extracted_01_03.json`, `extracted_05_07.json`, `extracted_09_11.json`의 `source_unit + item_no` 조합을 기준으로 한다.
 - 지문 제목 및 원문 연결은 해당 `unitXX_YY.json`에서 가져온다.
 - 지문별 시험지는 해당 지문의 `words`만 사용해 생성한다.
+- 지정된 `source_unit + item_no`가 원천 `unitXX_YY.json`에서 하나라도 확인되지 않으면 경고 후 계속하지 않고 전체 작업을 `fail fast`로 중단한다.
 
 즉, 올림포스는 `범위용 추출 JSON`으로 시험범위를 고정하고, `unitXX_YY.json`으로 지문별 실제 생성 입력을 확보하는 2층 구조로 간다.
 
@@ -223,7 +250,9 @@
 - 이 폴더의 목적
 - 폴더 읽는 법
 - `대표/`, `writing/`, `relations/` 의미
-- 재생성 기준 source 위치
+- 재생성 기준 source 절대경로
+- 외부 dependency가 `Lexie`이며 repo에 vendor되지 않는다는 점
+- source mismatch 시 중단한다는 운영 규칙
 
 ## 8. 권장 접근안과 채택 이유
 
