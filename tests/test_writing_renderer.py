@@ -85,10 +85,20 @@ class WritingRendererTestCase(unittest.TestCase):
         html = render_writing_sheet_html(worksheet_set.documents[0])
 
         self.assertIn("Renderer Contract 한글쓰기 연습버전", html)
+        self.assertIn("@page { size: A4; margin: 12mm; }", html)
+        self.assertIn("page--practice", html)
+        self.assertIn("sheet--practice", html)
+        self.assertIn('"Noto Sans KR"', html)
+        self.assertIn("grid-template-columns: repeat(2, minmax(0, 1fr));", html)
         self.assertIn(">win<", html)
         self.assertIn(">이기다<", html)
         self.assertIn("defeat", html)
         self.assertIn("lose", html)
+        self.assertIn("Synonym", html)
+        self.assertIn("Antonym", html)
+        self.assertNotIn("Georgia", html)
+        self.assertNotIn("linear-gradient", html)
+        self.assertNotIn("box-shadow", html)
 
     def test_write_writing_sheet_set_creates_four_files(self) -> None:
         entries = [
@@ -119,8 +129,18 @@ class WritingRendererTestCase(unittest.TestCase):
             self.assertIn("이기다", practice_html)
             self.assertIn("defeat", practice_html)
             self.assertIn("lose", practice_html)
+            self.assertIn("page--practice", practice_html)
+            self.assertIn("sheet--practice", practice_html)
             self.assertIn("한글쓰기 실전버전", test_html)
+            self.assertIn("page--test", test_html)
+            self.assertIn("sheet--test", test_html)
+            self.assertIn(".sheet--test {", test_html)
+            self.assertIn("grid-template-columns: 1fr;", test_html)
             self.assertIn("&nbsp;", test_html)
+            self.assertNotIn("Synonym", test_html)
+            self.assertNotIn("Antonym", test_html)
+            self.assertNotIn("defeat", test_html)
+            self.assertNotIn("lose", test_html)
 
     def test_write_writing_sheet_set_freezes_titles_numbering_and_print_css(self) -> None:
         entries = [
@@ -159,6 +179,10 @@ class WritingRendererTestCase(unittest.TestCase):
             self.assertIn("002", practice_html)
             self.assertIn("시도하다", practice_html)
             self.assertIn("give up", practice_html)
+            self.assertIn("page--practice", practice_html)
+            self.assertIn("page--test", test_html)
+            self.assertIn(".page--test .answer {", test_html)
+            self.assertIn("min-height: 30px;", test_html)
             practice_items = self.extract_item_blocks(practice_html)
             test_items = self.extract_item_blocks(test_html)
 
@@ -172,6 +196,8 @@ class WritingRendererTestCase(unittest.TestCase):
             self.assert_regex_count(r"<div[^>]*>\s*&nbsp;\s*</div>", test_html, 2)
             self.assertIn("@media print", practice_html)
             self.assertIn("@media print", test_html)
+            self.assertNotIn("Synonym", test_html)
+            self.assertNotIn("Antonym", test_html)
 
 
 if __name__ == "__main__":

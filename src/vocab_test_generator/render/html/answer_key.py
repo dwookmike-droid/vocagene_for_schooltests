@@ -17,43 +17,67 @@ def render_answer_key_html(document: ExamDocument) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(document.title)} 정답지</title>
   <style>
+    :root {{
+      --ink: #111111;
+      --ink-soft: #4b4b4b;
+      --line: #cccccc;
+      --line-strong: #1f1f1f;
+    }}
+    * {{ box-sizing: border-box; }}
+    @page {{ size: A4; margin: 10mm 12mm; }}
     body {{
       margin: 0;
-      background: #f4efe6;
-      color: #211d17;
-      font-family: Georgia, "Times New Roman", serif;
+      background: #f5f5f3;
+      color: var(--ink);
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }}
     .page {{
-      width: min(860px, calc(100vw - 32px));
-      margin: 24px auto;
-      padding: 40px;
-      background: #fffdf8;
-      box-shadow: 0 16px 40px rgba(33, 29, 23, 0.12);
+      width: min(760px, calc(100vw - 24px));
+      margin: 12px auto;
+      padding: 18px 18px 20px;
+      background: #ffffff;
+      border: 1px solid var(--line);
     }}
     h1 {{
-      margin: 0 0 18px;
-      font-size: 30px;
+      margin: 0 0 12px;
+      font-size: 22px;
+      line-height: 1.2;
     }}
     table {{
       width: 100%;
       border-collapse: collapse;
+      table-layout: fixed;
     }}
     th, td {{
-      padding: 10px 12px;
-      border-bottom: 1px solid #d8cdb9;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--line);
       text-align: left;
       vertical-align: top;
-      font-size: 15px;
+      font-size: 12px;
     }}
     th {{
-      background: #efe3cf;
-      font-size: 13px;
+      background: #f1f1f1;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }}
+    td:first-child {{
+      width: 52px;
+    }}
+    td:nth-child(2) {{
+      width: 112px;
+      color: var(--ink-soft);
+    }}
     @media print {{
       body {{ background: white; }}
-      .page {{ width: auto; margin: 0; box-shadow: none; }}
+      .page {{
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }}
     }}
   </style>
 </head>

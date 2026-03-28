@@ -6,6 +6,8 @@ from ...domain.worksheet import WritingSheetDocument, WritingSheetRow
 
 
 def render_writing_sheet_html(document: WritingSheetDocument) -> str:
+    is_practice = document.show_faint_answer
+    page_class = "practice" if is_practice else "test"
     rows = "\n".join(
         _render_row(
             row,
@@ -14,10 +16,18 @@ def render_writing_sheet_html(document: WritingSheetDocument) -> str:
         for row in document.rows
     )
     guidance = (
-        "동의어와 반의어를 함께 보면서 정답을 옅게 따라 쓰며 연습한다."
+        "보조 힌트를 참고해 정답을 따라 쓰며 어휘와 관계어를 함께 정리한다."
         if document.show_faint_answer
-        else "동의어와 반의어 힌트를 참고해 빈칸에 정답을 직접 써서 실전처럼 연습한다."
+        else "빈칸에 정답을 직접 쓰며 시험지처럼 빠르게 답을 회상한다."
     )
+    legend = ""
+    if is_practice:
+        legend = f"""
+    <div class="legend">
+      <span>제시어: {escape(document.prompt_label)}</span>
+      <span>쓰기 답안: {escape(document.answer_label)}</span>
+      <span>보조 힌트: 동의어 / 반의어</span>
+    </div>"""
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -26,121 +36,126 @@ def render_writing_sheet_html(document: WritingSheetDocument) -> str:
   <title>{escape(document.title)} {escape(document.subtitle)}</title>
   <style>
     :root {{
-      --paper: #fcfaf5;
-      --ink: #231c13;
-      --warm: #b67927;
-      --line: #dccdb6;
-      --faint: rgba(35, 28, 19, 0.24);
+      --paper: #ffffff;
+      --ink: #111111;
+      --ink-soft: #555555;
+      --line: #d1d1d1;
+      --line-strong: #222222;
+      --fill-soft: #f3f3f3;
+      --faint: rgba(17, 17, 17, 0.3);
     }}
     * {{ box-sizing: border-box; }}
+    @page {{ size: A4; margin: 12mm; }}
     body {{
       margin: 0;
       color: var(--ink);
-      background:
-        linear-gradient(135deg, rgba(182, 121, 39, 0.12), transparent 30%),
-        repeating-linear-gradient(0deg, rgba(220, 205, 182, 0.18) 0, rgba(220, 205, 182, 0.18) 1px, transparent 1px, transparent 28px),
-        var(--paper);
-      font-family: Georgia, "Times New Roman", serif;
+      background: #f5f5f3;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.35;
     }}
     .page {{
-      width: min(980px, calc(100vw - 24px));
-      margin: 16px auto;
-      padding: 28px 28px 36px;
-      background: rgba(252, 250, 245, 0.96);
+      width: min(760px, calc(100vw - 24px));
+      margin: 12px auto;
+      padding: 18px 18px 22px;
+      background: var(--paper);
       border: 1px solid var(--line);
-      box-shadow: 0 18px 40px rgba(35, 28, 19, 0.10);
     }}
     .header {{
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: flex-end;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-    }}
-    .eyebrow {{
-      margin: 0 0 6px;
-      color: var(--warm);
-      font-size: 13px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px 20px;
+      align-items: end;
+      border-bottom: 1.4px solid var(--line-strong);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }}
     h1 {{
       margin: 0;
-      font-size: 32px;
-      line-height: 1.15;
+      font-size: 21px;
+      line-height: 1.2;
     }}
     .meta {{
-      min-width: 240px;
-      font-size: 14px;
+      min-width: 180px;
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-align: right;
     }}
     .meta-line {{
-      margin-top: 10px;
-      border-bottom: 1px solid var(--ink);
-      height: 24px;
+      margin-top: 8px;
+      border-bottom: 1px solid var(--line-strong);
+      height: 18px;
     }}
     .guide {{
-      margin: 0 0 18px;
-      color: #5f503d;
-      font-size: 14px;
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-size: 11px;
     }}
     .sheet {{
       display: grid;
+      gap: 8px 16px;
+    }}
+    .sheet--practice {{
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 22px;
+    }}
+    .sheet--test {{
+      grid-template-columns: 1fr;
     }}
     .item {{
       display: grid;
-      grid-template-columns: 48px minmax(0, 1fr);
-      gap: 10px;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 8px;
       align-items: start;
-      padding: 8px 0 10px;
-      border-bottom: 1px dashed var(--line);
+      padding: 6px 0 7px;
+      border-bottom: 1px solid var(--line);
       break-inside: avoid;
     }}
     .no {{
-      font-size: 13px;
-      color: var(--warm);
-      padding-top: 4px;
+      font-size: 11px;
+      color: var(--ink-soft);
+      padding-top: 2px;
     }}
     .content {{
       display: grid;
-      gap: 8px;
+      gap: 5px;
     }}
     .prompt {{
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 600;
       line-height: 1.35;
     }}
     .relations {{
       display: grid;
-      gap: 6px;
+      gap: 4px;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }}
     .relation {{
-      padding: 6px 8px;
-      border: 1px solid #e0d2bb;
-      background: rgba(242, 234, 221, 0.72);
-      font-size: 13px;
-      line-height: 1.45;
-      color: #5f503d;
+      padding: 3px 5px;
+      border: 1px solid var(--line);
+      background: var(--fill-soft);
+      font-size: 10px;
+      line-height: 1.35;
+      color: var(--ink-soft);
     }}
     .relation-label {{
       display: block;
-      font-size: 11px;
+      font-size: 9px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--warm);
-      margin-bottom: 2px;
+      color: var(--ink);
+      margin-bottom: 1px;
     }}
     .answer {{
-      min-height: 34px;
-      padding: 4px 0 6px;
-      border-bottom: 1px solid var(--ink);
-      font-size: 18px;
+      min-height: 24px;
+      padding: 1px 0 4px;
+      border-bottom: 1px solid var(--line-strong);
+      font-size: 15px;
       line-height: 1.35;
-      letter-spacing: 0.01em;
+    }}
+    .page--practice .answer {{
+      min-height: 24px;
+    }}
+    .page--test .answer {{
+      min-height: 30px;
     }}
     .answer.faint {{
       color: var(--faint);
@@ -151,14 +166,14 @@ def render_writing_sheet_html(document: WritingSheetDocument) -> str:
     }}
     .legend {{
       display: inline-flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 13px;
-      color: #6a5945;
-      margin-bottom: 12px;
-      padding: 6px 10px;
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+      padding: 4px 8px;
       border: 1px solid var(--line);
-      background: rgba(239, 228, 211, 0.5);
+      background: var(--fill-soft);
     }}
     @media print {{
       body {{ background: white; }}
@@ -166,22 +181,21 @@ def render_writing_sheet_html(document: WritingSheetDocument) -> str:
         width: auto;
         margin: 0;
         border: 0;
-        box-shadow: none;
+        padding: 0;
       }}
     }}
     @media (max-width: 720px) {{
-      .page {{ padding: 20px; width: calc(100vw - 12px); }}
-      .sheet {{ grid-template-columns: 1fr; }}
-      h1 {{ font-size: 27px; }}
+      .page {{ padding: 16px 14px 18px; width: calc(100vw - 12px); }}
+      .sheet--practice, .sheet--test {{ grid-template-columns: 1fr; }}
+      h1 {{ font-size: 19px; }}
       .relations {{ grid-template-columns: 1fr; }}
     }}
   </style>
 </head>
 <body>
-  <main class="page">
+  <main class="page page--{page_class}">
     <header class="header">
       <div>
-        <p class="eyebrow">Writing Worksheet</p>
         <h1>{escape(document.title)} {escape(document.subtitle)}</h1>
       </div>
       <div class="meta">
@@ -191,12 +205,8 @@ def render_writing_sheet_html(document: WritingSheetDocument) -> str:
       </div>
     </header>
     <p class="guide">{escape(guidance)}</p>
-    <div class="legend">
-      <span>제시어: {escape(document.prompt_label)}</span>
-      <span>쓰기 답안: {escape(document.answer_label)}</span>
-      <span>보조 힌트: 동의어 / 반의어</span>
-    </div>
-    <section class="sheet">
+    {legend}
+    <section class="sheet sheet--{page_class}">
       {rows}
     </section>
   </main>
@@ -208,11 +218,9 @@ def render_writing_sheet_html(document: WritingSheetDocument) -> str:
 def _render_row(row: WritingSheetRow, show_faint_answer: bool) -> str:
     answer_class = "answer faint" if show_faint_answer else "answer blank"
     answer_text = escape(row.answer) if show_faint_answer else "&nbsp;"
-    return f"""
-    <article class="item">
-      <div class="no">{row.item_no:03d}</div>
-      <div class="content">
-        <div class="prompt">{escape(row.prompt)}</div>
+    relations = ""
+    if show_faint_answer:
+        relations = f"""
         <div class="relations">
           <div class="relation">
             <span class="relation-label">Synonym</span>
@@ -222,7 +230,13 @@ def _render_row(row: WritingSheetRow, show_faint_answer: bool) -> str:
             <span class="relation-label">Antonym</span>
             {escape(row.antonym)}
           </div>
-        </div>
+        </div>"""
+    return f"""
+    <article class="item">
+      <div class="no">{row.item_no:03d}</div>
+      <div class="content">
+        <div class="prompt">{escape(row.prompt)}</div>
+        {relations}
         <div class="{answer_class}">{answer_text}</div>
       </div>
     </article>

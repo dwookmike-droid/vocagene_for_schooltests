@@ -21,122 +21,135 @@ def render_exam_paper_html(document: ExamDocument) -> str:
   <title>{escape(document.title)} 시험지</title>
   <style>
     :root {{
-      --paper: #f8f5ee;
-      --ink: #1f1b16;
-      --accent: #9d5c0d;
-      --line: #d7ccb9;
+      --ink: #121212;
+      --ink-soft: #4b4b4b;
+      --line: #d7d7d7;
+      --line-strong: #1f1f1f;
+      --page: #ffffff;
+      --column-gap: 9mm;
+      --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }}
     * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
-      background:
-        radial-gradient(circle at top left, rgba(157, 92, 13, 0.08), transparent 28rem),
-        linear-gradient(180deg, #efe7d6 0%, #f9f7f1 100%);
+      background: #f6f6f4;
       color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.35;
     }}
     .page {{
-      width: min(920px, calc(100vw - 32px));
-      margin: 24px auto;
-      padding: 40px;
-      background: rgba(248, 245, 238, 0.94);
+      width: min(760px, calc(100vw - 24px));
+      margin: 12px auto;
+      padding: 24px 22px 26px;
+      background: var(--page);
       border: 1px solid var(--line);
-      box-shadow: 0 24px 60px rgba(31, 27, 22, 0.12);
     }}
     .header {{
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: flex-end;
-      padding-bottom: 20px;
-      border-bottom: 2px solid var(--ink);
-      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px 24px;
+      align-items: end;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--line-strong);
+      margin-bottom: 14px;
     }}
     .title {{
       margin: 0;
-      font-size: 34px;
-      letter-spacing: 0.03em;
+      font-size: 24px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
     }}
     .meta {{
-      font-size: 14px;
+      font-size: 11px;
       text-align: right;
+      color: var(--ink-soft);
     }}
     .meta-line {{
-      margin-top: 10px;
-      min-width: 220px;
-      border-bottom: 1px solid var(--ink);
+      margin-top: 8px;
+      min-width: 170px;
+      border-bottom: 1px solid var(--line-strong);
+      height: 18px;
     }}
     .section {{
-      margin-top: 28px;
-      padding-top: 12px;
-      border-top: 2px solid #c9b38f;
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
     }}
     .section-title {{
-      margin: 0 0 6px;
-      font-size: 24px;
+      margin: 0 0 4px;
+      font-size: 16px;
+      line-height: 1.25;
     }}
     .section-note {{
-      margin: 0 0 16px;
-      color: #6b5a46;
-      font-size: 14px;
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-size: 11px;
     }}
     .question-list {{
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      column-count: 2;
+      column-gap: 9mm;
+      column-fill: balance;
     }}
     .question {{
-      padding: 12px 0 14px;
-      border-bottom: 1px dashed var(--line);
+      padding: 7px 0 8px;
+      border-bottom: 1px solid var(--line);
       break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: 6px;
+    }}
+    .question.question--full-width {{
+      column-span: all;
     }}
     .question-head {{
-      font-size: 15px;
-      margin-bottom: 8px;
-      color: var(--accent);
+      font-size: 10px;
+      margin-bottom: 5px;
+      color: var(--ink-soft);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.11em;
     }}
     .prompt {{
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      line-height: 1.4;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.35;
     }}
     .answer-line {{
-      height: 34px;
-      border-bottom: 1px solid var(--ink);
+      width: 100%;
+      min-height: 24px;
+      border-bottom: 1px solid var(--line-strong);
     }}
     .choices {{
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 16px;
-      font-size: 16px;
-      line-height: 1.5;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      font-size: 13px;
+      line-height: 1.35;
+      margin-left: 12px;
     }}
     .choice {{
-      padding: 8px 10px;
-      background: rgba(239, 227, 207, 0.45);
-      border: 1px solid #ddcfb7;
+      padding: 0;
+      color: var(--ink);
     }}
     .footer {{
-      margin-top: 28px;
-      font-size: 13px;
-      color: #5b5145;
+      margin-top: 14px;
+      font-size: 10px;
+      color: var(--ink-soft);
     }}
     @media print {{
+      @page {{ size: A4; margin: 10mm 12mm; }}
       body {{ background: white; }}
       .page {{
         width: auto;
         margin: 0;
-        box-shadow: none;
         border: 0;
+        padding: 0;
       }}
+      .footer {{ color: var(--ink-soft); }}
     }}
     @media (max-width: 720px) {{
-      .page {{ padding: 24px; width: calc(100vw - 16px); }}
-      .title {{ font-size: 28px; }}
-      .choices {{ grid-template-columns: 1fr; }}
+      .page {{ padding: 18px 16px 20px; width: calc(100vw - 12px); }}
+      .title {{ font-size: 22px; }}
+      .question-list {{ column-count: 1; }}
     }}
   </style>
 </head>
@@ -156,9 +169,7 @@ def render_exam_paper_html(document: ExamDocument) -> str:
     <section>
       {section_blocks}
     </section>
-    <footer class="footer">
-      객관식은 가장 알맞은 뜻을 고르고, 주관식은 답란에 직접 작성한다. 각 섹션의 배점을 동일하게 적용하거나 필요에 따라 조정한다.
-    </footer>
+    <footer class="footer">객관식은 세로 흐름으로 읽고, 주관식은 밑줄 안에 바로 작성한다.</footer>
   </main>
 </body>
 </html>
@@ -166,6 +177,9 @@ def render_exam_paper_html(document: ExamDocument) -> str:
 
 
 def _render_question_block(question: ExamQuestion) -> str:
+    question_classes = ["question"]
+    if question.choices:
+        question_classes.append("question--full-width")
     if question.choices:
         choices = "\n".join(
             f"<div class=\"choice\">{label}. {escape(choice)}</div>"
@@ -175,7 +189,7 @@ def _render_question_block(question: ExamQuestion) -> str:
     else:
         body = '<div class="answer-line"></div>'
     return f"""
-    <article class="question">
+    <article class="{' '.join(question_classes)}">
       <div class="prompt">{question.question_no}. {escape(question.prompt)}</div>
       {body}
     </article>

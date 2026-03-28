@@ -659,11 +659,11 @@ Run:
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v
-PYTHONPATH=src python3 -m vocab_test_generator.cli ingest raw-to-review samples/raw/ybm_english1_lesson3_raw.txt /tmp/plan-review.csv
-PYTHONPATH=src python3 -m vocab_test_generator.cli ingest csv-dir-to-vocab samples/source_csv /tmp/plan-vocab.csv
-PYTHONPATH=src python3 -m vocab_test_generator.cli build exam standard samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/plan-standard --title 'Plan Check'
-PYTHONPATH=src python3 -m vocab_test_generator.cli build exam relations samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/plan-relations --title 'Plan Check'
-PYTHONPATH=src python3 -m vocab_test_generator.cli build worksheet writing samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/plan-writing --title 'Plan Check'
+PYTHONPATH=src python3 -m vocab_test_generator.cli ingest raw-to-review data/samples/raw/ybm_english1_lesson3_raw.txt /tmp/plan-review.csv
+PYTHONPATH=src python3 -m vocab_test_generator.cli ingest csv-dir-to-vocab data/samples/source_csv /tmp/plan-vocab.csv
+PYTHONPATH=src python3 -m vocab_test_generator.cli build exam standard data/samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/plan-standard --title 'Plan Check'
+PYTHONPATH=src python3 -m vocab_test_generator.cli build exam relations data/samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/plan-relations --title 'Plan Check'
+PYTHONPATH=src python3 -m vocab_test_generator.cli build worksheet writing data/samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/plan-writing --title 'Plan Check'
 ```
 
 Expected:
@@ -685,11 +685,11 @@ git commit -m "docs: align project docs with internal CLI platform"
 ## Final Verification Checklist
 
 - [ ] `PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v`
-- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli ingest raw-to-review samples/raw/ybm_english1_lesson3_raw.txt /tmp/verify-review.csv`
-- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli ingest csv-dir-to-vocab samples/source_csv /tmp/verify-vocab.csv`
-- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build exam standard samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/verify-standard --title 'Verify'`
-- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build exam relations samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/verify-relations --title 'Verify'`
-- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build worksheet writing samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/verify-writing --title 'Verify'`
+- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli ingest raw-to-review data/samples/raw/ybm_english1_lesson3_raw.txt /tmp/verify-review.csv`
+- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli ingest csv-dir-to-vocab data/samples/source_csv /tmp/verify-vocab.csv`
+- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build exam standard data/samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/verify-standard --title 'Verify'`
+- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build exam relations data/samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/verify-relations --title 'Verify'`
+- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build worksheet writing data/samples/vocab/ybm_lesson3_vocab_full149.csv /tmp/verify-writing --title 'Verify'`
 - [ ] Verify `/tmp/verify-review.csv` exists and preserves malformed raw lines as review rows
 - [ ] Verify `/tmp/verify-vocab.csv` exists and contains normalized vocab headers
 - [ ] Verify expected HTML filenames exist under each `/tmp/verify-*` directory

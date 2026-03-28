@@ -20,10 +20,10 @@ class DocumentationContractTestCase(unittest.TestCase):
         self.assertIn("vocab-review build exam relations", readme)
         self.assertIn("vocab-review build worksheet writing", readme)
         self.assertIn("PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'", readme)
-        self.assertIn("samples/source_csv", readme)
-        self.assertNotIn("samples/review", readme)
-        self.assertIn("samples/source_csv", plan)
-        self.assertNotIn("samples/review", plan)
+        self.assertIn("data/samples/source_csv", readme)
+        self.assertNotIn("data/samples/review", readme)
+        self.assertIn("data/samples/source_csv", plan)
+        self.assertNotIn("data/samples/review", plan)
 
 
 class CanonicalGroupedCliPipelineTestCase(CliIntegrationTestCase):
@@ -193,6 +193,26 @@ class LegacyCliCompatibilitySmokeTestCase(CliIntegrationTestCase):
 
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertTrue(output_path.exists())
+
+    def test_watch_once_processes_inbox_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            input_root = root / "input"
+            inbox = input_root / "inbox"
+            inbox.mkdir(parents=True, exist_ok=True)
+            raw_path = inbox / "lesson.txt"
+            raw_path.write_text(
+                "[Lesson 3]\n[1~4]\n1. win (이기다)\n2. lose (지다)\n3. draw (비기다)\n4. play (경기하다)\n",
+                encoding="utf-8",
+            )
+            output_root = root / "output"
+
+            result = self.run_cli("watch", input_root, "--once", "--no-pdf", "--output-root", output_root)
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            auto_dirs = list(output_root.glob("*-auto"))
+            self.assertEqual(len(auto_dirs), 1)
+            self.assertTrue((auto_dirs[0] / "lesson" / "standard" / "student_test.html").exists())
 
     def test_legacy_vocab_to_html_smoke(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:

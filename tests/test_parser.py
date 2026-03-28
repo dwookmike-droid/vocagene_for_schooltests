@@ -25,7 +25,7 @@ from vocab_test_generator.parser import (
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-RAW_SAMPLE = ROOT_DIR / "samples" / "raw" / "ybm_english1_lesson3_raw.txt"
+RAW_SAMPLE = ROOT_DIR / "data" / "samples" / "raw" / "ybm_english1_lesson3_raw.txt"
 
 
 class ParserTestCase(unittest.TestCase):

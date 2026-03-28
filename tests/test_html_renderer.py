@@ -49,6 +49,36 @@ class HtmlRendererTestCase(unittest.TestCase):
         self.assertIn("Domain Canonical 시험지", self.normalized_text(exam_html))
         self.assertIn("Domain Canonical 정답지", self.normalized_text(answer_html))
 
+    def test_render_answer_key_html_is_compact_print_first(self) -> None:
+        document = ExamDocument(
+            title="Answer Contract",
+            total_count=3,
+            questions=[
+                ExamQuestion(1, "word_to_meaning", "word-1", "뜻-1", 1),
+                ExamQuestion(2, "meaning_to_word", "뜻-2", "word-2", 2),
+                ExamQuestion(3, "multiple_choice", "word-3", "A. 뜻-3", 3, ["뜻-3", "뜻-x", "뜻-y", "뜻-z"]),
+            ],
+        )
+
+        html = render_answer_key_html(document)
+        text = self.normalized_text(html)
+
+        self.assertIn("Answer Contract 정답지", text)
+        self.assertIn("@page { size: A4; margin: 10mm 12mm; }", html)
+        self.assertIn('font-family: "Noto Sans KR"', html)
+        self.assertIn("font-size: 22px;", html)
+        self.assertIn("font-size: 12px;", html)
+        self.assertIn("padding: 6px 8px;", html)
+        self.assertNotIn("box-shadow: 0 16px 40px", html)
+        self.assertEqual(
+            re.findall(r"<tr><td>\d+</td><td>[^<]+</td><td>[^<]+</td></tr>", html),
+            [
+                "<tr><td>1</td><td>영어 -> 뜻</td><td>뜻-1</td></tr>",
+                "<tr><td>2</td><td>뜻 -> 영어</td><td>word-2</td></tr>",
+                "<tr><td>3</td><td>객관식</td><td>A. 뜻-3</td></tr>",
+            ],
+        )
+
     def test_render_exam_html_freezes_title_counts_and_print_css(self) -> None:
         document = ExamDocument(
             title="Contract",
@@ -70,19 +100,19 @@ class HtmlRendererTestCase(unittest.TestCase):
         self.assert_text_order(text, ["영어를 보고 뜻 쓰기", "뜻을 보고 영어 쓰기", "객관식 뜻 고르기"])
         self.assertEqual(re.findall(r"\b\d+\.\s", text), ["1. ", "2. ", "3. "])
         self.assertEqual(re.findall(r"\b[A-D]\.\s", text), ["A. ", "B. ", "C. ", "D. "])
-        self.assert_regex_count(
-            r"<article[^>]*>\s*<div[^>]*>\d+\.\s[^<]+</div>\s*<div[^>]*>\s*</div>\s*</article>",
-            html,
-            2,
-        )
-        self.assertRegex(
-            html,
-            re.compile(
-                r"<article[^>]*>\s*<div[^>]*>3\.\sword-3</div>\s*<div[^>]*>"
-                r"(?:\s*<div[^>]*>[A-D]\.\s[^<]+</div>){4}\s*</div>\s*</article>",
-                re.DOTALL,
-            ),
-        )
+        self.assertIn("@page { size: A4; margin: 10mm 12mm; }", html)
+        self.assertIn('font-family: "Noto Sans KR"', html)
+        self.assertIn("column-count: 2;", html)
+        self.assertIn("column-gap: 9mm;", html)
+        self.assertIn("column-fill: balance;", html)
+        self.assertIn("font-size: 22px;", html)
+        self.assertIn("font-size: 14px;", html)
+        self.assertIn("font-size: 14px;", html)
+        self.assertIn("font-size: 13px;", html)
+        self.assertIn("question question--full-width", html)
+        self.assertIn("column-span: all;", html)
+        self.assertNotIn("rgba(239, 227, 207, 0.45)", html)
+        self.assertNotIn("box-shadow: 0 24px 60px", html)
         self.assertIn("뜻-3", text)
         self.assertIn("@media print", html)
 
@@ -105,6 +135,10 @@ class HtmlRendererTestCase(unittest.TestCase):
             re.findall(r"Section \d+", text),
             ["Section 1", "Section 2", "Section 3", "Section 4"],
         )
+        self.assertEqual(re.findall(r"총 (\d+)문항", html), ["1", "1", "1", "1"])
+        self.assertEqual(html.count("question question--full-width"), 2)
+        self.assertIn("column-count: 2;", html)
+        self.assertNotIn("객관식 카드", html)
 
     def _entry(self, index: int) -> VocabEntry:
         return VocabEntry(

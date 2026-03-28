@@ -4,6 +4,19 @@
 
 현재 제품 포지셔닝은 `교사용/학원용 내부 CLI`이며, canonical CLI surface는 `vocab-review ingest ...` / `vocab-review build ...` 계열이다.
 
+## 워크스페이스 구조
+
+- `src/`: 애플리케이션 코드
+- `tests/`: 단위/통합 테스트
+- `docs/`: 설계 메모, 작업 기록
+- `data/`: 입력 데이터와 샘플
+  - `data/samples/`: CLI 예제와 테스트용 fixture
+  - `data/sources/`: 원본 교재/CSV/PDF
+  - `data/processed/`: 원본에서 가공한 중간 산출물
+- `output/`: 생성 결과물
+  - `output/reference/`: 커밋된 기준 예시 출력
+  - 그 외 날짜별/배치별 디렉터리는 로컬 실행 산출물로 본다
+
 ## 현재 범위
 
 - 전처리:
@@ -29,7 +42,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'
 통합 테스트용 fixture는 아래 원칙을 따른다.
 
 - 작은 synthetic fixture는 각 테스트에서 `tempfile`로 직접 생성한다.
-- 현실적인 normalized vocab 기준 샘플은 `samples/vocab/ybm_lesson3_vocab.csv`를 canonical fixture로 본다.
+- 현실적인 normalized vocab 기준 샘플은 `data/samples/vocab/ybm_lesson3_vocab.csv`를 canonical fixture로 본다.
 - 재사용되는 edge case만 `tests/fixtures/` 아래에 작게 커밋한다.
 
 ## 출력군
@@ -47,7 +60,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'
 
 ```bash
 vocab-review ingest raw-to-review \
-  samples/raw/ybm_english1_lesson3_raw.txt \
+  data/samples/raw/ybm_english1_lesson3_raw.txt \
   /tmp/review.csv
 ```
 
@@ -55,7 +68,7 @@ vocab-review ingest raw-to-review \
 
 ```bash
 vocab-review ingest csv-dir-to-vocab \
-  samples/source_csv \
+  data/samples/source_csv \
   /tmp/vocab.csv
 ```
 
@@ -63,7 +76,7 @@ vocab-review ingest csv-dir-to-vocab \
 
 ```bash
 vocab-review ingest csv-dir-to-vocab \
-  samples/source_csv \
+  data/samples/source_csv \
   /tmp/vocab.csv \
   --expected-start 1 \
   --expected-end 149
@@ -75,7 +88,7 @@ vocab-review ingest csv-dir-to-vocab \
 
 ```bash
 vocab-review build exam standard \
-  samples/vocab/ybm_lesson3_vocab_full149.csv \
+  data/samples/vocab/ybm_lesson3_vocab_full149.csv \
   /tmp/standard \
   --title 'YBM 영어1 3과 단어시험' \
   --seed 7 \
@@ -93,7 +106,7 @@ vocab-review build exam standard \
 
 ```bash
 vocab-review build exam relations \
-  samples/vocab/ybm_lesson3_vocab_full149.csv \
+  data/samples/vocab/ybm_lesson3_vocab_full149.csv \
   /tmp/relations \
   --title 'YBM 영어1 3과 관계어 시험'
 ```
@@ -111,7 +124,7 @@ vocab-review build exam relations \
 
 ```bash
 vocab-review build worksheet writing \
-  samples/vocab/ybm_lesson3_vocab_full149.csv \
+  data/samples/vocab/ybm_lesson3_vocab_full149.csv \
   /tmp/writing \
   --title 'YBM 영어1 3과 쓰기 훈련'
 ```
@@ -122,6 +135,28 @@ vocab-review build worksheet writing \
 - `korean_writing_test.html`
 - `english_writing_practice.html`
 - `english_writing_test.html`
+
+### 6. 자동 감시 워크플로우
+
+`input/inbox`에 `txt`, `md`, `csv`, `pdf`를 넣고 자동 처리하려면 아래 명령을 사용한다.
+
+```bash
+vocab-review watch input --output-root output
+```
+
+한 번만 처리하고 종료하려면:
+
+```bash
+vocab-review watch input --once --no-pdf --output-root output
+```
+
+자동 워크플로우 규칙:
+
+- 성공한 원본은 `input/archive/`로 이동한다.
+- 파싱이 애매하거나 구조 신뢰도가 낮으면 `input/review_queue/`로 이동한다.
+- 처리 실패 원본은 `input/failed/`로 이동한다.
+- 상태 기록은 `input/state/manifest.json`, `input/state/processing.log`에 남긴다.
+- 생성 결과는 `output/<YYYY-MM-DD>-auto/<세트명>/...`에 저장한다.
 
 ## Legacy Compatibility
 

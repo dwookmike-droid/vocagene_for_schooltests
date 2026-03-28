@@ -19,10 +19,18 @@ FIELD_ALIASES = {
 
 
 def load_vocab_entries_from_csv_dir(input_dir: Path) -> List[VocabEntry]:
+    return load_vocab_entries_from_csv_paths(sorted(input_dir.glob("*.csv")))
+
+
+def load_vocab_entries_from_csv_file(path: Path) -> List[VocabEntry]:
+    return load_vocab_entries_from_csv_paths([path])
+
+
+def load_vocab_entries_from_csv_paths(paths: List[Path]) -> List[VocabEntry]:
     entries: List[VocabEntry] = []
     seen_item_numbers: Dict[int, str] = {}
 
-    for path in sorted(input_dir.glob("*.csv")):
+    for path in sorted(paths):
         with path.open(encoding="utf-8-sig", newline="") as handle:
             reader = csv.DictReader(handle)
             field_map = _resolve_field_map(path, reader.fieldnames or [])

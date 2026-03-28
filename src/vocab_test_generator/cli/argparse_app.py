@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from ..application.commands import build_relations_exam, build_standard_exam, build_writing_set, csv_dir_to_vocab, raw_to_review
+from ..application.commands import build_relations_exam, build_standard_exam, build_writing_set, csv_dir_to_vocab, raw_to_review, watch_input
 from ..application.options import DEFAULT_RELATIONS_COUNT, DEFAULT_STANDARD_SEED, DEFAULT_TITLE
 
 
@@ -15,6 +15,10 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     _build_grouped_parsers(subparsers)
+    _configure_watch_parser(
+        subparsers.add_parser("watch", help="Watch an input folder and auto-build outputs."),
+        watch_input.run,
+    )
     _build_legacy_shim_parsers(subparsers)
     return parser
 
@@ -118,4 +122,14 @@ def _configure_writing_parser(parser: argparse.ArgumentParser, handler) -> None:
     parser.add_argument("input", type=Path, help="Path to normalized vocab CSV.")
     parser.add_argument("output_dir", type=Path, help="Directory for generated HTML files.")
     parser.add_argument("--title", default=DEFAULT_TITLE, help="Worksheet title.")
+    parser.set_defaults(handler=handler)
+
+
+def _configure_watch_parser(parser: argparse.ArgumentParser, handler) -> None:
+    parser.add_argument("input_root", type=Path, nargs="?", default=Path("input"), help="Root directory containing inbox/archive/review_queue/state.")
+    parser.add_argument("--output-root", type=Path, default=Path("output"), help="Directory for generated auto output sets.")
+    parser.add_argument("--poll-interval", type=float, default=5.0, help="Polling interval in seconds when watch mode stays active.")
+    parser.add_argument("--once", action="store_true", help="Process the current inbox once and exit.")
+    parser.add_argument("--pdf", dest="enable_pdf", action="store_true", default=True, help="Generate PDFs after HTML output.")
+    parser.add_argument("--no-pdf", dest="enable_pdf", action="store_false", help="Skip PDF generation.")
     parser.set_defaults(handler=handler)
