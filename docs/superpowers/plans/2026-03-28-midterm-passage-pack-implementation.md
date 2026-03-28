@@ -103,6 +103,11 @@ Implementation notes:
 - The manifest must keep full external Lexie absolute paths.
 - Include repo-local representative mapping so implementation does not invent it later.
 - Include YBM lesson 3 FR validation sentinel words directly in the manifest or manifest-backed constants, not magic strings inside orchestration code.
+- Include explicit source-of-truth paths for:
+  - YBM structure CSVs
+  - YBM vocab CSVs
+  - OlympOS `extracted_*` range bundles
+  - OlympOS `unitXX_YY.json` item files
 
 - [ ] **Step 4: Re-run manifest tests to verify they pass**
 
@@ -127,6 +132,11 @@ git commit -m "feat: add midterm delivery manifest contract"
 - [ ] **Step 1: Write the failing validation tests**
 
 ```python
+def test_validate_ybm_lesson1_sources_requires_item01_rows() -> None:
+    with self.assertRaisesRegex(ValueError, "lesson 1.+item_no=01"):
+        validate_ybm_lesson1_sources(bad_lesson1_target)
+
+
 def test_validate_ybm_lesson3_sources_requires_item01_and_fr_rows() -> None:
     with self.assertRaisesRegex(ValueError, "item_no=01.+item_no=FR"):
         validate_ybm_lesson3_sources(bad_manifest_target)
@@ -140,6 +150,11 @@ def test_validate_ybm_lesson3_sources_rejects_fr_sentinel_words_in_vocab_csv() -
 def test_validate_olympos_target_requires_matching_unit_item_json() -> None:
     with self.assertRaisesRegex(ValueError, "unit11_05"):
         validate_olympos_target(missing_item_target)
+
+
+def test_validate_olympos_target_requires_selected_item_in_extracted_range_bundle() -> None:
+    with self.assertRaisesRegex(ValueError, "extracted_09_11.json"):
+        validate_olympos_target(target_missing_from_extracted_bundle)
 ```
 
 - [ ] **Step 2: Run the new pack validation tests to verify they fail**
@@ -151,6 +166,12 @@ Expected: FAIL because validation helpers do not exist yet.
 - [ ] **Step 3: Implement external-source validation and per-passage vocab materialization**
 
 ```python
+def validate_ybm_lesson1_sources(target: PassageTarget) -> None:
+    rows = _read_csv_rows(Path(target.passage_ref))
+    if {row["item_no"] for row in rows} != {"01"}:
+        raise ValueError("YBM lesson 1 validation requires only item_no=01 rows.")
+
+
 def validate_ybm_lesson3_sources(target: PassageTarget) -> None:
     rows = _read_csv_rows(Path(target.passage_ref))
     item_numbers = {row["item_no"] for row in rows}
@@ -167,8 +188,12 @@ def build_passage_entries(target: PassageTarget) -> list[VocabEntry]:
 
 Implementation notes:
 - Keep fail-fast behavior. Missing external files or mismatched passage refs must raise `ValueError`.
+- OlympOS validation must be two-stage:
+  - confirm the approved `source_unit + item_no` appears in the relevant `extracted_*` bundle
+  - confirm the matching `unitXX_YY.json` file exists and is readable
 - OlympOS passage entries should come from the per-item JSON `words` list, mapped into `VocabEntry`.
 - YBM uses the approved source vocab CSV through `load_vocab_entries_from_csv_file`, and lesson 3 must pass explicit FR exclusion validation first.
+- YBM lesson 1 must also validate its structure CSV contract before generation, not just lesson 3.
 
 - [ ] **Step 4: Re-run validation tests to verify they pass**
 
@@ -220,14 +245,11 @@ def build_midterm_passage_pack(manifest: MidtermManifest, output_root: Path) -> 
         relation_counts = _derive_relation_counts(entries)
         _write_normalized_vocab_csv(normalized_csv, entries)
         build_writing(normalized_csv, target_dir / "writing", title=target.output_title, allow_empty=False, include_markdown=True)
-        build_relations(
+        _build_relations_with_fallback(
             normalized_csv,
             target_dir / "relations",
             title=target.output_title,
-            synonym_count=relation_counts["synonym_count"],
-            antonym_count=relation_counts["antonym_count"],
-            mixed_count=relation_counts["mixed_count"],
-            include_markdown=True,
+            relation_counts=relation_counts,
         )
     return DeliveryResult(root_dir=delivery_root)
 ```
@@ -235,6 +257,7 @@ def build_midterm_passage_pack(manifest: MidtermManifest, output_root: Path) -> 
 Implementation notes:
 - Reuse `build_writing_set.run_with_paths` and `build_relations_exam.run_with_paths`; do not fork renderer logic.
 - Compute relation counts defensively with the same minimum-available logic already used in `auto_ingest`.
+- Reuse the same mixed-relations fallback behavior as `auto_ingest`: try the requested `mixed_count`, and on `ValueError` retry once with `mixed_count=0` when synonym/antonym outputs are still valid.
 - Do not generate `standard/` outputs for this feature.
 
 - [ ] **Step 4: Re-run generation tests to verify they pass**
