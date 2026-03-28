@@ -3,11 +3,11 @@ from __future__ import annotations
 from html import escape
 from typing import List
 
-from ...builders.exams import ExamPaper
+from ...domain.exam import ExamDocument
 from ...models import ExamQuestion
 
 
-def render_exam_paper_html(document: ExamPaper) -> str:
+def render_exam_paper_html(document: ExamDocument) -> str:
     ordered_types = _ordered_types(document.questions)
     section_blocks = "\n".join(
         _render_section(document.questions, question_type, index + 1)

@@ -1,17 +1,14 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-
-from ...domain.exam import ExamDocument
+from ...domain.exam import AnswerKey, ExamPaper
 
 
-@dataclass
-class ExamPaper(ExamDocument):
-    pass
+def build_answer_key(document: ExamPaper) -> AnswerKey:
+    return AnswerKey(
+        title=document.title,
+        questions=document.questions,
+        total_count=document.total_count,
+    )
 
 
-@dataclass
-class AnswerKey(ExamDocument):
-    pass
-
-__all__ = ["AnswerKey", "ExamPaper"]
+__all__ = ["AnswerKey", "ExamPaper", "build_answer_key"]

@@ -4,7 +4,7 @@ import random
 from typing import List
 
 from ...models import ExamQuestion, VocabEntry
-from . import AnswerKey, ExamPaper
+from . import AnswerKey, ExamPaper, build_answer_key
 
 
 def build_synonym_exam_paper(entries: List[VocabEntry], title: str, count: int = 30, seed: int = 11) -> ExamPaper:
@@ -23,8 +23,7 @@ def build_synonym_exam_paper(entries: List[VocabEntry], title: str, count: int =
 
 
 def build_synonym_answer_key(entries: List[VocabEntry], title: str, count: int = 30, seed: int = 11) -> AnswerKey:
-    document = build_synonym_exam_paper(entries, title=title, count=count, seed=seed)
-    return AnswerKey(title=document.title, questions=document.questions, total_count=document.total_count)
+    return build_answer_key(build_synonym_exam_paper(entries, title=title, count=count, seed=seed))
 
 
 def build_antonym_exam_paper(entries: List[VocabEntry], title: str, count: int = 30, seed: int = 13) -> ExamPaper:
@@ -43,8 +42,7 @@ def build_antonym_exam_paper(entries: List[VocabEntry], title: str, count: int =
 
 
 def build_antonym_answer_key(entries: List[VocabEntry], title: str, count: int = 30, seed: int = 13) -> AnswerKey:
-    document = build_antonym_exam_paper(entries, title=title, count=count, seed=seed)
-    return AnswerKey(title=document.title, questions=document.questions, total_count=document.total_count)
+    return build_answer_key(build_antonym_exam_paper(entries, title=title, count=count, seed=seed))
 
 
 def build_mixed_relations_exam_paper(
@@ -152,8 +150,7 @@ def build_mixed_relations_answer_key(
     count: int = 30,
     seed: int = 17,
 ) -> AnswerKey:
-    document = build_mixed_relations_exam_paper(entries, title=title, count=count, seed=seed)
-    return AnswerKey(title=document.title, questions=document.questions, total_count=document.total_count)
+    return build_answer_key(build_mixed_relations_exam_paper(entries, title=title, count=count, seed=seed))
 
 
 def _build_written_relation_questions(

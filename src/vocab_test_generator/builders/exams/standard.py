@@ -4,7 +4,7 @@ import random
 from typing import Dict, List, Optional
 
 from ...models import ExamQuestion, VocabEntry
-from . import AnswerKey, ExamPaper
+from . import AnswerKey, ExamPaper, build_answer_key
 
 
 QUESTION_TYPES = ("word_to_meaning", "meaning_to_word", "multiple_choice")
@@ -73,14 +73,15 @@ def build_standard_answer_key(
     seed: int = 7,
     question_type_counts: Optional[Dict[str, int]] = None,
 ) -> AnswerKey:
-    document = build_standard_exam_paper(
-        entries,
-        title=title,
-        count=count,
-        seed=seed,
-        question_type_counts=question_type_counts,
+    return build_answer_key(
+        build_standard_exam_paper(
+            entries,
+            title=title,
+            count=count,
+            seed=seed,
+            question_type_counts=question_type_counts,
+        )
     )
-    return AnswerKey(title=document.title, questions=document.questions, total_count=document.total_count)
 
 
 def summarize_answers(document: AnswerKey) -> Dict[int, str]:
@@ -173,6 +174,7 @@ __all__ = [
     "AnswerKey",
     "ExamPaper",
     "QUESTION_TYPES",
+    "build_answer_key",
     "build_standard_answer_key",
     "build_standard_exam_paper",
     "summarize_answers",

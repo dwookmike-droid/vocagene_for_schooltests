@@ -19,3 +19,13 @@ class ExamDocument:
     title: str
     questions: List[ExamQuestion]
     total_count: int
+
+
+@dataclass
+class ExamPaper(ExamDocument):
+    pass
+
+
+@dataclass
+class AnswerKey(ExamDocument):
+    pass

@@ -4,6 +4,7 @@ import re
 import unittest
 
 from vocab_test_generator.builders.exams.standard import build_standard_answer_key, build_standard_exam_paper
+from vocab_test_generator.domain.exam import AnswerKey, ExamPaper
 from vocab_test_generator.html_renderer import _render_exam_html
 from vocab_test_generator.models import ExamDocument, ExamQuestion, VocabEntry
 from vocab_test_generator.render.html.answer_key import render_answer_key_html
@@ -29,6 +30,24 @@ class HtmlRendererTestCase(unittest.TestCase):
 
         self.assertIn("Canonical 시험지", self.normalized_text(exam_html))
         self.assertIn("Canonical 정답지", self.normalized_text(answer_html))
+
+    def test_render_modules_accept_domain_exam_output_models(self) -> None:
+        exam_paper = ExamPaper(
+            title="Domain Canonical",
+            total_count=1,
+            questions=[ExamQuestion(1, "word_to_meaning", "word-1", "뜻-1", 1)],
+        )
+        answer_key = AnswerKey(
+            title="Domain Canonical",
+            total_count=1,
+            questions=[ExamQuestion(1, "word_to_meaning", "word-1", "뜻-1", 1)],
+        )
+
+        exam_html = render_exam_paper_html(exam_paper)
+        answer_html = render_answer_key_html(answer_key)
+
+        self.assertIn("Domain Canonical 시험지", self.normalized_text(exam_html))
+        self.assertIn("Domain Canonical 정답지", self.normalized_text(answer_html))
 
     def test_render_exam_html_freezes_title_counts_and_print_css(self) -> None:
         document = ExamDocument(

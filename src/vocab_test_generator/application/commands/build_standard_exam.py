@@ -4,7 +4,8 @@ from argparse import Namespace
 from pathlib import Path
 
 from ..options import DEFAULT_STANDARD_COUNT
-from ...builders.exams.standard import build_standard_answer_key, build_standard_exam_paper
+from ...builders.exams import build_answer_key
+from ...builders.exams.standard import build_standard_exam_paper
 from ...render.export import write_html_bundle
 from ...render.html.answer_key import render_answer_key_html
 from ...render.html.exam_paper import render_exam_paper_html
@@ -56,13 +57,7 @@ def run_with_paths(
         seed=seed,
         question_type_counts=question_type_counts,
     )
-    answer_key = build_standard_answer_key(
-        entries,
-        title=title,
-        count=resolved_count,
-        seed=seed,
-        question_type_counts=question_type_counts,
-    )
+    answer_key = build_answer_key(exam_paper)
     student_html = render_exam_paper_html(exam_paper)
     answer_html = render_answer_key_html(answer_key)
     write_html_bundle(

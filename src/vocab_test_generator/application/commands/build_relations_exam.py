@@ -3,12 +3,10 @@ from __future__ import annotations
 from argparse import Namespace
 from pathlib import Path
 
+from ...builders.exams import build_answer_key
 from ...builders.exams.relations import (
-    build_antonym_answer_key,
     build_antonym_exam_paper,
-    build_mixed_relations_answer_key,
     build_mixed_relations_exam_paper,
-    build_synonym_answer_key,
     build_synonym_exam_paper,
 )
 from ...render.export import write_html_bundle
@@ -41,9 +39,9 @@ def run_with_paths(
     synonym_exam = build_synonym_exam_paper(entries, title=f"{title} 동의어 시험", count=synonym_count)
     antonym_exam = build_antonym_exam_paper(entries, title=f"{title} 반의어 시험", count=antonym_count)
     mixed_exam = build_mixed_relations_exam_paper(entries, title=f"{title} 관계어 혼합 시험", count=mixed_count)
-    synonym_answers = build_synonym_answer_key(entries, title=f"{title} 동의어 시험", count=synonym_count)
-    antonym_answers = build_antonym_answer_key(entries, title=f"{title} 반의어 시험", count=antonym_count)
-    mixed_answers = build_mixed_relations_answer_key(entries, title=f"{title} 관계어 혼합 시험", count=mixed_count)
+    synonym_answers = build_answer_key(synonym_exam)
+    antonym_answers = build_answer_key(antonym_exam)
+    mixed_answers = build_answer_key(mixed_exam)
 
     rendered_outputs = [
         ("synonym_test.html", render_exam_paper_html(synonym_exam)),

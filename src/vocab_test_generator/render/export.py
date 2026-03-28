@@ -10,6 +10,10 @@ def write_html(html: str, output_path: Path) -> None:
     output_path.write_text(html, encoding="utf-8")
 
 
+def _replace_path(source: Path, target: Path) -> None:
+    source.replace(target)
+
+
 def write_html_bundle(output_dir: Path, files: list[tuple[str, str]]) -> None:
     output_dir = output_dir.resolve()
     output_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -33,13 +37,13 @@ def write_html_bundle(output_dir: Path, files: list[tuple[str, str]]) -> None:
             if target_path.exists():
                 backup_path = backup_dir / filename
                 backup_path.parent.mkdir(parents=True, exist_ok=True)
-                target_path.replace(backup_path)
+                _replace_path(target_path, backup_path)
                 rollback_pairs.append((backup_path, target_path))
 
         for filename, _ in files:
             staged_path = staging_root / filename
             target_path = output_dir / filename
-            staged_path.replace(target_path)
+            _replace_path(staged_path, target_path)
             moved_targets.append(target_path)
     except Exception:
         for moved_target in moved_targets:
@@ -47,10 +51,10 @@ def write_html_bundle(output_dir: Path, files: list[tuple[str, str]]) -> None:
                 moved_target.unlink()
         for backup_path, target_path in reversed(rollback_pairs):
             if backup_path.exists():
-                backup_path.replace(target_path)
+                _replace_path(backup_path, target_path)
         raise
     finally:
         shutil.rmtree(staging_root, ignore_errors=True)
 
 
-__all__ = ["write_html", "write_html_bundle"]
+__all__ = ["_replace_path", "write_html", "write_html_bundle"]

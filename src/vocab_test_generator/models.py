@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from .domain import (
+    AnswerKey,
     ExamDocument,
+    ExamPaper,
     ExamQuestion,
     ParsedItemLine,
     ReviewRow,
@@ -12,7 +14,9 @@ from .domain import (
 )
 
 __all__ = [
+    "AnswerKey",
     "ExamDocument",
+    "ExamPaper",
     "ExamQuestion",
     "ParsedItemLine",
     "ReviewRow",

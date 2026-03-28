@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from html import escape
 
-from ...builders.exams import AnswerKey
+from ...domain.exam import ExamDocument
 
 
-def render_answer_key_html(document: AnswerKey) -> str:
+def render_answer_key_html(document: ExamDocument) -> str:
     rows = "\n".join(
         _render_answer_row(question.question_no, question.question_type, question.answer)
         for question in document.questions

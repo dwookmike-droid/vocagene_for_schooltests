@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unittest
 
+from vocab_test_generator.builders.exams import build_answer_key
 from vocab_test_generator.builders.exams.standard import (
     AnswerKey,
     ExamPaper,
@@ -24,6 +25,17 @@ class ExamGeneratorTestCase(unittest.TestCase):
         self.assertIsNot(type(exam_paper), type(answer_key))
         self.assertEqual(exam_paper.total_count, 30)
         self.assertEqual(answer_key.total_count, 30)
+
+    def test_answer_key_can_be_derived_from_built_exam_paper(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        exam_paper = build_standard_exam_paper(entries, title="Canonical", seed=7)
+        answer_key = build_answer_key(exam_paper)
+
+        self.assertIsInstance(answer_key, AnswerKey)
+        self.assertEqual(answer_key.title, exam_paper.title)
+        self.assertEqual(answer_key.questions, exam_paper.questions)
+        self.assertEqual(answer_key.total_count, exam_paper.total_count)
 
     def test_build_exam_default_contract_uses_three_sections_of_ten(self) -> None:
         entries = [self._entry(index) for index in range(1, 31)]
@@ -64,6 +76,14 @@ class ExamGeneratorTestCase(unittest.TestCase):
         self.assertEqual(len(multiple_choice.choices or []), 4)
         self.assertEqual(len(set(multiple_choice.choices or [])), 4)
         self.assertIn(multiple_choice.answer.split(". ", 1)[1], multiple_choice.choices or [])
+
+    def test_build_exam_uses_unique_source_entries_across_sections(self) -> None:
+        entries = [self._entry(index) for index in range(1, 31)]
+
+        document = build_exam(entries, title="Contract", seed=7)
+
+        source_item_numbers = [question.source_item_no for question in document.questions]
+        self.assertEqual(len(source_item_numbers), len(set(source_item_numbers)))
 
     def test_multiple_choice_requires_four_unique_meanings(self) -> None:
         entries = [
