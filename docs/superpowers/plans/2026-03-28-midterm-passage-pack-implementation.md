@@ -1,0 +1,438 @@
+# Midterm Passage Pack Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Build a repo-local, repeatable delivery command that generates the approved `동대전고2-2026-1학기-중간고사-단어시험` passage-by-passage `writing`, `relations`, and `대표` outputs from external Lexie source files.
+
+**Architecture:** Store the approved range as a repo-local manifest under `data/delivery/`, including external Lexie absolute paths, selected YBM/OlympOS passages, and representative-file mappings. Add a new grouped CLI delivery command that loads the manifest, validates external sources, materializes per-passage `normalized_vocab.csv`, reuses existing `build_writing_set` and `build_relations_exam` commands, then writes delivery-root memo files and representative artifacts under `output/delivery/...`.
+
+**Tech Stack:** Python 3.9+, `argparse`, `unittest`, existing grouped build commands, filesystem-based HTML/Markdown artifact generation, repo-local JSON manifest data
+
+---
+
+## File Structure
+
+### New files
+
+- `data/delivery/dongdaejeon_g2_midterm_2026_1.json`
+  - Repo-local manifest for the approved YBM/OlympOS passage pack, external Lexie source paths, output root name, and representative mapping.
+- `src/vocab_test_generator/delivery/__init__.py`
+  - Delivery package exports.
+- `src/vocab_test_generator/delivery/midterm_manifest.py`
+  - Manifest dataclasses, JSON loader, and static validation.
+- `src/vocab_test_generator/delivery/midterm_pack.py`
+  - Delivery orchestration: external-source validation, per-passage normalized CSV generation, grouped output generation, representative artifact copy, root memo writing.
+- `tests/test_midterm_manifest.py`
+  - Unit tests for manifest parsing and validation.
+- `tests/test_midterm_pack.py`
+  - Unit tests for delivery builder behavior, fail-fast rules, and representative mapping.
+- `tests/integration/test_midterm_passage_pack_cli.py`
+  - CLI integration tests for the new delivery command using repo-local temp fixtures.
+
+### Modified files
+
+- `src/vocab_test_generator/cli/argparse_app.py`
+  - Add `build delivery midterm-passage-pack` parser and `--manifest` / `--output-root` options.
+- `src/vocab_test_generator/application/commands/__init__.py`
+  - Export the new delivery command module.
+- `README.md`
+  - Document the new delivery command and delivery-root output contract.
+- `docs/2026-03-28-lexie-batch-and-pdf-status.md`
+  - Add a note that the approved midterm delivery flow now has a dedicated command and output root.
+
+### Existing files reused as integration boundaries
+
+- `src/vocab_test_generator/application/commands/build_relations_exam.py`
+- `src/vocab_test_generator/application/commands/build_writing_set.py`
+- `src/vocab_test_generator/application/commands/csv_dir_to_vocab.py`
+- `src/vocab_test_generator/application/options.py`
+- `src/vocab_test_generator/domain/vocab.py`
+
+---
+
+### Task 1: Add The Delivery Manifest Contract
+
+**Files:**
+- Create: `data/delivery/dongdaejeon_g2_midterm_2026_1.json`
+- Create: `src/vocab_test_generator/delivery/__init__.py`
+- Create: `src/vocab_test_generator/delivery/midterm_manifest.py`
+- Test: `tests/test_midterm_manifest.py`
+
+- [ ] **Step 1: Write the failing manifest contract tests**
+
+```python
+def test_load_midterm_manifest_returns_ybm_and_olympos_targets() -> None:
+    manifest = load_midterm_manifest(Path("data/delivery/dongdaejeon_g2_midterm_2026_1.json"))
+    assert manifest.delivery_root_name == "동대전고2-2026-1학기-중간고사-단어시험"
+    assert [target.slug for target in manifest.targets[:3]] == [
+        "YBM-1과",
+        "YBM-3과",
+        "올림포스-unit01-03",
+    ]
+
+
+def test_load_midterm_manifest_rejects_missing_representative_mapping() -> None:
+    with self.assertRaisesRegex(ValueError, "representative"):
+        load_midterm_manifest(invalid_manifest_path)
+```
+
+- [ ] **Step 2: Run the manifest tests to verify they fail**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_manifest -v`
+
+Expected: `ImportError` or `AttributeError` because the delivery manifest module does not exist yet.
+
+- [ ] **Step 3: Implement the manifest loader and checked dataclasses**
+
+```python
+@dataclass(frozen=True)
+class PassageTarget:
+    slug: str
+    provider: str
+    vocab_csv: str
+    passage_ref: str
+    output_title: str
+
+
+def load_midterm_manifest(path: Path) -> MidtermManifest:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    _validate_manifest_payload(payload)
+    return MidtermManifest.from_dict(payload)
+```
+
+Implementation notes:
+- The manifest must keep full external Lexie absolute paths.
+- Include repo-local representative mapping so implementation does not invent it later.
+- Include YBM lesson 3 FR validation sentinel words directly in the manifest or manifest-backed constants, not magic strings inside orchestration code.
+
+- [ ] **Step 4: Re-run manifest tests to verify they pass**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_manifest -v`
+
+Expected: PASS for all new manifest loader tests.
+
+- [ ] **Step 5: Commit the manifest contract**
+
+```bash
+git add data/delivery/dongdaejeon_g2_midterm_2026_1.json src/vocab_test_generator/delivery/__init__.py src/vocab_test_generator/delivery/midterm_manifest.py tests/test_midterm_manifest.py
+git commit -m "feat: add midterm delivery manifest contract"
+```
+
+### Task 2: Build And Validate Passage Inputs
+
+**Files:**
+- Modify: `src/vocab_test_generator/delivery/midterm_manifest.py`
+- Create: `src/vocab_test_generator/delivery/midterm_pack.py`
+- Test: `tests/test_midterm_pack.py`
+
+- [ ] **Step 1: Write the failing validation tests**
+
+```python
+def test_validate_ybm_lesson3_sources_requires_item01_and_fr_rows() -> None:
+    with self.assertRaisesRegex(ValueError, "item_no=01.+item_no=FR"):
+        validate_ybm_lesson3_sources(bad_manifest_target)
+
+
+def test_validate_ybm_lesson3_sources_rejects_fr_sentinel_words_in_vocab_csv() -> None:
+    with self.assertRaisesRegex(ValueError, "sweet spot"):
+        validate_ybm_lesson3_sources(target_with_fr_vocab)
+
+
+def test_validate_olympos_target_requires_matching_unit_item_json() -> None:
+    with self.assertRaisesRegex(ValueError, "unit11_05"):
+        validate_olympos_target(missing_item_target)
+```
+
+- [ ] **Step 2: Run the new pack validation tests to verify they fail**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_pack.MidtermPackValidationTestCase -v`
+
+Expected: FAIL because validation helpers do not exist yet.
+
+- [ ] **Step 3: Implement external-source validation and per-passage vocab materialization**
+
+```python
+def validate_ybm_lesson3_sources(target: PassageTarget) -> None:
+    rows = _read_csv_rows(Path(target.passage_ref))
+    item_numbers = {row["item_no"] for row in rows}
+    if {"01", "FR"} - item_numbers:
+        raise ValueError("YBM lesson 3 validation requires item_no=01 and item_no=FR rows.")
+    _reject_fr_sentinel_words(Path(target.vocab_csv), ["seam", "seams", "Magnus", "sweet spot"])
+
+
+def build_passage_entries(target: PassageTarget) -> list[VocabEntry]:
+    if target.provider == "olympos":
+        return _entries_from_olympos_item_json(target)
+    return load_normalized_vocab_csv(Path(target.vocab_csv))
+```
+
+Implementation notes:
+- Keep fail-fast behavior. Missing external files or mismatched passage refs must raise `ValueError`.
+- OlympOS passage entries should come from the per-item JSON `words` list, mapped into `VocabEntry`.
+- YBM uses the approved normalized vocab CSV directly, but lesson 3 must pass explicit FR exclusion validation first.
+
+- [ ] **Step 4: Re-run validation tests to verify they pass**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_pack.MidtermPackValidationTestCase -v`
+
+Expected: PASS for all validation-only tests.
+
+- [ ] **Step 5: Commit the validation layer**
+
+```bash
+git add src/vocab_test_generator/delivery/midterm_manifest.py src/vocab_test_generator/delivery/midterm_pack.py tests/test_midterm_pack.py
+git commit -m "feat: validate midterm passage sources"
+```
+
+### Task 3: Generate Passage Output Folders
+
+**Files:**
+- Modify: `src/vocab_test_generator/delivery/midterm_pack.py`
+- Test: `tests/test_midterm_pack.py`
+
+- [ ] **Step 1: Write the failing generation tests**
+
+```python
+def test_build_midterm_passage_pack_writes_writing_and_relations_per_target() -> None:
+    result = build_midterm_passage_pack(manifest, output_root=temp_output_root)
+    assert (result.root_dir / "YBM-1과" / "writing" / "korean_writing_test.html").exists()
+    assert (result.root_dir / "YBM-1과" / "relations" / "synonym_test.md").exists()
+
+
+def test_build_midterm_passage_pack_materializes_normalized_vocab_csv_per_target() -> None:
+    assert (result.root_dir / "올림포스-unit11-05" / "normalized_vocab.csv").exists()
+```
+
+- [ ] **Step 2: Run generation tests to verify they fail**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_pack.MidtermPackBuildTestCase -v`
+
+Expected: FAIL because the delivery builder does not yet write target folders.
+
+- [ ] **Step 3: Implement minimal passage-pack generation using existing grouped builders**
+
+```python
+def build_midterm_passage_pack(manifest: MidtermManifest, output_root: Path) -> DeliveryResult:
+    delivery_root = output_root / manifest.delivery_root_name
+    for target in manifest.targets:
+        target_dir = delivery_root / target.slug
+        normalized_csv = target_dir / "normalized_vocab.csv"
+        _write_normalized_vocab_csv(normalized_csv, build_passage_entries(target))
+        build_writing(normalized_csv, target_dir / "writing", title=target.output_title, allow_empty=False)
+        build_relations(normalized_csv, target_dir / "relations", title=target.output_title, ...)
+    return DeliveryResult(root_dir=delivery_root)
+```
+
+Implementation notes:
+- Reuse `build_writing_set.run_with_paths` and `build_relations_exam.run_with_paths`; do not fork renderer logic.
+- Compute relation counts defensively with the same minimum-available logic already used in `auto_ingest`.
+- Do not generate `standard/` outputs for this feature.
+
+- [ ] **Step 4: Re-run generation tests to verify they pass**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_pack.MidtermPackBuildTestCase -v`
+
+Expected: PASS with per-target `writing/`, `relations/`, and `normalized_vocab.csv` outputs present.
+
+- [ ] **Step 5: Commit the passage output builder**
+
+```bash
+git add src/vocab_test_generator/delivery/midterm_pack.py tests/test_midterm_pack.py
+git commit -m "feat: build passage-scoped midterm delivery outputs"
+```
+
+### Task 4: Add Representative Artifacts And Root Memo Files
+
+**Files:**
+- Modify: `src/vocab_test_generator/delivery/midterm_pack.py`
+- Test: `tests/test_midterm_pack.py`
+
+- [ ] **Step 1: Write the failing representative/memo tests**
+
+```python
+def test_build_midterm_passage_pack_copies_representative_files() -> None:
+    assert (result.root_dir / "YBM-1과" / "대표" / "한글쓰기-실전.html").exists()
+    assert (result.root_dir / "YBM-1과" / "대표" / "동의어-시험.md").exists()
+
+
+def test_build_midterm_passage_pack_writes_root_readme_and_scope_memo() -> None:
+    readme = (result.root_dir / "README.md").read_text(encoding="utf-8")
+    scope = (result.root_dir / "시험범위.md").read_text(encoding="utf-8")
+    assert "Lexie" in readme
+    assert "YBM 3과는 FR 제외" in scope
+```
+
+- [ ] **Step 2: Run the representative/memo tests to verify they fail**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_pack.MidtermPackArtifactTestCase -v`
+
+Expected: FAIL because `대표/`, `README.md`, and `시험범위.md` are not yet written.
+
+- [ ] **Step 3: Implement representative copy logic and root memo writers**
+
+```python
+def _write_representatives(target_dir: Path, mapping: RepresentativeMapping) -> None:
+    rep_dir = target_dir / "대표"
+    shutil.copy2(target_dir / mapping.source_html, rep_dir / mapping.output_html)
+    shutil.copy2(target_dir / mapping.source_md, rep_dir / mapping.output_md)
+
+
+def _write_delivery_root_docs(manifest: MidtermManifest, root_dir: Path) -> None:
+    (root_dir / "README.md").write_text(render_delivery_readme(manifest), encoding="utf-8")
+    (root_dir / "시험범위.md").write_text(render_scope_memo(manifest), encoding="utf-8")
+```
+
+Implementation notes:
+- Choose `copy2`, not symlink, for deterministic portable outputs.
+- Root docs must list external Lexie absolute paths and the fail-fast rule.
+- Keep content deterministic so tests can assert on exact phrases.
+
+- [ ] **Step 4: Re-run the representative/memo tests to verify they pass**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_pack.MidtermPackArtifactTestCase -v`
+
+Expected: PASS with representative and root memo artifacts generated.
+
+- [ ] **Step 5: Commit representative artifacts and memo generation**
+
+```bash
+git add src/vocab_test_generator/delivery/midterm_pack.py tests/test_midterm_pack.py
+git commit -m "feat: add representative artifacts and delivery memos"
+```
+
+### Task 5: Expose The Delivery Command Through The CLI
+
+**Files:**
+- Create: `src/vocab_test_generator/application/commands/build_midterm_passage_pack.py`
+- Modify: `src/vocab_test_generator/application/commands/__init__.py`
+- Modify: `src/vocab_test_generator/cli/argparse_app.py`
+- Test: `tests/integration/test_midterm_passage_pack_cli.py`
+
+- [ ] **Step 1: Write the failing CLI integration tests**
+
+```python
+def test_build_delivery_midterm_passage_pack_creates_delivery_root() -> None:
+    exit_code = main([
+        "build",
+        "delivery",
+        "midterm-passage-pack",
+        "--manifest",
+        manifest_path.as_posix(),
+        "--output-root",
+        output_root.as_posix(),
+    ])
+    self.assertEqual(exit_code, 0)
+    self.assertTrue((output_root / "동대전고2-2026-1학기-중간고사-단어시험" / "YBM-1과").exists())
+```
+
+- [ ] **Step 2: Run the CLI integration tests to verify they fail**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.integration.test_midterm_passage_pack_cli -v`
+
+Expected: FAIL because the parser and command handler do not exist yet.
+
+- [ ] **Step 3: Add the delivery command and parser wiring**
+
+```python
+def _configure_midterm_delivery_parser(parser: argparse.ArgumentParser, handler) -> None:
+    parser.add_argument("--manifest", type=Path, default=DEFAULT_MIDTERM_MANIFEST_PATH)
+    parser.add_argument("--output-root", type=Path, default=Path("output/delivery"))
+    parser.set_defaults(handler=handler)
+```
+
+Implementation notes:
+- Add a new grouped subtree under `build delivery`.
+- Keep the default manifest path repo-local so the command works without extra flags in normal use.
+- Keep `--manifest` overridable for tests and future reuse.
+
+- [ ] **Step 4: Re-run CLI integration tests to verify they pass**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.integration.test_midterm_passage_pack_cli -v`
+
+Expected: PASS with the delivery command invoking the new orchestration layer successfully.
+
+- [ ] **Step 5: Commit the CLI command**
+
+```bash
+git add src/vocab_test_generator/application/commands/build_midterm_passage_pack.py src/vocab_test_generator/application/commands/__init__.py src/vocab_test_generator/cli/argparse_app.py tests/integration/test_midterm_passage_pack_cli.py
+git commit -m "feat: add midterm passage pack delivery command"
+```
+
+### Task 6: Update Documentation And Run Full Verification
+
+**Files:**
+- Modify: `README.md`
+- Modify: `docs/2026-03-28-lexie-batch-and-pdf-status.md`
+- Test: `tests/test_midterm_manifest.py`
+- Test: `tests/test_midterm_pack.py`
+- Test: `tests/integration/test_midterm_passage_pack_cli.py`
+
+- [ ] **Step 1: Write documentation contract assertions if needed**
+
+```python
+def test_readme_mentions_midterm_delivery_command(self) -> None:
+    readme = Path("README.md").read_text(encoding="utf-8")
+    self.assertIn("build delivery midterm-passage-pack", readme)
+```
+
+If an existing documentation contract test is a better fit, extend it instead of creating a redundant test file.
+
+- [ ] **Step 2: Run the focused verification suite before docs edits**
+
+Run: `PYTHONPATH=src python3 -m unittest tests.test_midterm_manifest tests.test_midterm_pack tests.integration.test_midterm_passage_pack_cli -v`
+
+Expected: PASS for the new feature tests before touching docs.
+
+- [ ] **Step 3: Update docs with the new delivery flow**
+
+```md
+PYTHONPATH=src python3 -m vocab_test_generator.cli build delivery midterm-passage-pack
+```
+
+Documentation notes:
+- Document the fixed delivery root: `output/delivery/동대전고2-2026-1학기-중간고사-단어시험`
+- State that `Lexie` remains an external read-only dependency
+- State that the flow generates `writing/`, `relations/`, `대표/`, `README.md`, and `시험범위.md`
+
+- [ ] **Step 4: Run the full regression suite**
+
+Run: `PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'`
+
+Expected: PASS for the entire repository test suite.
+
+- [ ] **Step 5: Run a smoke build of the delivery command**
+
+Run:
+
+```bash
+PYTHONPATH=src python3 -m vocab_test_generator.cli build delivery midterm-passage-pack
+```
+
+Expected:
+- `output/delivery/동대전고2-2026-1학기-중간고사-단어시험/README.md` exists
+- `output/delivery/동대전고2-2026-1학기-중간고사-단어시험/YBM-1과/writing/korean_writing_test.html` exists
+- `output/delivery/동대전고2-2026-1학기-중간고사-단어시험/올림포스-unit11-05/relations/synonym_test.md` exists
+
+- [ ] **Step 6: Commit the docs and final verified implementation**
+
+```bash
+git add README.md docs/2026-03-28-lexie-batch-and-pdf-status.md
+git commit -m "docs: add midterm passage pack delivery flow"
+```
+
+---
+
+## Verification Checklist
+
+- [ ] `PYTHONPATH=src python3 -m unittest tests.test_midterm_manifest -v`
+- [ ] `PYTHONPATH=src python3 -m unittest tests.test_midterm_pack -v`
+- [ ] `PYTHONPATH=src python3 -m unittest tests.integration.test_midterm_passage_pack_cli -v`
+- [ ] `PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'`
+- [ ] `PYTHONPATH=src python3 -m vocab_test_generator.cli build delivery midterm-passage-pack`
+
+## Notes For Implementers
+
+- Reuse existing grouped builders. Do not duplicate HTML/Markdown rendering logic.
+- Keep all external Lexie reads behind one delivery layer so future packs do not spread absolute-path logic across the codebase.
+- Use `copy2` for `대표/` artifacts to keep delivery outputs portable and deterministic.
+- Preserve fail-fast behavior. Any missing source, range mismatch, or YBM lesson 3 FR validation failure should abort the whole run.
