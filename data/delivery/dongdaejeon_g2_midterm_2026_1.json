@@ -13,25 +13,25 @@
     "sweet spot"
   ],
   "ybm_structure_csvs": {
-    "1과": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/본문연습데이터/교과서/YBM박 영어1(고2)/lesson01/MD 정제본/lesson1_main_text_passage_csv_final_v2.csv",
-    "3과": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/본문연습데이터/교과서/YBM박 영어1(고2)/lesson03/lesson3_passage_csv.csv"
+    "1과": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/passages_raw/교과서/YBM박 영어1(고2)/lesson01/MD 정제본/lesson1_main_text_passage_csv_final_v2.csv",
+    "3과": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/passages_raw/교과서/YBM박 영어1(고2)/lesson03/lesson3_passage_csv.csv"
   },
   "ybm_vocab_csvs": {
     "1과": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/csv/동대전고2_YBM박영어I_1과_기본어휘.csv",
     "3과": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/csv/동대전고2_YBM박영어I_3과_기본어휘.csv"
   },
   "olympos_range_bundles": [
-    "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_01_03.json",
-    "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-    "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json"
+    "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_01_03.json",
+    "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+    "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_09_11.json"
   ],
-  "olympos_item_json_root": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units",
+  "olympos_item_json_root": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units",
   "targets": [
     {
       "slug": "YBM-1과",
       "provider": "ybm",
       "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/csv/동대전고2_YBM박영어I_1과_기본어휘.csv",
-      "structure_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/본문연습데이터/교과서/YBM박 영어1(고2)/lesson01/MD 정제본/lesson1_main_text_passage_csv_final_v2.csv",
+      "structure_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/passages_raw/교과서/YBM박 영어1(고2)/lesson01/MD 정제본/lesson1_main_text_passage_csv_final_v2.csv",
       "range_bundle_json": null,
       "item_json": null,
       "source_unit": "lesson01",
@@ -42,7 +42,7 @@
       "slug": "YBM-3과",
       "provider": "ybm",
       "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/csv/동대전고2_YBM박영어I_3과_기본어휘.csv",
-      "structure_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/본문연습데이터/교과서/YBM박 영어1(고2)/lesson03/lesson3_passage_csv.csv",
+      "structure_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/passages_raw/교과서/YBM박 영어1(고2)/lesson03/lesson3_passage_csv.csv",
       "range_bundle_json": null,
       "item_json": null,
       "source_unit": "lesson03",
@@ -52,10 +52,10 @@
     {
       "slug": "올림포스-unit01-03",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_03.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_03.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_01_03.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_03.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_01_03.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_03.json",
       "source_unit": "unit01",
       "item_no": "03",
       "output_title": "올림포스-unit01-03"
@@ -63,10 +63,10 @@
     {
       "slug": "올림포스-unit01-04",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_04.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_04.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_01_03.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_04.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_01_03.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_04.json",
       "source_unit": "unit01",
       "item_no": "04",
       "output_title": "올림포스-unit01-04"
@@ -74,10 +74,10 @@
     {
       "slug": "올림포스-unit01-05",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_05.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_05.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_01_03.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_05.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_01_03.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit01/json/items/unit01_05.json",
       "source_unit": "unit01",
       "item_no": "05",
       "output_title": "올림포스-unit01-05"
@@ -85,10 +85,10 @@
     {
       "slug": "올림포스-unit03-02",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_02.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_02.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_01_03.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_02.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_01_03.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_02.json",
       "source_unit": "unit03",
       "item_no": "02",
       "output_title": "올림포스-unit03-02"
@@ -96,10 +96,10 @@
     {
       "slug": "올림포스-unit03-03",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_03.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_03.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_01_03.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_03.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_01_03.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_03.json",
       "source_unit": "unit03",
       "item_no": "03",
       "output_title": "올림포스-unit03-03"
@@ -107,10 +107,10 @@
     {
       "slug": "올림포스-unit03-04",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_04.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_04.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_01_03.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_04.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_01_03.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_04.json",
       "source_unit": "unit03",
       "item_no": "04",
       "output_title": "올림포스-unit03-04"
@@ -118,10 +118,10 @@
     {
       "slug": "올림포스-unit03-05",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_05.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_05.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_01_03.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_05.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_01_03.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit03/json/items/unit03_05.json",
       "source_unit": "unit03",
       "item_no": "05",
       "output_title": "올림포스-unit03-05"
@@ -129,10 +129,10 @@
     {
       "slug": "올림포스-unit05-02",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_02.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_02.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_02.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_02.json",
       "source_unit": "unit05",
       "item_no": "02",
       "output_title": "올림포스-unit05-02"
@@ -140,10 +140,10 @@
     {
       "slug": "올림포스-unit05-04",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_04.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_04.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_04.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_04.json",
       "source_unit": "unit05",
       "item_no": "04",
       "output_title": "올림포스-unit05-04"
@@ -151,10 +151,10 @@
     {
       "slug": "올림포스-unit05-05",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_05.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_05.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_05.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_05.json",
       "source_unit": "unit05",
       "item_no": "05",
       "output_title": "올림포스-unit05-05"
@@ -162,10 +162,10 @@
     {
       "slug": "올림포스-unit05-06",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_06.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_06.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_06.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_06.json",
       "source_unit": "unit05",
       "item_no": "06",
       "output_title": "올림포스-unit05-06"
@@ -173,10 +173,10 @@
     {
       "slug": "올림포스-unit07-01",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_01.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_01.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_01.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_01.json",
       "source_unit": "unit07",
       "item_no": "01",
       "output_title": "올림포스-unit07-01"
@@ -184,10 +184,10 @@
     {
       "slug": "올림포스-unit07-02",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_02.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_02.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_02.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_02.json",
       "source_unit": "unit07",
       "item_no": "02",
       "output_title": "올림포스-unit07-02"
@@ -195,10 +195,10 @@
     {
       "slug": "올림포스-unit07-04",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_04.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_04.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_04.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_04.json",
       "source_unit": "unit07",
       "item_no": "04",
       "output_title": "올림포스-unit07-04"
@@ -206,10 +206,10 @@
     {
       "slug": "올림포스-unit07-05",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_05.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_05.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_05.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_05.json",
       "source_unit": "unit07",
       "item_no": "05",
       "output_title": "올림포스-unit07-05"
@@ -217,10 +217,10 @@
     {
       "slug": "올림포스-unit07-06",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_06.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_06.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_06.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_05_07.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit07/json/items/unit07_06.json",
       "source_unit": "unit07",
       "item_no": "06",
       "output_title": "올림포스-unit07-06"
@@ -228,10 +228,10 @@
     {
       "slug": "올림포스-unit09-03",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_03.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_03.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_03.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_09_11.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_03.json",
       "source_unit": "unit09",
       "item_no": "03",
       "output_title": "올림포스-unit09-03"
@@ -239,10 +239,10 @@
     {
       "slug": "올림포스-unit09-04",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_04.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_04.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_04.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_09_11.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_04.json",
       "source_unit": "unit09",
       "item_no": "04",
       "output_title": "올림포스-unit09-04"
@@ -250,10 +250,10 @@
     {
       "slug": "올림포스-unit09-05",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_05.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_05.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_05.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_09_11.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit09/json/items/unit09_05.json",
       "source_unit": "unit09",
       "item_no": "05",
       "output_title": "올림포스-unit09-05"
@@ -261,10 +261,10 @@
     {
       "slug": "올림포스-unit11-01",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_01.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_01.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_01.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_09_11.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_01.json",
       "source_unit": "unit11",
       "item_no": "01",
       "output_title": "올림포스-unit11-01"
@@ -272,10 +272,10 @@
     {
       "slug": "올림포스-unit11-02",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_02.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_02.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_02.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_09_11.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_02.json",
       "source_unit": "unit11",
       "item_no": "02",
       "output_title": "올림포스-unit11-02"
@@ -283,10 +283,10 @@
     {
       "slug": "올림포스-unit11-03",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_03.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_03.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_03.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_09_11.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_03.json",
       "source_unit": "unit11",
       "item_no": "03",
       "output_title": "올림포스-unit11-03"
@@ -294,10 +294,10 @@
     {
       "slug": "올림포스-unit11-05",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_05.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_05.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_05.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_09_11.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_05.json",
       "source_unit": "unit11",
       "item_no": "05",
       "output_title": "올림포스-unit11-05"
@@ -305,10 +305,10 @@
     {
       "slug": "올림포스-unit11-06",
       "provider": "olympos",
-      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_06.json",
+      "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_06.json",
       "structure_csv": null,
-      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_09_11.json",
-      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_06.json",
+      "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/업무자동화/내신단어시험 자동생성기/data/delivery/olympos/extracted_09_11.json",
+      "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/data/raw/올림포스_원본/2026올림포스 전국연합학력평가 기출문제 고2/units/unit11/json/items/unit11_06.json",
       "source_unit": "unit11",
       "item_no": "06",
       "output_title": "올림포스-unit11-06"

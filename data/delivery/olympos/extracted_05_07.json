@@ -1,0 +1,578 @@
+[
+  {
+    "source_unit": "05강",
+    "item_no": "2",
+    "word": "commitment",
+    "definition_ko": "헌신/약속",
+    "synonyms": "pledge|obligation",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "2",
+    "word": "glue",
+    "definition_ko": "풀/접착제",
+    "synonyms": "binder|adhesive",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "2",
+    "word": "predictable",
+    "definition_ko": "예측 가능한",
+    "synonyms": "foreseeable|reliable",
+    "antonyms": "unpredictable"
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "2",
+    "word": "fluctuation",
+    "definition_ko": "변동",
+    "synonyms": "variation|shift",
+    "antonyms": "stability"
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "2",
+    "word": "coordination",
+    "definition_ko": "조율",
+    "synonyms": "organization|harmonization",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "2",
+    "word": "otherwise",
+    "definition_ko": "그렇지 않다면",
+    "synonyms": "else|if not",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "2",
+    "word": "credible",
+    "definition_ko": "믿을 만한",
+    "synonyms": "trustworthy|believable",
+    "antonyms": "unreliable"
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "2",
+    "word": "institution",
+    "definition_ko": "기관/제도",
+    "synonyms": "system|establishment",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "4",
+    "word": "lobby",
+    "definition_ko": "로비하다",
+    "synonyms": "pressure|petition",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "4",
+    "word": "restructure",
+    "definition_ko": "재편하다",
+    "synonyms": "reorganize|revamp",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "4",
+    "word": "viable",
+    "definition_ko": "실현 가능한",
+    "synonyms": "feasible|sustainable",
+    "antonyms": "unworkable"
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "4",
+    "word": "moral hazard",
+    "definition_ko": "도덕적 해이",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "4",
+    "word": "alter",
+    "definition_ko": "변경하다",
+    "synonyms": "change|modify",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "4",
+    "word": "rescue",
+    "definition_ko": "구하다",
+    "synonyms": "save|bail out",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "4",
+    "word": "intervene",
+    "definition_ko": "개입하다",
+    "synonyms": "step in|interfere",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "4",
+    "word": "well-intended",
+    "definition_ko": "좋은 의도의",
+    "synonyms": "well-meaning",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "5",
+    "word": "overrate",
+    "definition_ko": "과대평가하다",
+    "synonyms": "overestimate",
+    "antonyms": "underrate"
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "5",
+    "word": "absorb",
+    "definition_ko": "흡수하다/흡수되다",
+    "synonyms": "blend into|be incorporated",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "5",
+    "word": "implement",
+    "definition_ko": "구현하다/도구",
+    "synonyms": "tool|device",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "5",
+    "word": "time-shifting",
+    "definition_ko": "시간 조정형의",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "5",
+    "word": "feeding",
+    "definition_ko": "먹이 주기",
+    "synonyms": "nursing|feeding time",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "5",
+    "word": "substitute for",
+    "definition_ko": "대체하다",
+    "synonyms": "replace|stand in for",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "5",
+    "word": "implication",
+    "definition_ko": "영향",
+    "synonyms": "consequence|impact",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "5",
+    "word": "overlook",
+    "definition_ko": "내려다보다/간과하다",
+    "synonyms": "ignore|miss",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "6",
+    "word": "significance",
+    "definition_ko": "의의",
+    "synonyms": "importance|meaning",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "6",
+    "word": "turning point",
+    "definition_ko": "전환점",
+    "synonyms": "milestone|watershed",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "6",
+    "word": "meaningful",
+    "definition_ko": "의미 있는",
+    "synonyms": "significant|important",
+    "antonyms": "meaningless"
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "6",
+    "word": "stroke",
+    "definition_ko": "획/타격/종소리",
+    "synonyms": "sound|ring",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "6",
+    "word": "contribute",
+    "definition_ko": "기여하다",
+    "synonyms": "help|add to",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "6",
+    "word": "facilitate",
+    "definition_ko": "용이하게 하다",
+    "synonyms": "ease|promote|aid",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "6",
+    "word": "transaction",
+    "definition_ko": "거래",
+    "synonyms": "deal|exchange",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "05강",
+    "item_no": "6",
+    "word": "allocate",
+    "definition_ko": "할당하다",
+    "synonyms": "assign|distribute",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "1",
+    "word": "continuum",
+    "definition_ko": "연속체",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "1",
+    "word": "adopt",
+    "definition_ko": "채택하다",
+    "synonyms": "accept|take on",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "1",
+    "word": "distinction",
+    "definition_ko": "구분",
+    "synonyms": "difference|division",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "1",
+    "word": "dramatically",
+    "definition_ko": "극적으로",
+    "synonyms": "significantly|sharply",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "1",
+    "word": "arbitrary",
+    "definition_ko": "자의적인",
+    "synonyms": "random|capricious",
+    "antonyms": "fixed|principled"
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "1",
+    "word": "category",
+    "definition_ko": "범주",
+    "synonyms": "class|group",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "1",
+    "word": "deem",
+    "definition_ko": "간주하다",
+    "synonyms": "regard|consider",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "1",
+    "word": "cognitively impaired",
+    "definition_ko": "인지적으로 손상된",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "2",
+    "word": "handedness",
+    "definition_ko": "손잡이 성향",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "2",
+    "word": "determine",
+    "definition_ko": "결정되다",
+    "synonyms": "decide|settle",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "2",
+    "word": "reliably",
+    "definition_ko": "신뢰성 있게",
+    "synonyms": "dependably|consistently",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "2",
+    "word": "assumption",
+    "definition_ko": "가정",
+    "synonyms": "belief|supposition",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "2",
+    "word": "establish",
+    "definition_ko": "확립되다",
+    "synonyms": "set|be formed",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "2",
+    "word": "womb",
+    "definition_ko": "자궁",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "2",
+    "word": "fertilization",
+    "definition_ko": "수정",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "2",
+    "word": "approximately",
+    "definition_ko": "대략",
+    "synonyms": "about|roughly",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "4",
+    "word": "master",
+    "definition_ko": "숙달하다",
+    "synonyms": "learn|grasp",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "4",
+    "word": "competent",
+    "definition_ko": "유능한",
+    "synonyms": "capable|skilled",
+    "antonyms": "incompetent"
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "4",
+    "word": "internalize",
+    "definition_ko": "내면화하다",
+    "synonyms": "absorb|incorporate",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "4",
+    "word": "responsible actor",
+    "definition_ko": "책임 있는 행위자",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "4",
+    "word": "criminal responsibility",
+    "definition_ko": "형사 책임 연령",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "4",
+    "word": "thereby",
+    "definition_ko": "그리하여",
+    "synonyms": "thus|as a result",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "4",
+    "word": "optimal",
+    "definition_ko": "최적의",
+    "synonyms": "best|ideal",
+    "antonyms": "suboptimal"
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "4",
+    "word": "questionable",
+    "definition_ko": "의문스러운",
+    "synonyms": "dubious|debatable",
+    "antonyms": "sound|certain"
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "5",
+    "word": "deadline",
+    "definition_ko": "마감일",
+    "synonyms": "due date",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "5",
+    "word": "remote",
+    "definition_ko": "멀게 느껴지는",
+    "synonyms": "distant|far-off",
+    "antonyms": "imminent|near"
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "5",
+    "word": "jump into action",
+    "definition_ko": "행동에 뛰어들다",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "5",
+    "word": "timeframe",
+    "definition_ko": "시간 범위",
+    "synonyms": "schedule|period",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "5",
+    "word": "rather than",
+    "definition_ko": "~보다는",
+    "synonyms": "instead of",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "5",
+    "word": "challenge",
+    "definition_ko": "도전",
+    "synonyms": "test|task",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "5",
+    "word": "imminent",
+    "definition_ko": "임박한",
+    "synonyms": "approaching|near",
+    "antonyms": "remote|distant"
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "5",
+    "word": "manageable",
+    "definition_ko": "감당 가능한",
+    "synonyms": "controllable|handleable",
+    "antonyms": "overwhelming"
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "6",
+    "word": "prevalent",
+    "definition_ko": "가장 흔한",
+    "synonyms": "common|widespread",
+    "antonyms": "rare"
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "6",
+    "word": "accessible",
+    "definition_ko": "접근 가능한",
+    "synonyms": "available|reachable",
+    "antonyms": "unavailable"
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "6",
+    "word": "obligation",
+    "definition_ko": "의무감",
+    "synonyms": "duty|responsibility",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "6",
+    "word": "instantly",
+    "definition_ko": "즉시",
+    "synonyms": "immediately|at once",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "6",
+    "word": "ins and outs",
+    "definition_ko": "세세한 것",
+    "synonyms": "details|complexities",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "6",
+    "word": "blow up someone's phone",
+    "definition_ko": "계속 문자/전화하다",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "6",
+    "word": "stress-inducing",
+    "definition_ko": "스트레스를 유발하는",
+    "synonyms": "",
+    "antonyms": ""
+  },
+  {
+    "source_unit": "07강",
+    "item_no": "6",
+    "word": "aggressive",
+    "definition_ko": "공격적으로 보이는",
+    "synonyms": "hostile|pushy",
+    "antonyms": "gentle|calm"
+  }
+]

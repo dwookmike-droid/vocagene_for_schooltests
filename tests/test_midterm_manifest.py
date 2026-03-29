@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from tests.midterm_fixture import create_midterm_fixture
 from vocab_test_generator.delivery.midterm_manifest import (
     DELIVERY_ROOT_NAME,
     REPRESENTATIVE_TARGETS,
@@ -20,6 +21,15 @@ class MidtermManifestContractTests(unittest.TestCase):
     def test_loaded_manifest_has_approved_root_name(self) -> None:
         manifest = load_midterm_manifest(self.manifest_path)
         self.assertEqual(manifest.delivery_root_name, DELIVERY_ROOT_NAME)
+
+    def test_custom_manifest_path_loads_without_approved_contract_enforcement(self) -> None:
+        with TemporaryDirectory() as temp_dir:
+            fixture = create_midterm_fixture(Path(temp_dir))
+
+            manifest = load_midterm_manifest(fixture.manifest_path)
+
+        self.assertEqual(manifest.delivery_root_name, DELIVERY_ROOT_NAME)
+        self.assertEqual({target.slug for target in manifest.targets}, {"YBM-1과", "YBM-3과", "올림포스-unit01-03", "올림포스-unit11-05"})
 
     def test_manifest_contract_targets_and_representatives(self) -> None:
         manifest = load_midterm_manifest(self.manifest_path)
@@ -61,12 +71,12 @@ class MidtermManifestContractTests(unittest.TestCase):
     def test_missing_representative_mapping_raises_value_error(self) -> None:
         with self._manifest_copy(lambda payload: payload["representative_targets"].pop("반의어-시험")) as path:
             with self.assertRaises(ValueError):
-                load_midterm_manifest(path)
+                load_midterm_manifest(path, enforce_contract=True)
 
     def test_invalid_provider_value_raises_value_error(self) -> None:
         with self._manifest_copy(lambda payload: payload["targets"][0].__setitem__("provider", "invalid")) as path:
             with self.assertRaises(ValueError):
-                load_midterm_manifest(path)
+                load_midterm_manifest(path, enforce_contract=True)
 
     def test_missing_provider_required_fields_raise_value_error(self) -> None:
         cases = [
@@ -77,7 +87,7 @@ class MidtermManifestContractTests(unittest.TestCase):
         for mutate in cases:
             with self._manifest_copy(mutate) as path:
                 with self.assertRaises(ValueError):
-                    load_midterm_manifest(path)
+                    load_midterm_manifest(path, enforce_contract=True)
 
     def test_path_mismatch_against_top_level_mappings_raises_value_error(self) -> None:
         cases = [
@@ -97,12 +107,12 @@ class MidtermManifestContractTests(unittest.TestCase):
         for mutate in cases:
             with self._manifest_copy(mutate) as path:
                 with self.assertRaises(ValueError):
-                    load_midterm_manifest(path)
+                    load_midterm_manifest(path, enforce_contract=True)
 
     def test_slug_remap_to_other_valid_tuple_raises_value_error(self) -> None:
         with self._manifest_copy(self._remap_olympos_slug_to_other_valid_tuple) as path:
             with self.assertRaises(ValueError):
-                load_midterm_manifest(path)
+                load_midterm_manifest(path, enforce_contract=True)
 
     def test_ybm_lesson3_fr_sentinels_are_baked_in(self) -> None:
         manifest = load_midterm_manifest(self.manifest_path)
@@ -126,13 +136,17 @@ class MidtermManifestContractTests(unittest.TestCase):
         assert isinstance(targets, list)
         target = targets[2]
         assert isinstance(target, dict)
+        olympos_item_json_root = payload["olympos_item_json_root"]
+        olympos_range_bundles = payload["olympos_range_bundles"]
+        assert isinstance(olympos_item_json_root, str)
+        assert isinstance(olympos_range_bundles, list)
         target.update(
             {
                 "source_unit": "unit05",
                 "item_no": "02",
-                "vocab_csv": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_02.json",
-                "range_bundle_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/동대전고2-시험범위/올림포스/extracted_05_07.json",
-                "item_json": "/Volumes/Developer/mikekangmoltbot-work/Desktop/앱개발/Lexie/데이터/올림포스/2026올림포스 전국연합학력평가 기출문제 고2/units/unit05/json/items/unit05_02.json",
+                "vocab_csv": f"{olympos_item_json_root}/unit05/json/items/unit05_02.json",
+                "range_bundle_json": olympos_range_bundles[1],
+                "item_json": f"{olympos_item_json_root}/unit05/json/items/unit05_02.json",
             }
         )
 
