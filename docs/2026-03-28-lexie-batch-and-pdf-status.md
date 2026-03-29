@@ -44,9 +44,15 @@ Skipped relation case:
   - result: `output/2026-03-28-lexie-ybm3/standard/student_test.pdf`
   - verification: PDF file created successfully
 
-## Next Step
+## Current Output Contract
 
-- After restart, wire CLI outputs so each generated artifact is saved as:
+- CLI build outputs now target paired artifacts per basename:
   - `html`
-  - `pdf`
   - `md`
+- PDF-enabled auto workflows keep generating matching `pdf` files under `output/PDFs/...`
+
+Example:
+
+- `student_test.html`
+- `student_test.md`
+- `student_test.pdf`

@@ -156,9 +156,15 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
                 sorted(path.name for path in output_dir.glob("*.html")),
                 ["answer_sheet.html", "student_test.html"],
             )
+            self.assertEqual(
+                sorted(path.name for path in output_dir.glob("*.md")),
+                ["answer_sheet.md", "student_test.md"],
+            )
 
             student_html = (output_dir / "student_test.html").read_text(encoding="utf-8")
             answer_html = (output_dir / "answer_sheet.html").read_text(encoding="utf-8")
+            student_markdown = (output_dir / "student_test.md").read_text(encoding="utf-8")
+            answer_markdown = (output_dir / "answer_sheet.md").read_text(encoding="utf-8")
             student_text = self.normalized_text(student_html)
 
             self.assertIn("Grouped Standard 시험지", student_text)
@@ -174,6 +180,14 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertIn("@media print", student_html)
             self.assertIn("Grouped Standard 정답지", answer_html)
             self.assertIn("@media print", answer_html)
+            self.assertIn("- document_kind: exam_paper", student_markdown)
+            self.assertIn("- variant: student_test", student_markdown)
+            self.assertIn("## Section 1 | 영어를 보고 뜻 쓰기", student_markdown)
+            self.assertIn("### Question 1", student_markdown)
+            self.assertIn("- document_kind: answer_key", answer_markdown)
+            self.assertIn("- variant: answer_sheet", answer_markdown)
+            self.assertIn("## Answers", answer_markdown)
+            self.assertIn("### 1", answer_markdown)
 
     def test_grouped_build_exam_standard_insufficient_input_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -188,6 +202,8 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertRegex(result.stderr, re.compile(r"Not enough .*entries", re.IGNORECASE))
             self.assertFalse((output_dir / "student_test.html").exists())
             self.assertFalse((output_dir / "answer_sheet.html").exists())
+            self.assertFalse((output_dir / "student_test.md").exists())
+            self.assertFalse((output_dir / "answer_sheet.md").exists())
 
     def test_grouped_build_exam_standard_missing_required_columns_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -202,6 +218,8 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertIn("Missing required columns", result.stderr)
             self.assertFalse((output_dir / "student_test.html").exists())
             self.assertFalse((output_dir / "answer_sheet.html").exists())
+            self.assertFalse((output_dir / "student_test.md").exists())
+            self.assertFalse((output_dir / "answer_sheet.md").exists())
 
     def test_grouped_build_exam_standard_blank_source_file_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -219,6 +237,8 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertIn("source_file", result.stderr)
             self.assertFalse((output_dir / "student_test.html").exists())
             self.assertFalse((output_dir / "answer_sheet.html").exists())
+            self.assertFalse((output_dir / "student_test.md").exists())
+            self.assertFalse((output_dir / "answer_sheet.md").exists())
 
     def test_grouped_build_exam_relations_matches_current_output_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -241,6 +261,17 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
                     "synonym_test.html",
                 ],
             )
+            self.assertEqual(
+                sorted(path.name for path in output_dir.glob("*.md")),
+                [
+                    "antonym_answers.md",
+                    "antonym_test.md",
+                    "mixed_relations_answers.md",
+                    "mixed_relations_test.md",
+                    "synonym_answers.md",
+                    "synonym_test.md",
+                ],
+            )
 
             synonym_html = (output_dir / "synonym_test.html").read_text(encoding="utf-8")
             antonym_html = (output_dir / "antonym_test.html").read_text(encoding="utf-8")
@@ -248,6 +279,9 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             synonym_answer_html = (output_dir / "synonym_answers.html").read_text(encoding="utf-8")
             antonym_answer_html = (output_dir / "antonym_answers.html").read_text(encoding="utf-8")
             mixed_answer_html = (output_dir / "mixed_relations_answers.html").read_text(encoding="utf-8")
+            synonym_markdown = (output_dir / "synonym_test.md").read_text(encoding="utf-8")
+            mixed_markdown = (output_dir / "mixed_relations_test.md").read_text(encoding="utf-8")
+            synonym_answer_markdown = (output_dir / "synonym_answers.md").read_text(encoding="utf-8")
             synonym_text = self.normalized_text(synonym_html)
             antonym_text = self.normalized_text(antonym_html)
             mixed_text = self.normalized_text(mixed_html)
@@ -298,6 +332,12 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
                 30,
             )
             self.assertIn("@media print", mixed_answer_html)
+            self.assertIn("- type: word_to_synonym", synonym_markdown)
+            self.assertIn("- variant: synonym_test", synonym_markdown)
+            self.assertIn("- type: synonym_choice", mixed_markdown)
+            self.assertIn("- variant: mixed_relations_test", mixed_markdown)
+            self.assertIn("- choices:", mixed_markdown)
+            self.assertIn("- document_kind: answer_key", synonym_answer_markdown)
 
     def test_grouped_build_exam_relations_insufficient_input_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -325,6 +365,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertRegex(result.stderr, re.compile(r"Not enough .*entries", re.IGNORECASE))
             self.assertEqual(list(output_dir.glob("*.html")), [])
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
     def test_grouped_build_exam_relations_missing_required_columns_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -338,6 +379,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Missing required columns", result.stderr)
             self.assertEqual(list(output_dir.glob("*.html")), [])
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
     def test_grouped_build_exam_relations_blank_source_file_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -354,6 +396,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("source_file", result.stderr)
             self.assertEqual(list(output_dir.glob("*.html")), [])
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
     def test_grouped_build_exam_relations_rerun_overwrites_same_filenames(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -423,9 +466,20 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
                     "korean_writing_test.html",
                 ],
             )
+            self.assertEqual(
+                sorted(path.name for path in output_dir.glob("*.md")),
+                [
+                    "english_writing_practice.md",
+                    "english_writing_test.md",
+                    "korean_writing_practice.md",
+                    "korean_writing_test.md",
+                ],
+            )
 
             practice_html = (output_dir / "korean_writing_practice.html").read_text(encoding="utf-8")
             test_html = (output_dir / "korean_writing_test.html").read_text(encoding="utf-8")
+            practice_markdown = (output_dir / "korean_writing_practice.md").read_text(encoding="utf-8")
+            test_markdown = (output_dir / "korean_writing_test.md").read_text(encoding="utf-8")
             practice_text = self.normalized_text(practice_html)
             test_text = self.normalized_text(test_html)
             practice_numbers = re.findall(r"<div class=\"no\">(\d{3})</div>", practice_html)
@@ -444,6 +498,13 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertEqual(len(re.findall(r"<div[^>]*>\s*&nbsp;\s*</div>", test_html)), 3)
             self.assertIn("@media print", test_html)
             self.assertIn("word-1", test_text)
+            self.assertIn("- document_kind: writing_sheet", practice_markdown)
+            self.assertIn("- variant: korean_writing_practice", practice_markdown)
+            self.assertIn("- mode: practice", practice_markdown)
+            self.assertIn("- hint:", practice_markdown)
+            self.assertIn("- variant: korean_writing_test", test_markdown)
+            self.assertIn("- mode: test", test_markdown)
+            self.assertIn("- answer_line: true", test_markdown)
 
     def test_grouped_build_worksheet_writing_zero_valid_entry_failure(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -457,6 +518,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertRegex(result.stderr, re.compile(r"(valid entry|at least one)", re.IGNORECASE))
             self.assertEqual(list(output_dir.glob("*.html")), [])
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
     def test_grouped_build_worksheet_writing_missing_required_columns_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -470,6 +532,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Missing required columns", result.stderr)
             self.assertEqual(list(output_dir.glob("*.html")), [])
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
     def test_grouped_build_worksheet_writing_blank_source_file_fails_without_partial_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -486,6 +549,7 @@ class CanonicalGroupedCliOutputContractsTestCase(CliIntegrationTestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("source_file", result.stderr)
             self.assertEqual(list(output_dir.glob("*.html")), [])
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
 
 if __name__ == "__main__":

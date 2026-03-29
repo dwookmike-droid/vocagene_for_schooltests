@@ -3,7 +3,15 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from ..application.commands import build_relations_exam, build_standard_exam, build_writing_set, csv_dir_to_vocab, raw_to_review, watch_input
+from ..application.commands import (
+    build_midterm_passage_pack,
+    build_relations_exam,
+    build_standard_exam,
+    build_writing_set,
+    csv_dir_to_vocab,
+    raw_to_review,
+    watch_input,
+)
 from ..application.options import DEFAULT_RELATIONS_COUNT, DEFAULT_STANDARD_SEED, DEFAULT_TITLE
 
 
@@ -57,6 +65,13 @@ def _build_grouped_parsers(subparsers: argparse._SubParsersAction[argparse.Argum
         build_writing_set.run,
     )
 
+    delivery = build_subparsers.add_parser("delivery", help="Generate delivery-ready grouped outputs.")
+    delivery_subparsers = delivery.add_subparsers(dest="delivery_command", required=True)
+    _configure_midterm_delivery_parser(
+        delivery_subparsers.add_parser("midterm-passage-pack", help="Generate the approved midterm passage delivery pack."),
+        build_midterm_passage_pack.run,
+    )
+
 
 def _build_legacy_shim_parsers(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     _configure_raw_to_review_parser(
@@ -69,11 +84,11 @@ def _build_legacy_shim_parsers(subparsers: argparse._SubParsersAction[argparse.A
     )
     _configure_standard_exam_parser(
         subparsers.add_parser("vocab-to-html", help="Generate printable exam HTML from normalized vocab CSV."),
-        build_standard_exam.run,
+        build_standard_exam.run_legacy,
     )
     _configure_relations_exam_parser(
         subparsers.add_parser("vocab-to-relations-html", help="Generate synonym, antonym, and mixed relation exam HTML files."),
-        build_relations_exam.run,
+        build_relations_exam.run_legacy,
     )
     _configure_writing_parser(
         subparsers.add_parser("vocab-to-writing-html", help="Generate writing worksheet HTML files from normalized vocab CSV."),
@@ -132,4 +147,10 @@ def _configure_watch_parser(parser: argparse.ArgumentParser, handler) -> None:
     parser.add_argument("--once", action="store_true", help="Process the current inbox once and exit.")
     parser.add_argument("--pdf", dest="enable_pdf", action="store_true", default=True, help="Generate PDFs after HTML output.")
     parser.add_argument("--no-pdf", dest="enable_pdf", action="store_false", help="Skip PDF generation.")
+    parser.set_defaults(handler=handler)
+
+
+def _configure_midterm_delivery_parser(parser: argparse.ArgumentParser, handler) -> None:
+    parser.add_argument("--manifest", type=Path, default=build_midterm_passage_pack.DEFAULT_MANIFEST_PATH, help="Path to the approved midterm delivery manifest JSON.")
+    parser.add_argument("--output-root", type=Path, default=build_midterm_passage_pack.DEFAULT_DELIVERY_OUTPUT_ROOT, help="Directory that will receive the fixed delivery root.")
     parser.set_defaults(handler=handler)

@@ -7,6 +7,7 @@ import unittest
 
 from vocab_test_generator.builders.worksheets import build_writing_sheet_set
 from vocab_test_generator.models import VocabEntry
+from vocab_test_generator.render.markdown.writing_sheet import render_writing_sheet_markdown
 from vocab_test_generator.render.html.writing_sheet import render_writing_sheet_html
 from vocab_test_generator.writing_renderer import write_writing_sheet_set
 
@@ -100,7 +101,81 @@ class WritingRendererTestCase(unittest.TestCase):
         self.assertNotIn("linear-gradient", html)
         self.assertNotIn("box-shadow", html)
 
-    def test_write_writing_sheet_set_creates_four_files(self) -> None:
+    def test_render_writing_sheet_markdown_preserves_structure_and_mode_contract(self) -> None:
+        entries = [
+            VocabEntry(
+                item_no=1,
+                word="win",
+                meaning_ko="이기다",
+                synonym="defeat, beat",
+                antonym="lose",
+                example_en="",
+                example_ko="",
+                source_file="sample.csv",
+            )
+        ]
+
+        worksheet_set = build_writing_sheet_set(entries, "Markdown Contract")
+
+        practice_md = render_writing_sheet_markdown(worksheet_set.documents[0], variant="korean_writing_practice")
+        english_md = render_writing_sheet_markdown(worksheet_set.documents[1], variant="english_writing_practice")
+        test_md = render_writing_sheet_markdown(worksheet_set.documents[2], variant="korean_writing_test")
+
+        self.assertIn("# Markdown Contract 한글쓰기 연습버전", practice_md)
+        self.assertIn("- document_kind: writing_sheet", practice_md)
+        self.assertIn("- variant: korean_writing_practice", practice_md)
+        self.assertIn("- mode: practice", practice_md)
+        self.assertIn("- direction: english_to_korean", practice_md)
+        self.assertIn("### Item 1", practice_md)
+        self.assertIn("- prompt: win", practice_md)
+        self.assertIn("- hint: synonym: defeat", practice_md)
+        self.assertIn("- hint: antonym: lose", practice_md)
+        self.assertIn("- answer: 이기다", practice_md)
+
+        self.assertIn("# Markdown Contract 영어쓰기 연습버전", english_md)
+        self.assertIn("- variant: english_writing_practice", english_md)
+        self.assertIn("- direction: korean_to_english", english_md)
+        self.assertIn("- prompt: 이기다", english_md)
+        self.assertIn("- answer: win", english_md)
+
+        self.assertIn("# Markdown Contract 한글쓰기 실전버전", test_md)
+        self.assertIn("- variant: korean_writing_test", test_md)
+        self.assertIn("- mode: test", test_md)
+        self.assertIn("- direction: english_to_korean", test_md)
+        self.assertIn("### Item 1", test_md)
+        self.assertIn("- prompt: win", test_md)
+        self.assertIn("- answer_line: true", test_md)
+        self.assertNotIn("- hint:", test_md)
+        self.assertNotIn("- answer: 이기다", test_md)
+
+    def test_render_writing_sheet_markdown_escapes_multiline_values(self) -> None:
+        entries = [
+            VocabEntry(
+                item_no=1,
+                word="win\nagain",
+                meaning_ko="이기다\n반복",
+                synonym="defeat\nbeat",
+                antonym="lose\nfall",
+                example_en="",
+                example_ko="",
+                source_file="sample.csv",
+            )
+        ]
+
+        worksheet_set = build_writing_sheet_set(entries, "Markdown\nContract")
+        practice_md = render_writing_sheet_markdown(worksheet_set.documents[0], variant="korean_writing_practice")
+        test_md = render_writing_sheet_markdown(worksheet_set.documents[2], variant="korean_writing_test")
+
+        self.assertIn("# Markdown\\nContract 한글쓰기 연습버전", practice_md)
+        self.assertIn("- prompt: win\\nagain", practice_md)
+        self.assertIn("- hint: synonym: defeat\\nbeat", practice_md)
+        self.assertIn("- hint: antonym: lose\\nfall", practice_md)
+        self.assertIn("- answer: 이기다\\n반복", practice_md)
+        self.assertIn("# Markdown\\nContract 한글쓰기 실전버전", test_md)
+        self.assertIn("- prompt: win\\nagain", test_md)
+        self.assertIn("- answer_line: true", test_md)
+
+    def test_write_writing_sheet_set_creates_four_html_and_four_markdown_files(self) -> None:
         entries = [
             VocabEntry(
                 item_no=1,
@@ -121,9 +196,15 @@ class WritingRendererTestCase(unittest.TestCase):
             self.assertTrue((output_dir / "english_writing_practice.html").exists())
             self.assertTrue((output_dir / "korean_writing_test.html").exists())
             self.assertTrue((output_dir / "english_writing_test.html").exists())
+            self.assertTrue((output_dir / "korean_writing_practice.md").exists())
+            self.assertTrue((output_dir / "english_writing_practice.md").exists())
+            self.assertTrue((output_dir / "korean_writing_test.md").exists())
+            self.assertTrue((output_dir / "english_writing_test.md").exists())
 
             practice_html = (output_dir / "korean_writing_practice.html").read_text(encoding="utf-8")
             test_html = (output_dir / "korean_writing_test.html").read_text(encoding="utf-8")
+            practice_md = (output_dir / "korean_writing_practice.md").read_text(encoding="utf-8")
+            test_md = (output_dir / "korean_writing_test.md").read_text(encoding="utf-8")
 
             self.assertIn("한글쓰기 연습버전", practice_html)
             self.assertIn("이기다", practice_html)
@@ -131,6 +212,14 @@ class WritingRendererTestCase(unittest.TestCase):
             self.assertIn("lose", practice_html)
             self.assertIn("page--practice", practice_html)
             self.assertIn("sheet--practice", practice_html)
+            self.assertIn("# Test 한글쓰기 연습버전", practice_md)
+            self.assertIn("- document_kind: writing_sheet", practice_md)
+            self.assertIn("- variant: korean_writing_practice", practice_md)
+            self.assertIn("- mode: practice", practice_md)
+            self.assertIn("- direction: english_to_korean", practice_md)
+            self.assertIn("- answer: 이기다", practice_md)
+            self.assertIn("- hint: synonym: defeat", practice_md)
+            self.assertIn("- hint: antonym: lose", practice_md)
             self.assertIn("한글쓰기 실전버전", test_html)
             self.assertIn("page--test", test_html)
             self.assertIn("sheet--test", test_html)
@@ -141,6 +230,13 @@ class WritingRendererTestCase(unittest.TestCase):
             self.assertNotIn("Antonym", test_html)
             self.assertNotIn("defeat", test_html)
             self.assertNotIn("lose", test_html)
+            self.assertIn("# Test 한글쓰기 실전버전", test_md)
+            self.assertIn("- variant: korean_writing_test", test_md)
+            self.assertIn("- mode: test", test_md)
+            self.assertIn("- direction: english_to_korean", test_md)
+            self.assertIn("- answer_line: true", test_md)
+            self.assertNotIn("- hint:", test_md)
+            self.assertNotIn("- answer: 이기다", test_md)
 
     def test_write_writing_sheet_set_freezes_titles_numbering_and_print_css(self) -> None:
         entries = [

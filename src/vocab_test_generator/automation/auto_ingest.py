@@ -95,6 +95,7 @@ def _process_one(
     *,
     enable_pdf: bool,
 ) -> AutoProcessResult:
+    generated_output_dir: Path | None = None
     try:
         classification = _classify_input(source_path)
         if classification in {"txt", "md", "pdf"}:
@@ -117,6 +118,7 @@ def _process_one(
             entries = _entries_from_review_rows(review_rows, source_path.name)
             title = _title_from_review_rows(review_rows, source_path)
             output_dir, output_group = _prepare_output_dir(output_root, source_path.stem)
+            generated_output_dir = output_dir
             _write_review_csv(output_dir / "review.csv", review_rows)
             _write_normalized_vocab_csv(output_dir / "normalized_vocab.csv", entries)
             _build_output_bundle(entries, title, output_dir, output_root, enable_pdf=enable_pdf)
@@ -134,6 +136,7 @@ def _process_one(
             entries = load_normalized_vocab_csv(source_path)
             title = _title_from_path(source_path)
             output_dir, output_group = _prepare_output_dir(output_root, source_path.stem)
+            generated_output_dir = output_dir
             shutil.copy2(source_path, output_dir / "normalized_vocab.csv")
             _build_output_bundle(entries, title, output_dir, output_root, enable_pdf=enable_pdf)
             archived_path = _move_to_bucket(source_path, paths["archive"])
@@ -150,6 +153,7 @@ def _process_one(
             entries = load_vocab_entries_from_csv_file(source_path)
             title = _title_from_path(source_path)
             output_dir, output_group = _prepare_output_dir(output_root, source_path.stem)
+            generated_output_dir = output_dir
             _write_normalized_vocab_csv(output_dir / "normalized_vocab.csv", entries)
             _build_output_bundle(entries, title, output_dir, output_root, enable_pdf=enable_pdf)
             archived_path = _move_to_bucket(source_path, paths["archive"])
@@ -174,6 +178,8 @@ def _process_one(
             message=f"Moved to review queue: {queue_dir}",
         )
     except Exception as error:
+        if generated_output_dir is not None:
+            _cleanup_generated_output(generated_output_dir, output_root)
         failed_dir = _move_to_bucket(source_path, paths["failed"], as_directory=True)
         (failed_dir / "reason.txt").write_text(str(error), encoding="utf-8")
         return AutoProcessResult(
@@ -392,6 +398,17 @@ def _render_output_pdfs(output_dir: Path, output_root: Path) -> None:
         pdf_path = pdf_root / relative
         pdf_path.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["node", str(PDF_RENDERER), str(html_path), str(pdf_path)], check=True)
+
+
+def _cleanup_generated_output(output_dir: Path, output_root: Path) -> None:
+    shutil.rmtree(output_dir, ignore_errors=True)
+    current = output_dir.parent
+    while current != output_root and current.exists():
+        try:
+            current.rmdir()
+        except OSError:
+            break
+        current = current.parent
 
 
 def _write_review_csv(path: Path, rows: list[ReviewRow]) -> None:

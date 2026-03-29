@@ -21,6 +21,9 @@ class DocumentationContractTestCase(unittest.TestCase):
         self.assertIn("vocab-review build worksheet writing", readme)
         self.assertIn("PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py'", readme)
         self.assertIn("data/samples/source_csv", readme)
+        self.assertIn("student_test.md", readme)
+        self.assertIn("synonym_test.md", readme)
+        self.assertIn("english_writing_test.md", readme)
         self.assertNotIn("data/samples/review", readme)
         self.assertIn("data/samples/source_csv", plan)
         self.assertNotIn("data/samples/review", plan)
@@ -213,6 +216,9 @@ class LegacyCliCompatibilitySmokeTestCase(CliIntegrationTestCase):
             auto_dirs = list(output_root.glob("*-auto"))
             self.assertEqual(len(auto_dirs), 1)
             self.assertTrue((auto_dirs[0] / "lesson" / "standard" / "student_test.html").exists())
+            self.assertTrue((auto_dirs[0] / "lesson" / "standard" / "student_test.md").exists())
+            self.assertTrue((auto_dirs[0] / "lesson" / "standard" / "answer_sheet.md").exists())
+            self.assertTrue((auto_dirs[0] / "lesson" / "writing" / "english_writing_test.md").exists())
 
     def test_legacy_vocab_to_html_smoke(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -228,6 +234,23 @@ class LegacyCliCompatibilitySmokeTestCase(CliIntegrationTestCase):
                 sorted(path.name for path in output_dir.glob("*.html")),
                 ["answer_sheet.html", "student_test.html"],
             )
+            self.assertEqual(list(output_dir.glob("*.md")), [])
+
+    def test_legacy_vocab_to_html_removes_stale_markdown_sidecars(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "vocab.csv"
+            output_dir = root / "standard"
+            self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(30))
+
+            grouped_result = self.run_cli("build", "exam", "standard", vocab_path, output_dir, "--title", "Grouped Standard")
+            self.assertEqual(grouped_result.returncode, 0, grouped_result.stderr)
+            self.assertTrue((output_dir / "student_test.md").exists())
+
+            legacy_result = self.run_cli("vocab-to-html", vocab_path, output_dir, "--title", "Legacy Standard")
+
+            self.assertEqual(legacy_result.returncode, 0, legacy_result.stderr)
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
     def test_legacy_vocab_to_relations_html_smoke(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -250,6 +273,7 @@ class LegacyCliCompatibilitySmokeTestCase(CliIntegrationTestCase):
                     "synonym_test.html",
                 ],
             )
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
     def test_legacy_vocab_to_writing_html_smoke(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -270,6 +294,7 @@ class LegacyCliCompatibilitySmokeTestCase(CliIntegrationTestCase):
                     "korean_writing_test.html",
                 ],
             )
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
     def test_legacy_vocab_to_writing_html_allows_header_only_csv(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -290,6 +315,23 @@ class LegacyCliCompatibilitySmokeTestCase(CliIntegrationTestCase):
                     "korean_writing_test.html",
                 ],
             )
+            self.assertEqual(list(output_dir.glob("*.md")), [])
+
+    def test_legacy_vocab_to_writing_html_removes_stale_markdown_sidecars(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = Path(tmp_dir)
+            vocab_path = root / "vocab.csv"
+            output_dir = root / "writing"
+            self.write_csv(vocab_path, VOCAB_HEADER, self.make_vocab_rows(3))
+
+            grouped_result = self.run_cli("build", "worksheet", "writing", vocab_path, output_dir, "--title", "Grouped Writing")
+            self.assertEqual(grouped_result.returncode, 0, grouped_result.stderr)
+            self.assertTrue((output_dir / "english_writing_test.md").exists())
+
+            legacy_result = self.run_cli("vocab-to-writing-html", vocab_path, output_dir, "--title", "Legacy Writing")
+
+            self.assertEqual(legacy_result.returncode, 0, legacy_result.stderr)
+            self.assertEqual(list(output_dir.glob("*.md")), [])
 
 
 if __name__ == "__main__":
